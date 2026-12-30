@@ -24,7 +24,7 @@ function highlight(source) {
     .join('')
 }
 
-const brand = `<a class="brand" href="#overview"><img src="/assets/panda.svg" width="42" height="39" alt="">Panda</a>`
+const brand = `<a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">🐼</span>Panda</a>`
 
 function render(t, zh) {
   const lang = zh ? 'zh-Hans' : 'en'
@@ -43,7 +43,7 @@ function render(t, zh) {
 <meta property="og:description" content="${t.intro}">
 <meta property="og:image" content="${base}/assets/panda.webp">
 <meta property="og:url" content="${base}${link}">
-<link rel="icon" href="/assets/panda.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/panda-emoji.svg">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/app.js">
 <link rel="modulepreload" href="/runtime.js">
