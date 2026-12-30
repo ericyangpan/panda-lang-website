@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "panda-lang-website",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "html_handling": "force-trailing-slash" },
+  "routes": [{ "pattern": "panda.yangpan.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}
