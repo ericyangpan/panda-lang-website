@@ -1,0 +1,15 @@
+{
+  "name": "panda-lang-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm test && npm run build && wrangler deploy",
+    "demos": "node scripts/demos.js"
+  },
+  "devDependencies": {
+    "wrangler": "4.147.0"
+  }
+}

@@ -1,0 +1,9 @@
+use std.text
+
+fn main()
+  fails InputError, text.TextError
+  uses Console
+
+  let name = try do read_stdin()
+  let greeting = try text.concat("Hello, ", name)
+  do print(greeting)

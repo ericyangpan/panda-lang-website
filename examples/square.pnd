@@ -1,0 +1,12 @@
+fn square(_ x: Int) -> Int
+  fails Overflow
+
+  try (x * x)
+
+fn main()
+  uses Console
+
+  for n in [12, Int.max]
+    match square(n)
+      Ok(value) -> do print(value)
+      Err(_) -> do print("Overflow")

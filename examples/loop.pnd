@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  for fruit in ["Apple", "Pear", "Plum"]
+    do print(fruit)
