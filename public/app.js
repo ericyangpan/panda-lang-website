@@ -105,3 +105,7 @@ find('form').onsubmit = async (event) => {
     }
   }
 }
+
+for (const button of document.querySelectorAll('button[disabled]')) {
+  button.disabled = false
+}

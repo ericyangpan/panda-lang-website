@@ -45,6 +45,8 @@ function render(t, zh) {
 <meta property="og:url" content="${base}${link}">
 <link rel="icon" href="/assets/panda.svg">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/app.js">
+<link rel="modulepreload" href="/runtime.js">
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/app.js"></script>
@@ -56,8 +58,8 @@ function render(t, zh) {
     <nav id="navigation">${sections.map((id, i) => `<a href="#${id}">${t.nav[i]}</a>`).join('')}</nav>
     <div class="tools">
       <a class="locale" href="${zh ? '/' : '/zh/'}" lang="${zh ? 'en' : 'zh-Hans'}">${icon('globe')}${t.switch}</a>
-      <button id="theme" aria-label="${t.theme}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>
-      <button id="menu" aria-label="${zh ? '菜单' : 'Menu'}" aria-controls="navigation" aria-expanded="false">${icon('menu')}</button>
+      <button disabled id="theme" aria-label="${t.theme}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>
+      <button disabled id="menu" aria-label="${zh ? '菜单' : 'Menu'}" aria-controls="navigation" aria-expanded="false">${icon('menu')}</button>
     </div>
   </div>
 </header>
@@ -80,10 +82,10 @@ function render(t, zh) {
       <div class="toolbar">
         <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="files" role="group" aria-label="${t.choose}">
-          ${programs.map((name, i) => `<button data-file="${name}" aria-pressed="${!i}">${icon('code')}${name}.pnd</button>`).join('')}
+          ${programs.map((name, i) => `<button disabled data-file="${name}" aria-pressed="${!i}">${icon('code')}${name}.pnd</button>`).join('')}
         </div>
-        <button id="copy" aria-label="${t.copy}" title="${t.copy}" data-feedback="${t.copied}">${icon('copy')}${icon('check')}</button>
-        <button id="run" type="submit" form="demo">${icon('play')}${t.run}</button>
+        <button disabled id="copy" aria-label="${t.copy}" title="${t.copy}" data-feedback="${t.copied}">${icon('copy')}${icon('check')}</button>
+        <button disabled id="run" type="submit" form="demo">${icon('play')}${t.run}</button>
       </div>
       <form id="demo">
         ${programs
