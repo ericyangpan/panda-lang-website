@@ -1,0 +1,633 @@
+.documentation {
+  --paper: #fdfbf5;
+  --tint: #f2efe6;
+  --active: #fce9de;
+  --bar: 4.5rem;
+  --gutter: clamp(1rem, 4vw, 5rem);
+  --aside: 15.5rem;
+  --space: clamp(2rem, 4vw, 4rem);
+}
+.dark .documentation {
+  --paper: #1e211d;
+  --tint: #2b2e28;
+  --active: #452c20;
+}
+.skip {
+  position: fixed;
+  top: -8rem;
+  background: var(--paper);
+  z-index: 5;
+  padding: 1rem;
+}
+.skip:focus {
+  top: 0;
+}
+.documentation header {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+}
+.docs-bar,
+.doc-layout {
+  margin-inline: auto;
+  width: min(calc(100% - 2 * var(--gutter)), 88rem);
+}
+.docs-bar,
+.find-docs,
+.crumb,
+.code-head,
+.code-head button,
+.response,
+.doc-resources,
+aside > a,
+dialog form,
+dialog button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.docs-bar {
+  min-height: var(--bar);
+  gap: 1.1rem;
+}
+.docs-bar .brand {
+  font-size: 1.42rem;
+  gap: 0.42rem;
+}
+.docs-home {
+  font-size: 1.04rem;
+  font-weight: 580;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+.docs-home:before {
+  content: '/';
+  color: var(--line);
+  font-weight: 450;
+  font-size: 1.7rem;
+}
+.find-docs {
+  margin-inline: auto 1rem;
+  border: 1px solid var(--line);
+  width: min(23rem, 33vw);
+  padding: 0.58rem 0.8rem;
+  border-radius: 0.65rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  background: var(--tint);
+}
+.find-docs:hover {
+  border-color: var(--muted);
+}
+kbd {
+  font: 500 0.75rem var(--mono);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 0.08rem 0.32rem;
+  margin-left: auto;
+  border-radius: 0.32rem;
+}
+.doc-layout {
+  display: grid;
+  grid-template-columns: var(--aside) minmax(0, 1fr) 12rem;
+  gap: var(--space);
+  align-items: start;
+}
+.directory,
+aside {
+  position: sticky;
+  top: var(--bar);
+  height: calc(100dvh - var(--bar));
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  padding-block: 2.75rem;
+}
+.directory {
+  border: 0;
+  border-right: 1px solid var(--line);
+  padding-right: 1.3rem;
+}
+.directory summary,
+.mobile-toc,
+.doc-resources {
+  display: none;
+}
+.tree p {
+  font-size: 0.92rem;
+  letter-spacing: -0.02em;
+  font-weight: 680;
+  color: var(--ink);
+  padding: 0 0.82rem 0.4rem;
+}
+.tree p:not(:first-child) {
+  margin-top: 1.48rem;
+}
+.tree a,
+.outline a,
+.mobile-toc a {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 470;
+  padding: 0.43rem 0.82rem;
+  color: var(--body);
+  border-radius: 0.45rem;
+}
+.tree a:hover,
+.mobile-toc a:hover,
+.results a:hover {
+  background: var(--tint);
+}
+.tree a[aria-current] {
+  background: var(--active);
+  font-weight: 600;
+  color: var(--rust);
+}
+aside {
+  font-size: 0.86rem;
+  color: var(--muted);
+  padding-top: 3.1rem;
+}
+aside strong {
+  color: var(--ink);
+  font-weight: 660;
+}
+.outline {
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--line);
+  margin: 0.85rem 0 1.25rem;
+}
+.outline a {
+  border-radius: 0;
+  border-left: 2px solid var(--line);
+  font-size: inherit;
+  padding: 0.36rem 0 0.36rem 0.85rem;
+  color: inherit;
+}
+.outline a.current {
+  border-color: var(--accent);
+  color: var(--rust);
+}
+aside > a {
+  margin-block: 0.9rem;
+}
+aside a:hover,
+.doc-resources a:hover,
+.pager a:hover,
+.docs-home:hover {
+  color: var(--rust);
+}
+aside small {
+  display: block;
+  margin-top: 1.6rem;
+  font-size: 0.78rem;
+  font-weight: 450;
+}
+
+.documentation main {
+  padding-block: 3rem 5rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  scroll-margin-top: var(--bar);
+}
+.crumb {
+  color: var(--rust);
+  font-size: 0.91rem;
+  font-weight: 600;
+}
+.documentation h1 {
+  font-size: clamp(2.1rem, 1.6rem + 1.35vw, 3rem);
+  letter-spacing: -0.052em;
+  line-height: 1.16;
+  font-weight: 740;
+  margin: 0.85rem 0 1.15rem;
+}
+.prose {
+  font-size: 1.04rem;
+  line-height: 1.75;
+  font-weight: 420;
+  color: var(--body);
+}
+.prose > p {
+  font-size: 1.14rem;
+  line-height: 1.68;
+}
+.prose h2,
+.prose h3 {
+  color: var(--ink);
+  scroll-margin-top: calc(var(--bar) + 1.65rem);
+}
+.prose h2 {
+  font-weight: 675;
+  font-size: 1.6rem;
+  letter-spacing: -0.035em;
+  margin: 2.45rem 0 0.95rem;
+  line-height: 1.3;
+}
+.prose h3 {
+  font: 600 1rem/1.5 var(--mono);
+  letter-spacing: 0;
+}
+.prose :target {
+  color: var(--rust);
+}
+.hash {
+  width: 0.73em;
+  height: 0.73em;
+  opacity: 0;
+  margin-left: 0.35em;
+  color: var(--rust);
+}
+.prose a:is(:focus, :hover) .hash {
+  opacity: 1;
+}
+.prose p,
+.prose li {
+  margin-block: 0.8rem;
+}
+.prose :is(ol, ul) {
+  padding-left: 1.25rem;
+}
+.prose li {
+  padding-left: 0.35rem;
+}
+.prose li::marker {
+  color: var(--rust);
+  font-weight: 600;
+}
+.prose :is(li, p) a {
+  color: var(--rust);
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+  text-decoration-thickness: 1px;
+}
+.prose :not(pre) > code {
+  font-size: 0.88em;
+  background: var(--tint);
+  padding: 0.1em 0.3em;
+  border-radius: 0.3em;
+  color: var(--ink);
+  box-decoration-break: clone;
+}
+.prose table {
+  width: 100%;
+  display: block;
+  overflow: auto;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+td,
+th {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.68rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  min-width: 8.6rem;
+}
+th {
+  background: var(--tint);
+  font-weight: 610;
+}
+.contract {
+  border-top: 1px solid var(--line);
+  padding: 1.25rem 0;
+}
+.contract pre {
+  padding: 0.65rem 0.9rem;
+  margin-top: 0.65rem;
+  background: var(--tint);
+  border-radius: 0.4rem;
+  font-size: 0.88rem;
+  white-space: pre-wrap;
+}
+.documentation pre {
+  min-height: 0;
+}
+.snippet {
+  display: block;
+  --rust: #ff9371;
+  --green: #b6df98;
+  --line: #ffffff24;
+  background: #20221f;
+  border-radius: 0.85rem;
+  color: #f7f6f0;
+  margin: 1.3rem 0;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  box-shadow: 0 6px 20px -12px #18181338;
+}
+.code-head {
+  font: 500 0.84rem var(--mono);
+  padding: 0.65rem 1rem 0.65rem 1.3rem;
+  border-bottom: 1px solid var(--line);
+}
+.code-head > .icon {
+  color: #ff8051;
+}
+.copy-code {
+  padding: 0.5rem;
+  color: #d3d2cc;
+  margin-left: auto;
+  border-radius: 0.3rem;
+}
+.copy-code:hover {
+  background: #ffffff15;
+}
+.code-head .run {
+  background: #d43e10;
+  border-radius: 0.42rem;
+  padding: 0.47rem 0.95rem;
+  font:
+    620 0.9rem Inter,
+    sans-serif;
+  gap: 0.36rem;
+}
+.run:hover {
+  background: #bd370e;
+}
+.snippet pre {
+  font-size: 0.95rem;
+  line-height: 1.72;
+  padding: 1.3rem 1.45rem;
+}
+.snippet label {
+  white-space: nowrap;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.9rem 1.3rem;
+  border-top: 1px solid var(--line);
+}
+.snippet input {
+  margin: 0;
+  min-width: 0;
+  padding: 0.48rem 0.75rem;
+  max-width: 19rem;
+}
+.response {
+  border-top: 1px solid var(--line);
+  padding: 1rem 1.3rem;
+  align-items: baseline;
+  font-weight: 550;
+}
+.response svg {
+  align-self: flex-start;
+  margin-top: 0.16rem;
+}
+.response output {
+  margin: 0 0 0 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 450;
+  white-space: pre-wrap;
+}
+.response .result {
+  font-size: 0.95rem;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  margin-top: 2.8rem;
+  padding-top: 1.25rem;
+}
+.pager a {
+  font-weight: 600;
+  max-width: 49%;
+}
+.pager small {
+  display: block;
+  font-weight: 450;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+.pager a:last-child {
+  text-align: right;
+}
+:lang(zh-Hans) .prose,
+:lang(zh-Hans) .tree a,
+:lang(zh-Hans) h1,
+:lang(zh-Hans) h2 {
+  letter-spacing: 0;
+}
+
+dialog {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  width: min(92%, 40rem);
+  padding: 0;
+  border-radius: 1rem;
+  box-shadow: 0 20px 80px #0003;
+  margin: 10dvh auto auto;
+}
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #13150f70;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+dialog form {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+dialog input {
+  margin: 0;
+  min-width: 0;
+  background: none;
+  padding: 0.5rem;
+  border: 0;
+  font: inherit;
+  color: inherit;
+}
+dialog button {
+  padding: 0.6rem;
+}
+dialog p {
+  padding: 0.85rem 1.4rem 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.results {
+  max-height: 58dvh;
+  overflow: auto;
+  padding: 0.5rem 0.65rem 1rem;
+}
+.results a {
+  padding: 0.7rem 0.75rem;
+  display: block;
+  border-radius: 0.4rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.results a:focus {
+  outline-offset: -2px;
+  background: var(--active);
+}
+.results small {
+  display: block;
+  font:
+    430 0.9rem/1.55 Inter,
+    sans-serif;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 72rem) {
+  .doc-layout {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+  aside {
+    display: none;
+  }
+  .mobile-toc {
+    display: block;
+    border-bottom: 1px solid var(--line);
+    margin-block: 1.1rem;
+  }
+  .mobile-toc[open] {
+    padding-bottom: 0.65rem;
+  }
+  .mobile-toc summary {
+    font-size: 0.92rem;
+    padding: 0.65rem 0;
+    color: var(--muted);
+  }
+  .doc-resources {
+    display: flex;
+    margin-top: 2rem;
+    gap: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .doc-resources svg {
+    vertical-align: middle;
+    margin-right: 0.35rem;
+  }
+}
+@media (max-width: 53rem) {
+  .documentation {
+    --bar: 4rem;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .directory {
+    display: block;
+    height: auto;
+    position: static;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0;
+  }
+  .directory summary {
+    display: flex;
+    justify-content: flex-start;
+    padding: 0.9rem 0;
+    font-size: 0.93rem;
+    gap: 0.5rem;
+  }
+  .directory summary span {
+    margin-left: auto;
+    font: 450 0.8rem var(--mono);
+    color: var(--muted);
+  }
+  .directory summary svg {
+    transform: none;
+  }
+  .tree {
+    padding-bottom: 1rem;
+  }
+  .documentation main {
+    padding-block: 1.7rem 3rem;
+  }
+  .docs-bar {
+    gap: 0.65rem;
+  }
+  .docs-bar .brand {
+    font-size: 1.25rem;
+  }
+  .docs-home {
+    font-size: 0.95rem;
+    gap: 0.65rem;
+  }
+  .find-docs {
+    margin: 0 0 0 auto;
+    width: auto;
+    border: 0;
+    background: none;
+    padding: 0.45rem;
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  .find-docs span,
+  kbd,
+  .tools .locale:after {
+    display: none;
+  }
+  .tools {
+    gap: 0.5rem;
+  }
+  .prose {
+    font-size: 1rem;
+  }
+  .prose > p {
+    font-size: 1.05rem;
+  }
+  .prose h2 {
+    font-size: 1.38rem;
+    margin-top: 2rem;
+  }
+  .snippet pre {
+    font-size: 0.84rem;
+    padding: 1rem;
+    white-space: pre;
+  }
+  .response {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .response output {
+    width: 100%;
+    margin: 0;
+  }
+}
+@media (max-width: 30rem) {
+  .docs-bar {
+    gap: 0.42rem;
+  }
+  .tools .locale svg {
+    display: none;
+  }
+  .tools {
+    gap: 0.38rem;
+  }
+  .find-docs {
+    padding: 0.3rem;
+  }
+  .code-head {
+    gap: 0.35rem;
+    padding: 0.6rem 0.72rem;
+  }
+  .code-head .run {
+    padding: 0.5rem 0.72rem;
+  }
+  .response,
+  .snippet label {
+    padding: 0.75rem 1rem;
+  }
+}
+@media (max-width: 22rem) {
+  .docs-home {
+    display: none;
+  }
+}
+
+.contract p {
+  font-size: 0.96rem;
+  margin: 0.38rem 0 0.62rem;
+}

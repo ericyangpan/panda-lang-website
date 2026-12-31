@@ -248,7 +248,7 @@ h1 span {
   justify-content: center;
 }
 .primary,
-#run {
+button#run {
   background: #d43e10;
   color: white;
   box-shadow:
@@ -256,7 +256,7 @@ h1 span {
     0 2px 3px #74311012;
 }
 .primary:hover,
-#run:hover {
+button#run:hover {
   background: #c2370a;
 }
 .primary .icon {
@@ -299,7 +299,7 @@ h1 span {
 section[id] {
   scroll-margin-top: 2rem;
 }
-#examples {
+section#examples {
   position: relative;
   container: example / inline-size;
 }
@@ -397,14 +397,14 @@ section[id] {
   border-radius: 0.4rem;
   font-size: 0.84rem;
 }
-#run {
+button#run {
   gap: 0.48rem;
   font-size: 0.91rem;
   font-weight: 625;
   padding: 0.52rem 1.03rem;
   border-radius: 0.45rem;
 }
-#run svg {
+button#run svg {
   width: 1.07em;
   height: 1.07em;
 }
@@ -800,7 +800,7 @@ footer .brand {
   #copy {
     margin-left: 0;
   }
-  #run {
+  button#run {
     margin-left: auto;
   }
   pre {

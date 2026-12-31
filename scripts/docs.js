@@ -1,0 +1,247 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { marked } from 'marked'
+import { pageTemplate } from './docs-template.js'
+import { icon } from './icons.js'
+import { highlight } from './highlight.js'
+
+const groups = [
+  ['Getting started', '快速入门', ['index', 'input']],
+  [
+    'Language guide',
+    '语言指南',
+    [
+      'values',
+      'functions',
+      'control',
+      'errors',
+      'contracts',
+      'records',
+      'numbers',
+      'storage',
+    ],
+  ],
+  [
+    'Standard library',
+    '标准库',
+    ['collections', 'text', 'math', 'json', 'host'],
+  ],
+  ['Tooling', '开发工具', ['projects', 'tests', 'editor']],
+  ['For agents', '智能体指南', ['agents', 'diagnostics']],
+  ['Language reference', '语言参考', ['syntax', 'expressions', 'modules']],
+]
+const catalog = JSON.parse(readFileSync('public/capabilities.json', 'utf8'))
+const descriptions = JSON.parse(readFileSync('docs/symbols.json', 'utf8'))
+const fence = '```'
+const escape = (text) =>
+  text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+const constraints = {
+  'T is a storable value': 'T 是可存储的值',
+  'copy on write': '写时复制',
+  'T supports ==': 'T 支持 ==',
+  'returns None for an empty array': '空数组返回 None',
+  'both indices must be from 0 through length() - 1':
+    '两个索引均需在 0 到 length() - 1 之间',
+  'start and end are Int': '起止位置均为 Int',
+  'end is exclusive': '不含结束位置',
+  'T is a storable value or Byte': 'T 是可存储的值或 Byte',
+  'unavailable on Buffer[Byte]': '不适用于 Buffer[Byte]',
+  'a byte reads as an Int from 0 through 255': '字节读取为 0 到 255 的 Int',
+  'value must be from 0 through 255': '值必须在 0 到 255 之间',
+  'K is Int, String, Bool, a scalar domain or a payload-free enum':
+    'K 为 Int、String、Bool、标量领域类型或无载荷枚举',
+  'V is a storable value': 'V 是可存储的值',
+  'insertion order': '插入顺序',
+  'first insertion order': '首次插入顺序',
+  'E is the error type or error set of the argument':
+    'E 是实参的错误类型或错误集合',
+  'fallback is evaluated even for Some': '即使是 Some 也会对备用值求值',
+  'T is Int, Float, Decimal, Bool or String':
+    'T 为 Int、Float、Decimal、Bool 或 String',
+  'T is a Map key': 'T 可用作 Map 的键',
+  'GET --allow-http <exact URL> or --mock-network <response>':
+    'GET --allow-http <精确 URL> 或 --mock-network <响应>',
+}
+
+function contract(symbol, zh) {
+  const blocks = [symbol, ...(symbol.additionalForms || [])].map((form) => {
+    const signature =
+      (form.receiver ? form.receiver + '.' : '') + form.signature
+    const lines = [signature]
+    for (const key of ['fails', 'uses', 'forbids']) {
+      const items = form[key] ?? symbol[key]
+      if (items.length) lines.push('  ' + key + ' ' + items.join(', '))
+    }
+    for (const rule of form.constraints)
+      lines.push('# ' + (zh ? (constraints[rule] ?? rule) : rule))
+    return [fence + 'text', ...lines, fence].join('\n')
+  })
+  const summary = descriptions[symbol.name]?.[zh ? 'zh' : 'en']
+  if (!summary) throw Error('Missing description for ' + symbol.name)
+  return '### ' + symbol.name + '\n\n' + summary + '\n\n' + blocks.join('\n\n')
+}
+
+function readPages(zh) {
+  const used = new Set()
+  const pages = groups.flatMap(([en, cn, slugs]) =>
+    slugs.map((slug) => {
+      const path = 'docs/' + (slug === 'index' ? '' : slug + '/')
+      const url = (zh ? '/zh/' : '/') + path
+      const source = readFileSync(
+        'docs/' + (zh ? 'zh' : 'en') + '/' + slug + '.md',
+        'utf8',
+      )
+        .trim()
+        .replace(/\{\{demo:(\w+)\}\}/g, (_, file) => {
+          const program = readFileSync(
+            'examples/' + file + '.pnd',
+            'utf8',
+          ).trimEnd()
+          return [fence + 'panda ' + file, program, fence].join('\n')
+        })
+        .replace(/\{\{api:([\w.,]+)\}\}/g, (_, list) =>
+          list
+            .split(',')
+            .flatMap((prefix) => {
+              const matches = catalog.symbols.filter(
+                (s) => s.name === prefix || s.name.startsWith(prefix + '.'),
+              )
+              if (!matches.length) throw Error('Unknown API group ' + prefix)
+              return matches.map((s) => {
+                if (used.has(s.name))
+                  throw Error('Duplicate API entry ' + s.name)
+                used.add(s.name)
+                return contract(s, zh)
+              })
+            })
+            .join('\n\n'),
+        )
+      const [start, ...rest] = source.split(/\n(?=##+ )/)
+      const [title, ...intro] = start.slice(2).trim().split('\n')
+      const sections = rest.map((part) => {
+        const [heading, ...body] = part.split('\n')
+        const isApi = heading.startsWith('### ')
+        const name = heading.slice(4)
+        const [, label, id] = isApi
+          ? [
+              null,
+              name,
+              'api-' +
+                name.replaceAll('!', '-mut').replaceAll('?', '-predicate'),
+            ]
+          : heading.match(/^## (.+) \{#([\w-]+)\}$/)
+        return { label, id, isApi, body: body.join('\n').trim() }
+      })
+      return {
+        url,
+        path,
+        group: zh ? cn : en,
+        title,
+        intro: intro.join('\n').trim(),
+        sections,
+        source,
+      }
+    }),
+  )
+  if (used.size !== catalog.symbols.length)
+    throw Error('Incomplete API coverage')
+  return pages
+}
+
+function codeBlock({ text, lang = '' }, t) {
+  const [type, file] = lang.split(' ')
+  const code = type === 'panda' ? highlight(text) : escape(text)
+  const copy = `<button type="button" class="copy-code" aria-label="${t.copy}" title="${t.copy}">${icon('copy')}</button>`
+  const header = `<div class="code-head">${icon(type === 'sh' ? 'terminal' : 'code')}${file ? file + '.pnd' : type}${copy}${file ? `<button type="submit" class="run">${icon('play')}${t.run}</button>` : ''}</div>`
+  const pre = `<pre tabindex="0"><code>${code}</code></pre>`
+  if (!file) return `<div class="snippet">${header}${pre}</div>`
+  const input =
+    file === 'hello'
+      ? `<label>${t.input}<input maxlength="80" value="Panda" autocomplete="off"></label>`
+      : ''
+  return `<form class="snippet" data-program="${file}">${header}${pre}${input}<div class="response">${icon('terminal')}${t.output}<output>${t.ready}</output></div></form>`
+}
+
+function renderPage(page, t) {
+  const renderer = {
+    code: (token) => codeBlock(token, t),
+    html: (token) => escape(token.text),
+  }
+  const parser = new marked.Renderer()
+  Object.assign(parser, renderer)
+  const render = (src) => marked.parse(src, { renderer: parser })
+  return (
+    render(page.intro) +
+    page.sections
+      .map(({ label, id, isApi, body }) => {
+        const tag = isApi ? 'h3' : 'h2'
+        const html = isApi ? marked.parse(body) : render(body)
+        return `<section class="${isApi ? 'contract' : 'chapter'}"><${tag} id="${id}"><a href="#${id}">${escape(label)}${icon('hash')}</a></${tag}>${html}</section>`
+      })
+      .join('')
+  )
+}
+
+export function buildDocs(base) {
+  const links = [base + '/', base + '/zh/']
+  const index = [
+    '# Panda ' + catalog.compiler,
+    '> Panda programming language documentation · Panda 编程语言文档',
+    '[API contracts](' +
+      base +
+      '/capabilities.json) · [All pages](' +
+      base +
+      '/llms-full.txt)',
+  ]
+  const full = []
+  for (const zh of [false, true]) {
+    const pages = readPages(zh)
+    const search = []
+    const root = pages[0].url
+    index.push('## ' + (zh ? '简体中文' : 'English'))
+    for (const [i, p] of pages.entries()) {
+      const url = base + p.url
+      const dir = 'dist' + p.url
+      mkdirSync(dir, { recursive: true })
+      const md =
+        p.source
+          .replace(/^```panda \w+$/gm, '```panda')
+          .replace(/ \{#[\w-]+\}$/gm, '')
+          .replaceAll('](/', '](' + base + '/') + '\n'
+      writeFileSync(dir + 'index.md', md)
+      const html = pageTemplate({
+        base,
+        pages,
+        i,
+        zh,
+        version: catalog.compiler,
+        renderPage,
+      })
+      writeFileSync(dir + 'index.html', html)
+      links.push(url)
+      index.push('- [' + p.title + '](' + url + 'index.md)')
+      full.push(md)
+      const records = [{ body: p.intro }, ...p.sections]
+      for (const { id, label, body } of records)
+        search.push({
+          href: p.url + (id ? '#' + id : ''),
+          page: p.title,
+          title: label || p.title,
+          text: body
+            .replace(/^```.*$/gm, '')
+            .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+            .replace(/[`*|]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim(),
+        })
+    }
+    writeFileSync('dist' + root + 'search.json', JSON.stringify(search))
+  }
+  writeFileSync('dist/llms.txt', index.join('\n') + '\n')
+  writeFileSync('dist/llms-full.txt', full.join('\n---\n\n'))
+  writeFileSync(
+    'dist/sitemap.xml',
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      links.map((link) => `  <url><loc>${link}</loc></url>`).join('\n') +
+      '\n</urlset>\n',
+  )
+}

@@ -1,28 +1,12 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { english, chinese } from './content.js'
+import { highlight } from './highlight.js'
+import { buildDocs } from './docs.js'
 import { icon } from './icons.js'
 
 const base = 'https://panda.yangpan.com'
 const sections = ['overview', 'examples', 'guide', 'faq']
 const programs = ['hello', 'square', 'loop']
-
-function highlight(source) {
-  return source
-    .split(/("[^"]*"|\b\w+\b)/g)
-    .map((token) => {
-      let kind
-      if (/^(use|fn|uses|fails|do|try|let|for|in|match)$/.test(token))
-        kind = 'keyword'
-      else if (/^[A-Z]/.test(token)) kind = 'type'
-      else if (/^"/.test(token)) kind = 'string'
-      else if (/^\d/.test(token)) kind = 'number'
-      else if (/^(main|square|print|read_stdin|concat)$/.test(token))
-        kind = 'function'
-      const safe = token.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-      return kind ? `<span class="${kind}">${safe}</span>` : safe
-    })
-    .join('')
-}
 
 const brand = `<a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">🐼</span>Panda</a>`
 
@@ -55,7 +39,7 @@ function render(t, zh) {
 <header>
   <div class="wrap bar">
     ${brand}
-    <nav id="navigation">${sections.map((id, i) => `<a href="#${id}">${t.nav[i]}</a>`).join('')}</nav>
+    <nav id="navigation">${sections.map((id, i) => `<a href="#${id}">${t.nav[i]}</a>`).join('')}<a href="${link}docs/">${zh ? '文档' : 'Docs'}</a></nav>
     <div class="tools">
       <a class="locale" href="${zh ? '/' : '/zh/'}" lang="${zh ? 'en' : 'zh-Hans'}">${icon('globe')}${t.switch}</a>
       <button disabled id="theme" aria-label="${t.theme}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>
@@ -70,7 +54,7 @@ function render(t, zh) {
       <p>${t.intro}</p>
       <div class="actions">
         <a class="primary" href="#examples">${t.try} ${icon('arrow')}</a>
-        <a class="secondary" href="#guide">${icon('book')} ${t.guide}</a>
+        <a class="secondary" href="${link}docs/">${icon('book')} ${zh ? '阅读文档' : 'Read the docs'}</a>
       </div>
       <div class="version"><span>v0.22.0</span> ${t.status}</div>
     </div>
@@ -137,3 +121,4 @@ cpSync('public', 'dist', { recursive: true })
 mkdirSync('dist/zh')
 writeFileSync('dist/index.html', render(english, false))
 writeFileSync('dist/zh/index.html', render(chinese, true))
+buildDocs(base)

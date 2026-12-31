@@ -1,0 +1,97 @@
+import { icon } from './icons.js'
+import { chinese, english } from './content.js'
+
+export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
+  const t = zh ? chinese : english
+  const local = (en, cn) => (zh ? cn : en)
+  const page = pages[i]
+  const home = local('/', '/zh/')
+  const docs = local('Docs', '文档')
+  const search = local('Search docs', '搜索文档')
+  const toc = local('On this page', '本页内容')
+  const close = local('Close', '关闭')
+  const title = page.title + ' · Panda ' + docs
+  const chapters = page.sections
+    .filter((s) => !s.isApi)
+    .map((s) => `<a href="#${s.id}">${s.label}</a>`)
+    .join('')
+  const side = pages
+    .map((item, n) => {
+      const group =
+        item.group !== pages[n - 1]?.group ? `<p>${item.group}</p>` : ''
+      return (
+        group +
+        `<a href="${item.url}" ${n === i ? 'aria-current="page"' : ''}>${item.title}</a>`
+      )
+    })
+    .join('')
+  function step(offset, label) {
+    const item = pages[i + offset]
+    return item
+      ? `<a href="${item.url}"><small>${label}</small>${item.title}</a>`
+      : '<span></span>'
+  }
+  return `<!doctype html>
+<html lang="${local('en', 'zh-Hans')}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${page.intro.replaceAll('"', '&quot;').replaceAll(String.fromCharCode(96), '')}">
+<link rel="canonical" href="${base + page.url}">
+<link rel="alternate" hreflang="en" href="${base}/${page.path}">
+<link rel="alternate" hreflang="zh-Hans" href="${base}/zh/${page.path}">
+<link rel="alternate" type="text/markdown" href="${page.url}index.md">
+<link rel="icon" type="image/svg+xml" href="/assets/panda-emoji.svg">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/docs.css">
+<script type="module" src="/docs.js"></script>
+</head>
+<body class="documentation" data-root="${pages[0].url}" data-failed="${t.failed}" data-copied="${t.copied}">
+<a class="skip" href="#content">${local('Skip to content', '跳到正文')}</a>
+<header>
+  <div class="docs-bar">
+    <a class="brand" href="${home}"><span class="brand-mark" aria-hidden="true">🐼</span>Panda</a>
+    <a class="docs-home" href="${pages[0].url}">${docs}</a>
+    <button class="find-docs" aria-label="${search}" aria-haspopup="dialog">${icon('search')}<span>${search}</span><kbd>⌘ K</kbd></button>
+    <div class="tools">
+      <a class="locale" href="${local('/zh/', '/') + page.path}" lang="${local('zh-Hans', 'en')}">${icon('globe')}${t.switch}</a>
+      <button disabled id="theme" aria-label="${t.theme}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>
+    </div>
+  </div>
+</header>
+<div class="doc-layout">
+  <details class="directory" open>
+    <summary>${icon('menu')}${local('Browse docs', '文档目录')}<span>v${version}</span></summary>
+    <div class="tree" role="navigation" aria-label="${docs}">${side}</div>
+  </details>
+  <main id="content">
+    <div class="crumb">${icon('book')}${page.group}</div>
+    <h1>${page.title}</h1>
+    <details class="mobile-toc"><summary>${toc}${icon('plus')}</summary>${chapters}</details>
+    <div class="prose">${renderPage(page, t)}</div>
+    <div class="doc-resources">
+      <a href="${page.url}index.md">${icon('file')}Markdown</a>
+      <a href="/llms.txt">llms.txt</a>
+    </div>
+    <div class="pager">${step(-1, local('← Previous', '← 上一页'))}${step(1, local('Next →', '下一页 →'))}</div>
+  </main>
+  <aside>
+    <strong>${toc}</strong>
+    <div class="outline">${chapters}</div>
+    <a href="${page.url}index.md">${icon('file')}${local('View Markdown', '查看 Markdown')}</a>
+    <a href="/llms.txt">${icon('code')}llms.txt</a>
+    <small>v${version} · ${t.status}</small>
+  </aside>
+</div>
+<dialog aria-label="${search}" closedby="any">
+  <form method="dialog">
+    ${icon('search')}<input type="text" role="searchbox" inputmode="search" autofocus autocomplete="off" aria-label="${search}" placeholder="${search}">
+    <button aria-label="${close}">${icon('close')}</button>
+  </form>
+  <p role="status"></p><div class="results"></div>
+</dialog>
+</body></html>`
+}

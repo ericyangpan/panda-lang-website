@@ -1,17 +1,7 @@
+import './toggle-theme.js'
 import { execute } from './runtime.js'
 
 const find = (selector) => document.querySelector(selector)
-const theme = find('#theme')
-const root = document.documentElement
-theme.setAttribute('aria-pressed', root.classList.contains('dark'))
-theme.onclick = () => {
-  const dark = root.classList.toggle('dark')
-  theme.setAttribute('aria-pressed', dark)
-  try {
-    localStorage.setItem('theme', dark ? 'dark' : 'light')
-  } catch {}
-}
-
 const menu = find('#menu')
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', open)
@@ -30,7 +20,7 @@ document.addEventListener('keydown', (event) => {
 function syncAnchor() {
   find('.locale').hash = location.hash
   for (const link of document.querySelectorAll('nav a')) {
-    if (link.hash === (location.hash || '#overview'))
+    if (link.hash && link.hash === (location.hash || '#overview'))
       link.setAttribute('aria-current', 'location')
     else link.removeAttribute('aria-current')
   }

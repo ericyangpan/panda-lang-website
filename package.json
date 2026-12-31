@@ -4,12 +4,13 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.js",
-    "test": "node --test",
+    "test": "npm run build && node --test",
     "preview": "npm run build && wrangler dev",
-    "deploy": "npm test && npm run build && wrangler deploy",
+    "deploy": "npm test && wrangler deploy",
     "demos": "node scripts/demos.js"
   },
   "devDependencies": {
+    "marked": "18.4.5",
     "wrangler": "4.147.0"
   }
 }

@@ -1,4 +1,8 @@
 const paths = {
+  search: '<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.5 5.5"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  file: '<path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/>',
+  hash: '<path d="M4 9h16M3 15h16M10 3 7 21M17 3l-3 18"/>',
   globe:
     '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>',
   moon: '<path d="M21 13A9 9 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/>',
