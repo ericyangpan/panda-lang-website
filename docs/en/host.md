@@ -1,0 +1,45 @@
+# Input and host access
+
+Declare capabilities in source. Pass grants to the host when launching a trusted program. The grants apply to that invocation.
+
+## Match the request {#grants}
+
+| Call | Capability | CLI grant |
+| --- | --- | --- |
+| `fs.read("a.txt")` | `FileSystem.Read` | `--allow-read a.txt` |
+| `fs.list("data")` | `FileSystem.Read` | `--allow-list data` |
+| `fs.create("out", data: bytes)` | `FileSystem.Write` | `--allow-create out` |
+| `env.value("REGION")` | `Environment` | `--allow-env REGION` |
+| `time.unix_millis()` | `Clock` | `--allow-clock` |
+
+File names must match exactly. Listing a directory grants no access to its files. Creation fails if the target exists. Adding `--` separates options from arguments passed to the application.
+
+## Console and input {#console}
+
+The whole-stream reader and the line reader share a cursor.
+
+{{api:Console,print,read_stdin,InputError,std.io}}
+
+## Files and environment {#files}
+
+Use separate grants for reading, listing and creating files.
+
+{{api:Arguments,Environment,FileSystem,std.env,std.fs}}
+
+## Time {#time}
+
+Formatting and parsing timestamps require no access to the current clock.
+
+{{api:Clock,std.time}}
+
+## HTTP and networking {#network}
+
+`std.net` makes outbound requests. Supply either `--allow-http` with the exact URL for a GET or `--mock-network` with a local response. `std.http` supplies the request and response operations for a service hosted by `panda serve`.
+
+{{api:Http,Network,std.http,std.net}}
+
+## Native calls and resources {#native}
+
+Native adapter calls require runtime permission. Heap allocation can be restricted at compile time.
+
+{{api:Native,NativeError,HeapAlloc}}

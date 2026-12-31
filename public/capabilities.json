@@ -1,0 +1,1922 @@
+{
+  "compiler": "0.22.0",
+  "filter": null,
+  "limits": {
+    "collectionLength": 16777216,
+    "diagnostics": 32,
+    "inputBytes": 16777216
+  },
+  "ok": true,
+  "symbols": [
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "effect",
+      "name": "Arguments",
+      "signature": "Arguments",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T is a storable value",
+        "copy on write"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "Array",
+      "signature": "Array[T]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.append!",
+      "receiver": "Array[T]",
+      "signature": "append!(_ value: T) -> Unit",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.append_all!",
+      "receiver": "Array[T]",
+      "signature": "append_all!(_ values: Array[T]) -> Unit",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.clear!",
+      "receiver": "Array[T]",
+      "signature": "clear!() -> Unit",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T supports =="
+      ],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Array.contains?",
+      "receiver": "Array[T]",
+      "signature": "contains?(_ value: T) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T supports =="
+      ],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Array.count",
+      "receiver": "Array[T]",
+      "signature": "count(_ value: T) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T supports =="
+      ],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Array.ends_with?",
+      "receiver": "Array[T]",
+      "signature": "ends_with?(_ suffix: Array[T]) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.fill!",
+      "receiver": "Array[T]",
+      "signature": "fill!(_ value: T) -> Unit",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.first",
+      "receiver": "Array[T]",
+      "signature": "first() -> Option[T]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.get",
+      "receiver": "Array[T]",
+      "signature": "get(_ index: Int) -> Option[T]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T supports =="
+      ],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Array.index_of",
+      "receiver": "Array[T]",
+      "signature": "index_of(_ value: T) -> Option[Int]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "0 <= index <= length()"
+      ],
+      "fails": [
+        "Bounds"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.insert!",
+      "receiver": "Array[T]",
+      "signature": "insert!(_ index: Int, _ value: T) -> Unit",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.last",
+      "receiver": "Array[T]",
+      "signature": "last() -> Option[T]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T supports =="
+      ],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Array.last_index_of",
+      "receiver": "Array[T]",
+      "signature": "last_index_of(_ value: T) -> Option[Int]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "O(1)"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.length",
+      "receiver": "Array[T]",
+      "signature": "length() -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "returns None for an empty array"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.pop!",
+      "receiver": "Array[T]",
+      "signature": "pop!() -> Option[T]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "0 <= index < length()"
+      ],
+      "fails": [
+        "Bounds"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.remove!",
+      "receiver": "Array[T]",
+      "signature": "remove!(_ index: Int) -> T",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "Bounds"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.replace!",
+      "receiver": "Array[T]",
+      "signature": "replace!(_ index: Int, _ value: T) -> T",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.reverse!",
+      "receiver": "Array[T]",
+      "signature": "reverse!() -> Unit",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.reversed",
+      "receiver": "Array[T]",
+      "signature": "reversed() -> Array[T]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "Bounds"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.set!",
+      "receiver": "Array[T]",
+      "signature": "set!(_ index: Int, _ value: T) -> Unit",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T supports =="
+      ],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Array.starts_with?",
+      "receiver": "Array[T]",
+      "signature": "starts_with?(_ prefix: Array[T]) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "both indices must be from 0 through length() - 1"
+      ],
+      "fails": [
+        "Bounds"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.swap!",
+      "receiver": "Array[T]",
+      "signature": "swap!(_ first: Int, _ second: Int) -> Unit",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "0 <= length <= length()"
+      ],
+      "fails": [
+        "Bounds"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.truncate!",
+      "receiver": "Array[T]",
+      "signature": "truncate!(_ length: Int) -> Unit",
+      "uses": []
+    },
+    {
+      "additionalForms": [
+        {
+          "constraints": [
+            "start and end are Int",
+            "end is exclusive"
+          ],
+          "fails": [
+            "Bounds"
+          ],
+          "receiver": "Array[T]",
+          "signature": "view(start..end) -> View[T]"
+        }
+      ],
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.view",
+      "receiver": "Array[T]",
+      "signature": "view() -> View[T]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "Bool",
+      "signature": "Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "Bounds",
+      "signature": "Bounds",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T is a storable value or Byte"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "Buffer",
+      "signature": "Buffer[T]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "unavailable on Buffer[Byte]"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Buffer.fill!",
+      "receiver": "Buffer[T]",
+      "signature": "fill!(_ value: T) -> Unit",
+      "uses": []
+    },
+    {
+      "additionalForms": [
+        {
+          "constraints": [
+            "a byte reads as an Int from 0 through 255"
+          ],
+          "fails": [],
+          "receiver": "Buffer[Byte]",
+          "signature": "get(_ index: Int) -> Option[Int]"
+        }
+      ],
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Buffer.get",
+      "receiver": "Buffer[T]",
+      "signature": "get(_ index: Int) -> Option[T]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "O(1)"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Buffer.length",
+      "receiver": "Buffer[T]",
+      "signature": "length() -> Int",
+      "uses": []
+    },
+    {
+      "additionalForms": [
+        {
+          "constraints": [
+            "value must be from 0 through 255"
+          ],
+          "fails": [
+            "Bounds"
+          ],
+          "receiver": "Buffer[Byte]",
+          "signature": "set!(_ index: Int, _ value: Int) -> Unit"
+        }
+      ],
+      "constraints": [],
+      "fails": [
+        "Bounds"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "Buffer.set!",
+      "receiver": "Buffer[T]",
+      "signature": "set!(_ index: Int, _ value: T) -> Unit",
+      "uses": []
+    },
+    {
+      "additionalForms": [
+        {
+          "constraints": [
+            "start and end are Int",
+            "end is exclusive"
+          ],
+          "fails": [
+            "Bounds"
+          ],
+          "receiver": "Buffer[T]",
+          "signature": "view(start..end) -> View[T]"
+        }
+      ],
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Buffer.view",
+      "receiver": "Buffer[T]",
+      "signature": "view() -> View[T]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "effect",
+      "name": "Clock",
+      "signature": "Clock",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "effect",
+      "name": "Console",
+      "signature": "Console",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "Decimal",
+      "signature": "Decimal",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "DivisionByZero",
+      "signature": "DivisionByZero",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "effect",
+      "name": "Environment",
+      "signature": "Environment",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "effect",
+      "name": "FileSystem.Read",
+      "signature": "FileSystem.Read",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "effect",
+      "name": "FileSystem.Write",
+      "signature": "FileSystem.Write",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "Float",
+      "signature": "Float",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "cost",
+      "name": "HeapAlloc",
+      "signature": "HeapAlloc",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "effect",
+      "name": "Http",
+      "signature": "Http",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "InexactDivision",
+      "signature": "InexactDivision",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "InputError",
+      "signature": "InputError",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "Int",
+      "signature": "Int",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "K is Int, String, Bool, a scalar domain or a payload-free enum",
+        "V is a storable value",
+        "insertion order"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "Map",
+      "signature": "Map[K, V]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Map.clear!",
+      "receiver": "Map[K, V]",
+      "signature": "clear!() -> Unit",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Map.contains?",
+      "receiver": "Map[K, V]",
+      "signature": "contains?(_ key: K) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Map.get",
+      "receiver": "Map[K, V]",
+      "signature": "get(_ key: K) -> Option[V]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Map.get_or_insert!",
+      "receiver": "Map[K, V]",
+      "signature": "get_or_insert!(_ key: K, _ value: V) -> V",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "O(1)",
+        "first insertion order"
+      ],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Map.keys",
+      "receiver": "Map[K, V]",
+      "signature": "keys() -> Array[K]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "O(1)"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Map.length",
+      "receiver": "Map[K, V]",
+      "signature": "length() -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Map.merge!",
+      "receiver": "Map[K, V]",
+      "signature": "merge!(_ other: Map[K, V]) -> Unit",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Map.remove!",
+      "receiver": "Map[K, V]",
+      "signature": "remove!(_ key: K) -> Option[V]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Map.replace!",
+      "receiver": "Map[K, V]",
+      "signature": "replace!(_ key: K, _ value: V) -> Option[V]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Map.set!",
+      "receiver": "Map[K, V]",
+      "signature": "set!(_ key: K, _ value: V) -> Unit",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "O(1)",
+        "first insertion order"
+      ],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Map.values",
+      "receiver": "Map[K, V]",
+      "signature": "values() -> Array[V]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "effect",
+      "name": "Native",
+      "signature": "Native",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "NativeError",
+      "signature": "NativeError",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "effect",
+      "name": "Network",
+      "signature": "Network",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "NonFinite",
+      "signature": "NonFinite",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "Option",
+      "signature": "Option[T]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Option.none?",
+      "receiver": "Option[T]",
+      "signature": "none?() -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "E is the error type or error set of the argument"
+      ],
+      "fails": [
+        "E"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "Option.require",
+      "receiver": "Option[T]",
+      "signature": "require(_ error: E) -> T",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Option.some?",
+      "receiver": "Option[T]",
+      "signature": "some?() -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "fallback is evaluated even for Some"
+      ],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Option.value_or",
+      "receiver": "Option[T]",
+      "signature": "value_or(_ fallback: T) -> T",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "Overflow",
+      "signature": "Overflow",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "PrecisionLoss",
+      "signature": "PrecisionLoss",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "Result",
+      "signature": "Result[T, E]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "String",
+      "signature": "String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "String.Graphemes.count",
+      "receiver": "String.Graphemes",
+      "signature": "count() -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "String.Scalars.count",
+      "receiver": "String.Scalars",
+      "signature": "count() -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "String.bytes",
+      "receiver": "String",
+      "signature": "bytes() -> View[Byte]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "String.contains?",
+      "receiver": "String",
+      "signature": "contains?(_ pattern: String) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "String.graphemes",
+      "receiver": "String",
+      "signature": "graphemes() -> String.Graphemes",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "String.scalars",
+      "receiver": "String",
+      "signature": "scalars() -> String.Scalars",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "String.words",
+      "receiver": "String",
+      "signature": "words() -> Array[String]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "Unit",
+      "signature": "Unit",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T is a storable value or Byte"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "View",
+      "signature": "View[T]",
+      "uses": []
+    },
+    {
+      "additionalForms": [
+        {
+          "constraints": [
+            "a byte reads as an Int from 0 through 255"
+          ],
+          "fails": [],
+          "receiver": "View[Byte]",
+          "signature": "get(_ index: Int) -> Option[Int]"
+        }
+      ],
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "View.get",
+      "receiver": "View[T]",
+      "signature": "get(_ index: Int) -> Option[T]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "O(1)"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "View.length",
+      "receiver": "View[T]",
+      "signature": "length() -> Int",
+      "uses": []
+    },
+    {
+      "additionalForms": [
+        {
+          "constraints": [
+            "start and end are Int",
+            "end is exclusive"
+          ],
+          "fails": [
+            "Bounds"
+          ],
+          "receiver": "View[T]",
+          "signature": "view(start..end) -> View[T]"
+        }
+      ],
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "View.view",
+      "receiver": "View[T]",
+      "signature": "view() -> View[T]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T is Int, Float, Decimal, Bool or String"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "print",
+      "signature": "print[T](_ value: T) -> Unit",
+      "uses": [
+        "Console"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "InputError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "read_stdin",
+      "signature": "read_stdin() -> String",
+      "uses": [
+        "Console"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "std.collections.Ordered",
+      "signature": "interface type Ordered",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T is a Map key"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.difference",
+      "signature": "difference[T](_ left: Array[T], _ right: Array[T]) -> Array[T]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T is a Map key"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.disjoint?",
+      "signature": "disjoint?[T](_ left: Array[T], _ right: Array[T]) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T is a Map key"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.frequencies",
+      "signature": "frequencies[T](_ items: Array[T]) -> Map[T, Int]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T is a Map key"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.intersection",
+      "signature": "intersection[T](_ left: Array[T], _ right: Array[T]) -> Array[T]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.sorted",
+      "signature": "sorted[T: Ordered](_ items: Array[T]) -> Array[T]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.sorted?",
+      "signature": "sorted?[T: Ordered](_ items: Array[T]) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T is a Map key"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.subset?",
+      "signature": "subset?[T](_ left: Array[T], _ right: Array[T]) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T is a Map key"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.symmetric_difference",
+      "signature": "symmetric_difference[T](_ left: Array[T], _ right: Array[T]) -> Array[T]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T is a Map key"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.union",
+      "signature": "union[T](_ left: Array[T], _ right: Array[T]) -> Array[T]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T is a Map key"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.unique",
+      "signature": "unique[T](_ items: Array[T]) -> Array[T]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "std.env.EnvError",
+      "signature": "EnvError",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.env.args",
+      "signature": "args() -> Array[String]",
+      "uses": [
+        "Arguments"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.env.EnvError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.env.value",
+      "signature": "value(_ arg1: String) -> String",
+      "uses": [
+        "Environment"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "std.fs.FileError",
+      "signature": "FileError",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.fs.FileError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.fs.create",
+      "signature": "create(_ path: String, data: View[Byte]) -> Unit",
+      "uses": [
+        "FileSystem.Write"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.fs.FileError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.fs.list",
+      "signature": "list(_ arg1: String) -> Array[String]",
+      "uses": [
+        "FileSystem.Read"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.fs.FileError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.fs.read",
+      "signature": "read(_ path: String) -> String",
+      "uses": [
+        "FileSystem.Read"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.fs.FileError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.fs.size",
+      "signature": "size(_ arg1: String) -> Int",
+      "uses": [
+        "FileSystem.Read"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "std.http.HttpError",
+      "signature": "HttpError",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.http.HttpError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.http.body",
+      "signature": "body() -> String",
+      "uses": [
+        "Http"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.http.HttpError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.http.method",
+      "signature": "method() -> String",
+      "uses": [
+        "Http"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.http.HttpError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.http.respond",
+      "signature": "respond(status: Int, body: String, content_type: String) -> Unit",
+      "uses": [
+        "Http"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.http.HttpError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.http.target",
+      "signature": "target() -> String",
+      "uses": [
+        "Http"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "InputError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.io.read_line",
+      "signature": "read_line() -> Option[String]",
+      "uses": [
+        "Console"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "std.json.Decodable",
+      "signature": "interface type Decodable",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "std.json.DecodeError",
+      "signature": "DecodeError",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "std.json.Encodable",
+      "signature": "interface Encodable",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "std.json.EncodeError",
+      "signature": "EncodeError",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.json.DecodeError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.json.decode",
+      "signature": "decode[T: Decodable](_ text: String) -> T",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.json.EncodeError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.json.encode",
+      "signature": "encode[T: Encodable](_ value: T) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "Overflow"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.abs",
+      "signature": "abs(_ value: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.even?",
+      "signature": "even?(_ value: Int) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "Overflow"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.gcd",
+      "signature": "gcd(_ left: Int, _ right: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "Overflow"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.lcm",
+      "signature": "lcm(_ left: Int, _ right: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.max",
+      "signature": "max(_ left: Int, _ right: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.maximum",
+      "signature": "maximum(_ items: Array[Int]) -> Option[Int]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.min",
+      "signature": "min(_ left: Int, _ right: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.minimum",
+      "signature": "minimum(_ items: Array[Int]) -> Option[Int]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.odd?",
+      "signature": "odd?(_ value: Int) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "DivisionByZero",
+        "InexactDivision",
+        "Overflow"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.pow",
+      "signature": "pow(_ base: Int, _ exponent: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "Overflow"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.product",
+      "signature": "product(_ items: Array[Int]) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.sign",
+      "signature": "sign(_ value: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "NonFinite"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.sqrt",
+      "signature": "sqrt(_ arg1: Float) -> Float",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "Overflow"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.sum",
+      "signature": "sum(_ items: Array[Int]) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "std.net.NetworkError",
+      "signature": "NetworkError",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "GET --allow-http <exact URL> or --mock-network <response>"
+      ],
+      "fails": [
+        "std.net.NetworkError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.net.request",
+      "signature": "request(_ key: String) -> String",
+      "uses": [
+        "Network"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "std.path.PathError",
+      "signature": "PathError",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.path.extension",
+      "signature": "extension(_ arg1: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.path.PathError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.path.join",
+      "signature": "join(_ arg1: String, _ arg2: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.path.name",
+      "signature": "name(_ arg1: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.path.parent",
+      "signature": "parent(_ arg1: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.path.stem",
+      "signature": "stem(_ arg1: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.path.PathError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.path.with_extension",
+      "signature": "with_extension(_ arg1: String, _ arg2: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "std.text.TextError",
+      "signature": "TextError",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.text.ascii?",
+      "signature": "ascii?(_ arg1: String) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.text.blank?",
+      "signature": "blank?(_ arg1: String) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.text.compare",
+      "signature": "compare(_ arg1: String, _ arg2: String) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.concat",
+      "signature": "concat(_ arg1: String, _ arg2: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.text.count",
+      "signature": "count(_ arg1: String, _ arg2: String) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.text.ends_with?",
+      "signature": "ends_with?(_ arg1: String, _ arg2: String) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.from_decimal",
+      "signature": "from_decimal(_ arg1: Decimal) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.from_float",
+      "signature": "from_float(_ arg1: Float) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.from_int",
+      "signature": "from_int(_ arg1: Int) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.from_utf8",
+      "signature": "from_utf8(_ arg1: View[Byte]) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.join",
+      "signature": "join(_ arg1: Array[String], with: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.lines",
+      "signature": "lines(_ arg1: String) -> Array[String]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.lower_ascii",
+      "signature": "lower_ascii(_ arg1: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.text.parse_int",
+      "signature": "parse_int(_ arg1: String) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.remove_prefix",
+      "signature": "remove_prefix(_ arg1: String, _ arg2: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.remove_suffix",
+      "signature": "remove_suffix(_ arg1: String, _ arg2: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.repeat",
+      "signature": "repeat(_ arg1: String, times: Int) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.replace",
+      "signature": "replace(_ arg1: String, _ arg2: String, with: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.split",
+      "signature": "split(_ arg1: String, by: String) -> Array[String]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.text.starts_with?",
+      "signature": "starts_with?(_ arg1: String, _ arg2: String) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.trim",
+      "signature": "trim(_ arg1: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.trim_end",
+      "signature": "trim_end(_ arg1: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.trim_start",
+      "signature": "trim_start(_ arg1: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.upper_ascii",
+      "signature": "upper_ascii(_ arg1: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "type",
+      "name": "std.time.ClockError",
+      "signature": "ClockError",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.time.ClockError"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.time.parse_utc",
+      "signature": "parse_utc(_ arg1: String) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.time.ClockError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.time.unix_millis",
+      "signature": "unix_millis() -> Int",
+      "uses": [
+        "Clock"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.time.ClockError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.time.utc",
+      "signature": "utc(_ arg1: Int) -> String",
+      "uses": []
+    }
+  ],
+  "targets": [
+    "wasm",
+    "native"
+  ],
+  "version": 1
+}

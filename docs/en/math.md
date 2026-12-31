@@ -1,0 +1,25 @@
+# Math and scalar types
+
+Import `std.math` for operations such as greatest common divisors, powers and reductions. Check the failure set before composing operations.
+
+## Sum a list {#sum}
+
+`try math.sum([2, 3, 5])` yields `10`. Its caller must allow `Overflow` or handle the result with `match`. `math.gcd` can also overflow because the positive magnitude of `Int.min` is outside the range of `Int`.
+
+## std.math {#math}
+
+Array reductions process elements in order. Intermediate results must also fit.
+
+{{api:std.math}}
+
+## Built-in values {#types}
+
+These types are available from the prelude in every source file.
+
+{{api:Bool,Decimal,Float,Int,Unit}}
+
+## Arithmetic failures {#errors}
+
+Match the failure or allow it to propagate through the enclosing function.
+
+{{api:Overflow,InexactDivision,DivisionByZero,NonFinite,PrecisionLoss,Bounds}}

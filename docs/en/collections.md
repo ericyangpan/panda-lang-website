@@ -1,0 +1,45 @@
+# Collections and options
+
+An index can be missing without making the whole computation fail. `Option[T]` expresses that choice as `Some(value)` or `None`.
+
+## Look up an element {#lookup}
+
+{{demo:lookup}}
+
+Indexing starts at zero. The first lookup prints `Lin`. The second misses and prints `Guest`. A shorter version is `names.get(i).value_or("Guest")`. The fallback expression is evaluated even when a value exists.
+
+## Choose a collection {#choose}
+
+- `Array[T]` keeps a sequence. Use `append!` to add one item and `pop!` to remove the last one.
+- `Map[String, Int]()` creates an empty map. `get` preserves the difference between a missing key and a stored zero.
+- `use std.collections` makes `collections.unique([2, 1, 2])` available. The result keeps first appearances in order, giving `[2, 1]`.
+
+## Array {#array}
+
+Array methods use zero-based indices. A trailing `!` requires a writable receiver.
+
+{{api:Array}}
+
+## Map {#map}
+
+Use `keys()` and `values()` before making edits to keep their positions aligned.
+
+{{api:Map}}
+
+## Option and Result {#option}
+
+An option describes absence. A result preserves the reason for failure.
+
+{{api:Option,Result}}
+
+## Buffer and View {#buffer}
+
+A view retains read access to its source through the last use.
+
+{{api:Buffer,View}}
+
+## std.collections {#sets}
+
+Set operations work on arrays and keep the first occurrence of each selected item.
+
+{{api:std.collections}}
