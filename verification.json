@@ -1,9 +1,9 @@
 {
-  "compiler": "0.23.0",
+  "compiler": "0.24.0",
   "symbols": 192,
   "examples": 150,
   "sha256": {
-    "catalog": "371289f9adc183d202365de8463a3f3cb8c97cd3096659485decbb655879bcab",
+    "catalog": "76905e44832106e9c26a7edd7fa5e5880715cee758211f9a0148f2a4e14ff832",
     "grammar": "a7c9abf8b7e53ce3a1bc609e1a6717ce10cf43ab02a80e3a94ecd88efa32c524",
     "programs": "64dce6026f21636ea648852cd06dbf1fc64cb223552f218fc8810ab02f9c7741",
     "browser": "c40628f7c3af085c54b12ed02a80de9a9136a824dc6453d49c928063ca9fbf93",
