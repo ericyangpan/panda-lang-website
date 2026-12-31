@@ -32,6 +32,7 @@ const library = [
   ],
 ]
 const catalog = JSON.parse(readFileSync('public/capabilities.json', 'utf8'))
+const examples = JSON.parse(readFileSync('docs/examples.json', 'utf8'))
 const descriptions = JSON.parse(readFileSync('docs/symbols.json', 'utf8'))
 const fence = '```'
 const escape = (text) =>
@@ -79,7 +80,28 @@ function contract(symbol, zh) {
   })
   const summary = descriptions[symbol.name]?.[zh ? 'zh' : 'en']
   if (!summary) throw Error('Missing description for ' + symbol.name)
-  return '### ' + symbol.name + '\n\n' + summary + '\n\n' + blocks.join('\n\n')
+  if (symbol.kind === 'function') {
+    const example = examples[symbol.name]
+    if (!example) throw Error('Missing example for ' + symbol.name)
+    const code = (language, text) => [fence + language, text, fence].join('\n')
+    blocks.push(code('panda', example.source.trimEnd()))
+    if (example.command) blocks.push(code('sh', example.command))
+    if (example.request) {
+      blocks.push(
+        zh ? '在另一个终端发送请求' : 'Send a request from a second terminal',
+      )
+      blocks.push(code('sh', example.request))
+    }
+    const label = example.request
+      ? zh
+        ? '响应正文'
+        : 'Response body'
+      : zh
+        ? '预期输出'
+        : 'Expected output'
+    blocks.push('**' + label + '**', code('text', example.output))
+  }
+  return ['### ' + symbol.name, summary, ...blocks].join('\n\n')
 }
 
 function readPages(zh) {
@@ -155,10 +177,11 @@ function readPages(zh) {
 }
 
 function codeBlock({ text, lang = '' }, t) {
+  if (lang === 'text') return `<pre><code>${escape(text)}</code></pre>`
   const [type, file] = lang.split(' ')
   const code = type === 'panda' ? highlight(text) : escape(text)
   const copy = `<button type="button" class="copy-code" aria-label="${t.copy}" title="${t.copy}">${icon('copy')}</button>`
-  const header = `<div class="code-head">${icon(type === 'sh' ? 'terminal' : 'code')}${file ? file + '.panda' : type}${copy}${file ? `<button type="submit" class="run">${icon('play')}${t.run}</button>` : ''}</div>`
+  const header = `<div class="code-head">${icon(type === 'sh' ? 'terminal' : 'code')}${file ? file + '.panda' : type === 'panda' ? 'example.panda' : type}${copy}${file ? `<button type="submit" class="run">${icon('play')}${t.run}</button>` : ''}</div>`
   const pre = `<pre tabindex="0"><code>${code}</code></pre>`
   if (!file) return `<div class="snippet">${header}${pre}</div>`
   const input =
@@ -179,9 +202,21 @@ function renderPage(page, t) {
   return (
     render(page.intro) +
     page.sections
-      .map(({ label, id, isApi, body }) => {
+      .map(({ label, id, isApi, body }, index) => {
         const tag = isApi ? 'h3' : 'h2'
-        const html = isApi ? marked.parse(body) : render(body)
+        let html = render(body)
+        if (!isApi && page.library) {
+          const members = []
+          for (let n = index + 1; page.sections[n]?.isApi; n++) {
+            const member = page.sections[n]
+            if (examples[member.label])
+              members.push(
+                `<a href="#${member.id}">${member.label.replace(/^std\.\w+\./, '')}</a>`,
+              )
+          }
+          if (members.length)
+            html += `<div class="members">${members.join('')}</div>`
+        }
         return `<section class="${isApi ? 'contract' : 'chapter'}"><${tag} id="${id}"><a href="#${id}">${escape(label)}${icon('hash')}</a></${tag}>${html}</section>`
       })
       .join('')
@@ -197,10 +232,13 @@ export function buildDocs(base) {
     '',
     '[API contracts](' +
       base +
-      '/capabilities.json) · [All pages](' +
+      '/capabilities.json) · [Standard library examples](' +
+      base +
+      '/std/examples.json) · [All pages](' +
       base +
       '/llms-full.txt)',
   ]
+  const published = {}
   const full = []
   const redirects = []
   for (const zh of [false, true]) {
@@ -217,6 +255,18 @@ export function buildDocs(base) {
         redirects.push(legacy.slice(0, -1) + ' ' + p.url + ' 301')
       }
       const url = base + p.url
+      if (p.library && !zh) {
+        for (const { label, id, isApi } of p.sections) {
+          if (!isApi || !examples[label]) continue
+          published[label] = {
+            url: url + '#' + id,
+            zhUrl: base + '/zh' + p.url + '#' + id,
+            description: descriptions[label],
+            command: 'panda run example.panda',
+            ...examples[label],
+          }
+        }
+      }
       const dir = 'dist' + p.url
       mkdirSync(dir, { recursive: true })
       const md =
@@ -260,6 +310,14 @@ export function buildDocs(base) {
     }
     writeFileSync('dist' + root + 'search.json', JSON.stringify(search))
   }
+  writeFileSync(
+    'dist/std/examples.json',
+    JSON.stringify(
+      { compiler: catalog.compiler, examples: published },
+      null,
+      2,
+    ) + '\n',
+  )
   writeFileSync('dist/_redirects', redirects.join('\n') + '\n')
   writeFileSync('dist/llms.txt', index.join('\n') + '\n')
   writeFileSync('dist/llms-full.txt', full.join('\n---\n\n'))

@@ -303,7 +303,22 @@ th {
   border-top: 1px solid var(--line);
   padding: 1.25rem 0;
 }
-.contract pre {
+.members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 1rem 0 1.5rem;
+  font: 500 0.86rem/1.8 var(--mono);
+  color: var(--rust);
+}
+.members a:hover {
+  text-decoration: underline;
+}
+.contract .snippet pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.contract > pre {
   padding: 0.65rem 0.9rem;
   margin-top: 0.65rem;
   background: var(--tint);

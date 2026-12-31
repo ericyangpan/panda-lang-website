@@ -29,3 +29,5 @@ panda verify --json
 ## 读取纯文本文档 {#markdown}
 
 [llms.txt](/llms.txt) 提供双语索引。每页都有 Markdown 链接。[llms-full.txt](/llms-full.txt) 包含两种语言的完整文档、程序源码和 API 签名。
+
+用同一符号名查询[标准库示例](/std/examples.json)和 [API 目录](/capabilities.json)，先核对编译器版本。每个示例都有完整源码、运行命令和预期输出。HTTP 示例还包含在另一个终端发出的请求和预期响应正文。

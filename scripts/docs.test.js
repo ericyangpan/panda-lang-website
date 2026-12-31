@@ -99,3 +99,59 @@ test('each catalog symbol and example is published in both languages', () => {
     }
   }
 })
+
+test('both editions redirect legacy library pages and Markdown', () => {
+  const rules = new Set(read('/_redirects').trim().split('\n'))
+  for (const language of ['/', '/zh/']) {
+    for (const slug of ['collections', 'text', 'math', 'json', 'host']) {
+      for (const suffix of ['', '/', '/index.md']) {
+        const old = language + 'docs/' + slug + suffix
+        const path = language + 'std/' + slug + (suffix || '/')
+        assert.ok(rules.has(old + ' ' + path + ' 301'), old)
+        checkLink(path)
+      }
+    }
+  }
+})
+
+test('every callable has matching source and output in HTML, Markdown and JSON', () => {
+  const catalog = JSON.parse(read('/capabilities.json'))
+  const { compiler, examples } = JSON.parse(read('/std/examples.json'))
+  assert.equal(compiler, catalog.compiler)
+  const names = catalog.symbols
+    .filter((s) => s.kind === 'function')
+    .map((s) => s.name)
+    .sort()
+  assert.deepEqual(Object.keys(examples).sort(), names)
+  assert.deepEqual(
+    Object.keys(JSON.parse(readFileSync('docs/examples.json', 'utf8'))).sort(),
+    names,
+  )
+  for (const [name, example] of Object.entries(examples)) {
+    const { url, zhUrl, source, output, command } = example
+    assert.ok(source.includes('fn main()') && source.endsWith('\n'), name)
+    const call = name.split('.').at(-1)
+    assert.ok(source.includes(call + '(') || source.includes(call + '['), name)
+    assert.ok(command.includes('example.panda'), name)
+    for (const link of [url, zhUrl]) {
+      checkLink(link)
+      const { pathname, hash } = new URL(link)
+      const md = read(pathname + 'index.md')
+        .split('### ' + name + '\n')[1]
+        .split('\n##')[0]
+      assert.ok(md.includes('```panda\n' + source + '```'), name)
+      assert.ok(md.includes('```text\n' + output + '\n```'), name)
+      const html = pages
+        .get(pathname)
+        .split('id="' + hash.slice(1) + '"')[1]
+        .split('</section>')[0]
+      const text = html
+        .replace(/<[^>]+>/g, '')
+        .replaceAll('&lt;', '<')
+        .replaceAll('&gt;', '>')
+        .replaceAll('&amp;', '&')
+      assert.ok(text.includes(source.trimEnd()) && text.includes(output), name)
+      assert.match(html, /class="copy-code"/)
+    }
+  }
+})

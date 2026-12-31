@@ -31,8 +31,14 @@ npm test
 
 ## Documentation
 
-The English and Simplified Chinese pages at `/docs/` and `/zh/docs/` share an ordered page list in `scripts/docs.js`. Each Markdown file starts with a title and an introductory paragraph. Second-level headings use a matching `{#stable-id}` suffix in both languages. A `{{demo:name}}` block embeds a program from `examples/`. A `{{api:prefix}}` block selects entries by namespace or exact name.
+The English and Simplified Chinese pages under `/docs/`, `/std/`, `/zh/docs/` and `/zh/std/` share an ordered page list in `scripts/docs.js`. Each Markdown file starts with a title and an introductory paragraph. Second-level headings use a matching `{#stable-id}` suffix in both languages. A `{{demo:name}}` block embeds a program from `examples/`. A `{{api:prefix}}` block selects entries by namespace or exact name.
 
 `public/capabilities.json` is the development compiler's public contract catalog from `panda capabilities --json`. `docs/symbols.json` contains the English and Chinese descriptions. The website build does not need the compiler repository. It emits each article as HTML and `index.md`, a local search index per language, `sitemap.xml`, `llms.txt` and `llms-full.txt`.
 
 `npm test` builds the site and checks the links, translations, search targets, API coverage, Markdown exports and WebAssembly examples.
+
+## Standard library
+
+`docs/examples.json` maps each callable symbol to a standalone program and its expected output. The build uses these records for the bilingual API pages, Markdown and `/std/examples.json`. The default command is `panda run example.panda`. Host examples include the required input, grants or HTTP request.
+
+`npm run verify:examples` requires Panda 0.22.0 on PATH or an absolute `PANDA` path. It lints, checks and runs the published examples in temporary directories and compares their output. HTTP examples use a loopback server. Outbound requests use a mock response.

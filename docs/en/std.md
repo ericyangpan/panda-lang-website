@@ -25,3 +25,7 @@ Browse Panda’s built-in types and standard modules, or search for a symbol suc
 ## Reading signatures {#contracts}
 
 A trailing `!` requires a writable receiver. A trailing `?` usually marks a boolean query. `fails` lists possible failures and `uses` lists required capabilities. New to Panda? Start with the [developer docs](/docs/).
+
+## Running examples {#examples}
+
+Each function and method includes a complete program with its expected result. With Panda 0.22.0, save the program as `example.panda` in a fresh directory and run `panda run example.panda`. For host operations, use the commands shown below the code. The [example catalog](/std/examples.json) pairs each symbol with its source, invocation and expected result.

@@ -29,3 +29,5 @@ For `inspect` and `diff`, `ok: true` together with `checked: false` signals part
 ## Read the site as text {#markdown}
 
 Start with [llms.txt](/llms.txt) for the bilingual index. Each page has a Markdown link. [llms-full.txt](/llms-full.txt) contains both editions, including program sources and API signatures.
+
+Look up the same symbol in the [standard library examples](/std/examples.json) and the [API catalog](/capabilities.json). Check the compiler versions match. Each example includes a complete source file, command and expected output. HTTP examples include a second terminal request and the expected response body.
