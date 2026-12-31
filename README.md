@@ -73,7 +73,7 @@ npm run deploy -- /path/to/candidate
 
 The deployment checks the compiler and site commits, all kit digests and the staged files. Only the verified `site/` directory is sent to the existing `panda-lang-website` Worker at `dotpanda.dev`. The command never rebuilds the site. A single-host rehearsal requires both `--local` and `--dry-run`. For rollback use the previous verified artifact and its matching checkouts.
 
-The separate `panda-lang-redirect` Worker redirects `panda.yangpan.com` to the same path and query on `https://dotpanda.dev` with HTTP 308. Deploy changes to this redirect with `npx wrangler deploy --config redirect/wrangler.jsonc`. The main site deployment does not update it.
+A Cloudflare Single Redirect on the `yangpan.com` zone sends HTTP and HTTPS requests for `panda.yangpan.com` to `https://dotpanda.dev` with status 308, preserving the path and query string. The old hostname uses a proxied DNS record and has no Worker binding.
 
 ## License
 
