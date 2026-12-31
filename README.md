@@ -33,7 +33,7 @@ For `Array.get`, edit `examples/std/array/get.panda` and `get.stdout`. For `std.
 
 ## Verifying with a compiler
 
-Use trusted sibling checkouts named `panda-lang`, `panda-lang-tooling` and `panda-lang-website`. Install Node.js 24, npm, Python 3, Rust and a C compiler. These checks require a development compiler that exports language metadata and resolved standard calls. The earlier 0.19.0 compiler uses `.pnd` and cannot check the current examples.
+Use trusted sibling checkouts named `panda-lang`, `panda-lang-tooling` and `panda-lang-website`. Install Node.js 24, npm, Python 3, Rust and a C compiler. These checks require a development compiler that exports language metadata and resolved standard calls.
 
 ```sh
 npm ci

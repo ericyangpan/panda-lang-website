@@ -4,7 +4,7 @@
 
 ## 核对编译器 {#version}
 
-用编辑器配置的编译器执行 `panda --version` 和 `panda capabilities --json`，再[与项目终端核对](/zh/docs/projects/#install)。若两边使用的编译器不同，请指定项目编译器的绝对路径，重启语言服务器。只更新扩展无法将 `.pnd` 项目升级为 `.panda` 项目。
+用编辑器配置的编译器执行 `panda --version` 和 `panda capabilities --json`，再[与项目终端核对](/zh/docs/projects/#install)。若两边使用的编译器不同，请指定项目编译器的绝对路径，重启语言服务器。
 
 在 VS Code 中，把 `panda.server.path` 设为编译器的绝对路径。扩展只在受信任的工作区启动语言服务器。在 Neovim 中，可以先设置 `vim.g.panda_executable` 的绝对路径，再启用 Panda 语言服务器。
 

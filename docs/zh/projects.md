@@ -4,9 +4,7 @@
 
 ## 核对本地安装 {#install}
 
-在项目终端执行 `panda --version`。本指南对应的输出是 `panda {{version}}`，源文件使用 `.panda` 后缀。Panda 0.19.0 使用 `.pnd`。只改后缀无法补齐旧版缺少的接口，例如 [`math.midpoint`](/zh/std/math/#api-std.math.midpoint)。
-
-从旧版迁移时，检查应用、依赖和测试目录中的每个源文件，并对比迁移前后的测试数量。遗漏的 `.pnd` 测试不会被当前版本发现。
+在项目终端运行 `panda --version`，确认输出为 `panda {{version}}`。源文件使用 `.panda` 后缀。
 
 开发预览路径 `/next/` 的内容会更新。收藏 `/v/{{version}}/` 可固定到本版文档。如果你的平台还没有匹配的编译器或经过验证的安装包，可以先运行浏览器示例。
 
