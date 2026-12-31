@@ -16,7 +16,8 @@ export function setupNavigation({ accepts, anchors, swap, after }) {
   let pending = 0
   let entry = 0
   let serial = 0
-  history.scrollRestoration = 'manual'
+  // Cross-edition history can return to a new document with an empty positions map.
+  history.scrollRestoration = 'auto'
 
   function rememberEntry() {
     entry = ++serial

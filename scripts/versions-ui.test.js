@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { versionChoices } from '../public/versions-ui.js'
+import { replaceVersionLinks, versionChoices } from '../public/versions-ui.js'
 
 const read = (path) => readFileSync('dist' + path, 'utf8')
 const url = (path) => new URL(path, 'https://panda.yangpan.com')
@@ -138,4 +138,30 @@ test('invalid indexes or unsafe archive paths never supply a destination', () =>
       ['/next/', '/v/2.0.0/'],
     )
   }
+})
+
+test('an arriving index keeps focus on the same destination or the trigger', () => {
+  let focused
+  const link = (href) => ({ href, focus() { focused = this } })
+  const button = link(null)
+  const older = link('/v/1.0.0/zh/docs/?q=panda#examples')
+  const first = link('/next/zh/docs/')
+  const added = link('/v/2.0.0/zh/docs/')
+  const updated = link(older.href)
+  const list = {
+    ownerDocument: { activeElement: older },
+    contains(item) { return this.links.includes(item) },
+    replaceChildren(...items) { this.links = items },
+    querySelectorAll() { return this.links },
+    links: [first, older],
+  }
+  replaceVersionLinks(list, button, [first, added, updated])
+  assert.equal(focused, updated)
+  list.ownerDocument.activeElement = updated
+  replaceVersionLinks(list, button, [first, added])
+  assert.equal(focused, button)
+  focused = null
+  list.ownerDocument.activeElement = button
+  replaceVersionLinks(list, button, [first, added, updated])
+  assert.equal(focused, null)
 })
