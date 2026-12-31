@@ -1,3 +1,4 @@
+import { setupNavigation } from './docs-navigation.js'
 import './toggle-theme.js'
 import { execute } from './runtime.js'
 
@@ -15,16 +16,64 @@ function fit() {
 }
 fit()
 small.addEventListener('change', fit)
-$('.mobile-toc').onclick = (e) => {
-  if (e.target.closest('a')) $('.mobile-toc').open = false
+
+let anchors, sections
+function updatePage() {
+  anchors = [...document.querySelectorAll('.outline a')]
+  sections = anchors.map((a) => document.getElementById(a.hash.slice(1)))
+  $('.mobile-toc').onclick = (e) => {
+    if (e.target.closest('a')) $('.mobile-toc').open = false
+  }
+  for (const button of document.querySelectorAll('.copy-code')) {
+    const node = button.closest('.snippet').querySelector('pre code')
+    const icon = button.innerHTML
+    let timer
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(node.textContent)
+        button.textContent = copied
+        clearTimeout(timer)
+        timer = setTimeout(() => (button.innerHTML = icon), 1400)
+      } catch {
+        getSelection().selectAllChildren(node)
+      }
+    }
+  }
+
+  for (const form of document.querySelectorAll('[data-program]')) {
+    const output = form.querySelector('output')
+    const button = form.querySelector('.run')
+    const input = form.querySelector('input')
+    const ready = output.textContent
+    let id = 0
+    form.oninput = () => {
+      id++
+      button.disabled = false
+      output.textContent = ready
+      output.className = ''
+    }
+    form.onsubmit = async (event) => {
+      event.preventDefault()
+      const current = ++id
+      button.disabled = true
+      output.textContent = '…'
+      try {
+        const response = await fetch('/demos/' + form.dataset.program + '.wasm')
+        if (!response.ok) throw Error(response.status)
+        const result = await execute(await response.arrayBuffer(), input?.value)
+        if (current !== id) return
+        output.textContent = result
+        output.className = 'result'
+      } catch {
+        if (current !== id) return
+        output.textContent = failed
+        output.className = 'error'
+      } finally {
+        if (current === id) button.disabled = false
+      }
+    }
+  }
 }
-function language() {
-  $('.locale').hash = location.hash
-}
-language()
-addEventListener('hashchange', language)
-const anchors = [...document.querySelectorAll('.outline a')]
-const sections = anchors.map((a) => document.getElementById(a.hash.slice(1)))
 function track() {
   let index = sections.findLastIndex(
     (h) => h.getBoundingClientRect().top <= 130,
@@ -35,58 +84,10 @@ function track() {
     a.classList.toggle('current', i === Math.max(0, index)),
   )
 }
-track()
 addEventListener('scroll', track, { passive: true })
-
-for (const button of document.querySelectorAll('.copy-code')) {
-  const node = button.closest('.snippet').querySelector('pre code')
-  const icon = button.innerHTML
-  let timer
-  button.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(node.textContent)
-      button.textContent = copied
-      clearTimeout(timer)
-      timer = setTimeout(() => (button.innerHTML = icon), 1400)
-    } catch {
-      getSelection().selectAllChildren(node)
-    }
-  }
-}
-
-for (const form of document.querySelectorAll('[data-program]')) {
-  const output = form.querySelector('output')
-  const button = form.querySelector('.run')
-  const input = form.querySelector('input')
-  const ready = output.textContent
-  let id = 0
-  form.oninput = () => {
-    id++
-    button.disabled = false
-    output.textContent = ready
-    output.className = ''
-  }
-  form.onsubmit = async (event) => {
-    event.preventDefault()
-    const current = ++id
-    button.disabled = true
-    output.textContent = '…'
-    try {
-      const response = await fetch('/demos/' + form.dataset.program + '.wasm')
-      if (!response.ok) throw Error(response.status)
-      const result = await execute(await response.arrayBuffer(), input?.value)
-      if (current !== id) return
-      output.textContent = result
-      output.className = 'result'
-    } catch {
-      if (current !== id) return
-      output.textContent = failed
-      output.className = 'error'
-    } finally {
-      if (current === id) button.disabled = false
-    }
-  }
-}
+updatePage()
+track()
+setupNavigation({ directory, small, updatePage, track })
 
 const dialog = $('dialog')
 const input = $('dialog input')

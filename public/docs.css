@@ -631,3 +631,11 @@ dialog p {
   font-size: 0.96rem;
   margin: 0.38rem 0 0.62rem;
 }
+
+/* Keep chapter switches instant even when in-page anchors scroll smoothly. */
+.documentation main[tabindex="-1"]:focus {
+  outline: none;
+}
+.prose .linked-section {
+  color: var(--rust);
+}
