@@ -81,7 +81,10 @@ site('scripts/verify-guides.js')
 site('scripts/verify-rejections.js')
 site(
   '--test',
+  'scripts/archives.test.js',
   'scripts/changes.test.js',
+  'scripts/discovery.test.js',
+  'scripts/editions.test.js',
   'scripts/demos.test.js',
   'scripts/docs.test.js',
   'scripts/workflow.test.js',

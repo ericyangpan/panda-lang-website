@@ -1,8 +1,10 @@
+import { writeArchiveReceipt } from './archives.js'
 import { catalog, program } from './examples.js'
 import { copyFileSync, cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { english, chinese, github } from './content.js'
 import { highlight } from './highlight.js'
 import { buildDocs } from './docs.js'
+import { buildEditions } from './editions.js'
 import { icon } from './icons.js'
 
 const base = 'https://panda.yangpan.com'
@@ -128,3 +130,5 @@ mkdirSync('dist/zh')
 writeFileSync('dist/index.html', render(english, false))
 writeFileSync('dist/zh/index.html', render(chinese, true))
 buildDocs(base)
+buildEditions(base, catalog.compiler)
+writeArchiveReceipt('dist')

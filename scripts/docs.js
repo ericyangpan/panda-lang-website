@@ -7,7 +7,9 @@ import {
 } from './examples.js'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { marked } from 'marked'
+import { agentIntroduction, writeDiscovery } from './discovery.js'
 import { pageTemplate } from './docs-template.js'
+import { markdownLinks } from './editions.js'
 import { icon } from './icons.js'
 import { highlight } from './highlight.js'
 
@@ -281,23 +283,10 @@ function renderPage(page, t) {
 export function buildDocs(base) {
   const licenseUrl = base + '/LICENSE.txt'
   const links = [base + '/', base + '/zh/']
-  const index = [
-    '# Panda ' + catalog.compiler,
-    '',
-    '> Panda programming language documentation · Panda 编程语言文档',
-    '',
-    '[API contracts](' +
-      base +
-      '/capabilities.json) · [Standard library examples](' +
-      base +
-      '/std/examples.json) · [All pages](' +
-      base +
-      '/llms-full.txt)',
-    '',
-    '[MIT License](' + licenseUrl + ')',
-  ]
+  const intro = agentIntroduction(base, catalog.compiler, commands.lookup[0])
+  const index = [intro, '', '[MIT License](' + licenseUrl + ')']
   const published = {}
-  const full = []
+  const full = [intro + '\n']
   const redirects = []
   for (const zh of [false, true]) {
     const pages = readPages(zh)
@@ -326,7 +315,7 @@ export function buildDocs(base) {
       }
       const dir = 'dist' + p.url
       mkdirSync(dir, { recursive: true })
-      const md =
+      const article =
         p.source
           .replace(/^```panda (?:demo|guide) \w+$/gm, '```panda')
           .replace(/ \{#[\w-]+\}$/gm, '')
@@ -336,8 +325,10 @@ export function buildDocs(base) {
               '',
               `[${zh ? '网页版' : 'Web version'}](${url}) · [MIT](${licenseUrl})`,
             ].join('\n'),
-          )
-          .replaceAll('](/', '](' + base + '/') + '\n'
+          ) + '\n'
+      const md = markdownLinks(article, (href) =>
+        /^\/(?!\/)/.test(href) ? base + href : href,
+      )
       writeFileSync(dir + 'index.md', md)
       const html = pageTemplate({
         base,
@@ -384,4 +375,5 @@ export function buildDocs(base) {
       links.map((link) => `  <url><loc>${link}</loc></url>`).join('\n') +
       '\n</urlset>\n',
   )
+  writeDiscovery('dist', catalog.compiler)
 }

@@ -2,6 +2,7 @@ import { setupNavigation } from './navigation.js'
 import './toggle-theme.js'
 import { execute } from './runtime.js'
 
+const site = new URL('./', import.meta.url)
 const $ = (s) => document.querySelector(s)
 const directory = $('.directory')
 const small = matchMedia('(max-width: 53rem)')
@@ -57,7 +58,8 @@ function updatePage() {
       button.disabled = true
       output.textContent = '…'
       try {
-        const response = await fetch('/demos/' + form.dataset.program + '.wasm')
+        const url = new URL('demos/' + form.dataset.program + '.wasm', site)
+        const response = await fetch(url)
         if (!response.ok) throw Error(response.status)
         const result = await execute(await response.arrayBuffer(), input?.value)
         if (current !== id) return
@@ -88,7 +90,9 @@ updatePage()
 track()
 setupSearch()
 setupNavigation({
-  accepts: (path) => /^\/(zh\/)?(docs|std)\/(?:[\w-]+\/)?$/.test(path),
+  accepts: (path) =>
+    path.startsWith(site.pathname) &&
+    /^(zh\/)?(docs|std)\/(?:[\w-]+\/)?$/.test(path.slice(site.pathname.length)),
   anchors: '.prose h2[id], .prose h3[id]',
   swap(next, path) {
     const active = next.querySelector('.tree [aria-current]')
@@ -152,7 +156,7 @@ setupNavigation({
 
 function setupSearch() {
   const { root } = document.body.dataset
-  const zh = root.startsWith('/zh/')
+  const zh = root === site.pathname + 'zh/docs/'
 
   const dialog = $('dialog')
   const input = $('dialog input')

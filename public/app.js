@@ -78,7 +78,8 @@ find('form').onsubmit = async (event) => {
   run.disabled = true
   output.textContent = '…'
   try {
-    const response = await fetch('/demos/' + name + '.wasm')
+    const url = new URL('./demos/' + name + '.wasm', import.meta.url)
+    const response = await fetch(url)
     if (!response.ok) throw new Error(response.status)
     const text = await execute(await response.arrayBuffer(), input.value)
     if (revision !== id) return
