@@ -185,7 +185,9 @@ export function buildDocs(base) {
   const links = [base + '/', base + '/zh/']
   const index = [
     '# Panda ' + catalog.compiler,
+    '',
     '> Panda programming language documentation · Panda 编程语言文档',
+    '',
     '[API contracts](' +
       base +
       '/capabilities.json) · [All pages](' +
@@ -197,7 +199,7 @@ export function buildDocs(base) {
     const pages = readPages(zh)
     const search = []
     const root = pages[0].url
-    index.push('## ' + (zh ? '简体中文' : 'English'))
+    index.push('', '## ' + (zh ? '简体中文' : 'English'), '')
     for (const [i, p] of pages.entries()) {
       const url = base + p.url
       const dir = 'dist' + p.url
@@ -206,6 +208,9 @@ export function buildDocs(base) {
         p.source
           .replace(/^```panda \w+$/gm, '```panda')
           .replace(/ \{#[\w-]+\}$/gm, '')
+          .replace(/^# .+$/m, (heading) =>
+            [heading, '', '[' + (zh ? '网页版' : 'Web version') + '](' + url + ')'].join('\n'),
+          )
           .replaceAll('](/', '](' + base + '/') + '\n'
       writeFileSync(dir + 'index.md', md)
       const html = pageTemplate({
