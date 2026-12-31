@@ -587,6 +587,16 @@ details p {
   padding-bottom: 1.5rem;
   max-width: 65ch;
 }
+#faq p a {
+  color: var(--rust);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.project-links {
+  display: flex;
+  gap: 1.4rem;
+  color: var(--muted);
+}
 footer {
   flex-wrap: wrap;
   gap: 1rem;
@@ -827,6 +837,12 @@ footer .brand {
   .line:before {
     margin-right: 1.5ch;
     text-indent: 0;
+  }
+}
+@media (max-width: 32rem) {
+  .project-links {
+    order: 1;
+    width: 100%;
   }
 }
 @media (max-width: 24rem) {

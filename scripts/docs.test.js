@@ -5,6 +5,9 @@ import { test } from 'node:test'
 
 const read = (name) => readFileSync('dist' + name, 'utf8')
 const base = 'https://panda.yangpan.com'
+const repositories = ['', '-tooling', '-website'].map(
+  (suffix) => 'https://github.com/ericyangpan/panda-lang' + suffix,
+)
 const paths = [...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   (m) => new URL(m[1]).pathname,
 )
@@ -17,6 +20,7 @@ const ids = new Map(
 )
 function checkLink(href, path = '/') {
   const url = new URL(href, base + path)
+  if (repositories.includes(url.href)) return
   assert.equal(url.origin, base)
   if (!url.pathname.endsWith('/')) {
     assert.ok(existsSync('dist' + url.pathname), href)
@@ -42,6 +46,18 @@ test('all HTML links, files and anchors resolve', () => {
     assert.doesNotMatch(html, /\{\{(api|demo):|\/Users\/|\/private\/tmp\//)
   }
 })
+test('both home pages link to the public projects and distinguish the compiler versions', () => {
+  const { compiler } = JSON.parse(read('/capabilities.json'))
+  for (const path of ['/', '/zh/']) {
+    const html = pages.get(path)
+    const faq = html.split('id="faq"')[1].split('</section>')[0]
+    for (const href of repositories) assert(faq.includes('href="' + href + '"'))
+    for (const detail of ['0.19.0', '.pnd', compiler, '.panda'])
+      assert(faq.includes(detail), path + ' ' + detail)
+    assert(pages.get(path + 'docs/editor/').includes(repositories[1]))
+  }
+})
+
 test('all editions and machine-readable examples reference the project license', () => {
   const notice = readFileSync('LICENSE', 'utf8')
   assert.match(notice, /^MIT License\n/)

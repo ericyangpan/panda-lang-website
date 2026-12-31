@@ -1,6 +1,6 @@
 import { catalog, program } from './examples.js'
 import { copyFileSync, cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
-import { english, chinese } from './content.js'
+import { english, chinese, github } from './content.js'
 import { highlight } from './highlight.js'
 import { buildDocs } from './docs.js'
 import { icon } from './icons.js'
@@ -111,7 +111,10 @@ function render(t, zh) {
 </main>
 <footer class="wrap">
   ${brand}
-  <a href="/LICENSE.txt" rel="license">${zh ? 'MIT 许可证' : 'MIT License'}</a>
+  <div class="project-links">
+    <a href="${github}">GitHub</a>
+    <a href="/LICENSE.txt" rel="license">${zh ? 'MIT 许可证' : 'MIT License'}</a>
+  </div>
   <a href="#overview">${t.top} ${icon('arrow')}</a>
 </footer>
 </body>

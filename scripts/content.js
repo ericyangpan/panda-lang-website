@@ -1,4 +1,6 @@
-import { program } from './examples.js'
+import { catalog, program } from './examples.js'
+
+export const github = 'https://github.com/ericyangpan/panda-lang'
 
 // Keep the three introductory fragments tied to a tested source file.
 const square = program('demos', 'square').split('\n')
@@ -59,7 +61,11 @@ export const english = {
     ],
     [
       'Can I install Panda?',
-      'You can run these examples in your browser. They use the development compiler and the .panda file extension. The earlier 0.19.0 compiler uses .pnd files.',
+      `Build the <a href="${github}">compiler from source</a> to run Panda locally. Version 0.19.0 uses <code>.pnd</code> files. The examples here use <code>.panda</code> and the ${catalog.compiler} development compiler. You can try them in your browser without installing anything.`,
+    ],
+    [
+      'Is Panda open source?',
+      `Yes. The <a href="${github}">compiler</a>, <a href="${github}-tooling">editor tools</a> and <a href="${github}-website">website, docs and examples</a> are available on GitHub under the <a href="/LICENSE.txt" rel="license">MIT License</a>.`,
     ],
   ],
   top: 'Back to top',
@@ -116,7 +122,11 @@ export const chinese = {
     ],
     [
       '现在可以安装 Panda 吗？',
-      '本页示例可直接在浏览器中运行。示例使用开发版编译器和 .panda 文件后缀，较早的 0.19.0 编译器使用 .pnd 后缀。',
+      `可以从<a href="${github}">源码构建编译器</a>，在本地运行 Panda。0.19.0 使用 <code>.pnd</code> 文件。本站示例使用 ${catalog.compiler} 开发版和 <code>.panda</code> 文件，无需安装即可在浏览器中体验。`,
+    ],
+    [
+      'Panda 开源吗？',
+      `Panda 的<a href="${github}">编译器</a>、<a href="${github}-tooling">编辑器工具</a>和<a href="${github}-website">官网、文档与示例</a>均已在 GitHub 开源，采用 <a href="/LICENSE.txt" rel="license">MIT 许可证</a>。`,
     ],
   ],
   top: '回到顶部',

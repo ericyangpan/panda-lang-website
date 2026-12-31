@@ -15,7 +15,7 @@
 
 ## 语法与语义高亮 {#highlighting}
 
-Panda 的语法规则能识别 `.panda` 文件中的关键字、字面量和注释。VS Code 和 JetBrains 使用 TextMate 规则，Neovim 和 Zed 使用 Tree-sitter。
+[Panda 编辑器工具仓库](https://github.com/ericyangpan/panda-lang-tooling)提供了各编辑器的安装说明。Panda 的语法规则能识别 `.panda` 文件中的关键字、字面量和注释。VS Code 和 JetBrains 使用 TextMate 规则，Neovim 和 Zed 使用 Tree-sitter。
 
 需要语义高亮时，将支持 `textDocument/semanticTokens/full` 的客户端连接到开发版编译器。若 VS Code 找不到编译器，可将 `panda.server.path` 设为编译器的绝对路径。扩展只在受信任的工作区启动语言服务器。将 `panda.server.enabled` 设为 `false` 后，仍可使用语法高亮。
 
