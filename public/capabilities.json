@@ -1,5 +1,5 @@
 {
-  "compiler": "0.22.0",
+  "compiler": "0.23.0",
   "filter": null,
   "language": {
     "escapeCodes": [
@@ -367,6 +367,18 @@
       "uses": []
     },
     {
+      "constraints": [
+        "positive distances rotate left, negative distances rotate right"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.rotate!",
+      "receiver": "Array[T]",
+      "signature": "rotate!(_ distance: Int) -> Unit",
+      "uses": []
+    },
+    {
       "constraints": [],
       "fails": [
         "Bounds"
@@ -376,6 +388,21 @@
       "name": "Array.set!",
       "receiver": "Array[T]",
       "signature": "set!(_ index: Int, _ value: T) -> Unit",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "0 <= from <= to <= length()",
+        "to is exclusive"
+      ],
+      "fails": [
+        "Bounds"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.slice",
+      "receiver": "Array[T]",
+      "signature": "slice(from: Int, to: Int) -> Array[T]",
       "uses": []
     },
     {
@@ -738,6 +765,22 @@
     {
       "constraints": [
         "O(1)",
+        "first insertion order",
+        "returns None when index < 0 or index >= length()"
+      ],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Map.key_at",
+      "receiver": "Map[K, V]",
+      "signature": "key_at(_ index: Int) -> Option[K]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "O(1)",
         "first insertion order"
       ],
       "fails": [],
@@ -800,6 +843,22 @@
       "name": "Map.set!",
       "receiver": "Map[K, V]",
       "signature": "set!(_ key: K, _ value: V) -> Unit",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "O(1)",
+        "first insertion order",
+        "returns None when index < 0 or index >= length()"
+      ],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Map.value_at",
+      "receiver": "Map[K, V]",
+      "signature": "value_at(_ index: Int) -> Option[V]",
       "uses": []
     },
     {
@@ -939,6 +998,34 @@
       "kind": "type",
       "name": "Result",
       "signature": "Result[T, E]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T cannot be another Result"
+      ],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Result.err?",
+      "receiver": "Result[T, E]",
+      "signature": "err?() -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T cannot be another Result"
+      ],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "Result.ok?",
+      "receiver": "Result[T, E]",
+      "signature": "ok?() -> Bool",
       "uses": []
     },
     {
@@ -1159,6 +1246,17 @@
       "fails": [],
       "forbids": [],
       "kind": "function",
+      "name": "std.collections.duplicates",
+      "signature": "duplicates[T](_ items: Array[T]) -> Array[T]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T is a Map key"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
       "name": "std.collections.frequencies",
       "signature": "frequencies[T](_ items: Array[T]) -> Map[T, Int]",
       "uses": []
@@ -1172,6 +1270,17 @@
       "kind": "function",
       "name": "std.collections.intersection",
       "signature": "intersection[T](_ left: Array[T], _ right: Array[T]) -> Array[T]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "items sorted by T.before?"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.lower_bound",
+      "signature": "lower_bound[T: Ordered](_ items: Array[T], _ value: T) -> Int",
       "uses": []
     },
     {
@@ -1234,6 +1343,28 @@
       "kind": "function",
       "name": "std.collections.unique",
       "signature": "unique[T](_ items: Array[T]) -> Array[T]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "T is a Map key"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.unique?",
+      "signature": "unique?[T](_ items: Array[T]) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "items sorted by T.before?"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.upper_bound",
+      "signature": "upper_bound[T: Ordered](_ items: Array[T], _ value: T) -> Int",
       "uses": []
     },
     {
@@ -1477,6 +1608,19 @@
     },
     {
       "constraints": [],
+      "fails": [
+        "Bounds"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.clamp",
+      "signature": "clamp(_ value: Int, min: Int, max: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
       "fails": [],
       "forbids": [
         "HeapAlloc"
@@ -1532,6 +1676,17 @@
       "kind": "function",
       "name": "std.math.maximum",
       "signature": "maximum(_ items: Array[Int]) -> Option[Int]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.midpoint",
+      "signature": "midpoint(_ a: Int, _ b: Int) -> Int",
       "uses": []
     },
     {
@@ -1725,6 +1880,28 @@
     },
     {
       "constraints": [],
+      "fails": [
+        "std.path.PathError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.path.with_name",
+      "signature": "with_name(_ arg1: String, _ arg2: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.path.PathError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.path.with_stem",
+      "signature": "with_stem(_ arg1: String, _ arg2: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
       "fails": [],
       "forbids": [],
       "kind": "type",
@@ -1741,6 +1918,39 @@
       "kind": "function",
       "name": "std.text.ascii?",
       "signature": "ascii?(_ arg1: String) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.text.ascii_alphanumeric?",
+      "signature": "ascii_alphanumeric?(_ text: String) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.text.ascii_digits?",
+      "signature": "ascii_digits?(_ text: String) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.text.ascii_letters?",
+      "signature": "ascii_letters?(_ text: String) -> Bool",
       "uses": []
     },
     {
@@ -1834,6 +2044,17 @@
       ],
       "forbids": [],
       "kind": "function",
+      "name": "std.text.from_int_radix",
+      "signature": "from_int_radix(_ arg1: Int, base: Int) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [],
+      "kind": "function",
       "name": "std.text.from_utf8",
       "signature": "from_utf8(_ arg1: View[Byte]) -> String",
       "uses": []
@@ -1884,6 +2105,19 @@
     },
     {
       "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.text.parse_int_radix",
+      "signature": "parse_int_radix(_ arg1: String, base: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
       "fails": [],
       "forbids": [],
       "kind": "function",
@@ -1920,6 +2154,28 @@
       "kind": "function",
       "name": "std.text.replace",
       "signature": "replace(_ arg1: String, _ arg2: String, with: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.replace_first",
+      "signature": "replace_first(_ arg1: String, _ arg2: String, with: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.text.replace_last",
+      "signature": "replace_last(_ arg1: String, _ arg2: String, with: String) -> String",
       "uses": []
     },
     {
@@ -2004,6 +2260,17 @@
     },
     {
       "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.time.unix_days",
+      "signature": "unix_days(_ millis: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
       "fails": [
         "std.time.ClockError"
       ],
@@ -2024,6 +2291,17 @@
       "kind": "function",
       "name": "std.time.utc",
       "signature": "utc(_ arg1: Int) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.time.weekday",
+      "signature": "weekday(_ millis: Int) -> Int",
       "uses": []
     }
   ],

@@ -18,7 +18,7 @@ These methods are available directly on string values without an import.
 
 ## std.text {#text}
 
-Use `std.text` for Unicode whitespace, literal matching, splitting, joining and number formatting.
+Use `std.text` for Unicode whitespace, literal matching, splitting, joining and number formatting. Both `parse_int_radix` and `from_int_radix` take a `base:` argument. Parsing accepts an optional sign. Formatting uses lowercase letters.
 
 {{api:std.text}}
 

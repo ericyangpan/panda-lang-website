@@ -1,0 +1,8 @@
+use std.collections
+
+fn main()
+  uses Console
+
+  let sizes = [1, 3, 3, 7]
+  do print(collections.upper_bound(sizes, 3))
+  do print(collections.upper_bound(sizes, 0))

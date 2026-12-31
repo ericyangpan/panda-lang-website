@@ -28,7 +28,7 @@ Use separate grants for reading, listing and creating files.
 
 ## Time {#time}
 
-Formatting and parsing timestamps require no access to the current clock.
+Formatting, parsing and calendar calculations use the timestamp you provide. Only `unix_millis` reads the clock. `unix_days` and `weekday` both use UTC.
 
 {{api:Clock,std.time}}
 

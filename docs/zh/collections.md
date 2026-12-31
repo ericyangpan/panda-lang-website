@@ -16,19 +16,19 @@
 
 ## Array {#array}
 
-数组方法的索引从零开始。名称末尾的 `!` 要求接收者可写。
+数组方法的索引从零开始。名称末尾的 `!` 要求接收者可写。用 `slice` 获取独立数组，用 `view` 借用一段只读区间。
 
 {{api:Array}}
 
 ## Map {#map}
 
-先调用 `keys()` 和 `values()` 再修改映射，以保持键值位置对应。
+用 `key_at` 或 `value_at` 读取单个位置。键按首次插入的顺序排列。修改值会保留位置，删除键再插入会将它移到末尾。
 
 {{api:Map}}
 
 ## Option 与 Result {#option}
 
-可选值表示有无，结果则可以保留失败原因。
+可选值表示有无，结果则保留失败原因。只关心成败时用 `ok?` 或 `err?`，需要读取成功值或错误时用 `match`。
 
 {{api:Option,Result}}
 
@@ -40,6 +40,6 @@
 
 ## std.collections {#sets}
 
-集合操作接受数组，每个入选元素保留其首次出现的位置。
+用 `unique?` 检查键是否都不重复，用 `duplicates` 按首次出现的顺序列出重复的键。对已按 `T.before?` 排序的数组，`lower_bound` 和 `upper_bound` 给出相等元素所在区间的起点和终点。两个查找函数都不会检查数组是否有序。
 
 {{api:std.collections}}

@@ -1,0 +1,9 @@
+fn main()
+  uses Console
+
+  mut scores = Map[String, Int]()
+  scores.set!("Kai", 8)
+  scores.set!("Lin", 9)
+  scores.set!("Kai", 10)
+  do print(scores.key_at(0).value_or("missing"))
+  do print(scores.key_at(2).value_or("missing"))

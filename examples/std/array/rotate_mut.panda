@@ -1,0 +1,7 @@
+fn main()
+  uses Console
+
+  mut queue = ["Lin", "Bo", "Kai"]
+  queue.rotate!(1)
+  for name in queue
+    do print(name)

@@ -1,0 +1,8 @@
+use std.path
+
+fn main()
+  fails path.PathError
+  uses Console
+
+  let photo = "albums/cover.png"
+  do print(try path.with_name(photo, "thumbnail.jpg"))

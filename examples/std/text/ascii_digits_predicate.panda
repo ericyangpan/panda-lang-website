@@ -1,0 +1,8 @@
+use std.text
+
+fn main()
+  uses Console
+
+  do print(text.ascii_digits?("007"))
+  do print(text.ascii_digits?("-7"))
+  do print(text.ascii_digits?(""))

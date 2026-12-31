@@ -28,7 +28,7 @@
 
 ## 时间 {#time}
 
-格式化和解析时间戳无需访问当前时钟。
+格式化、解析和日历计算都使用传入的时间戳。只有 `unix_millis` 读取当前时钟。`unix_days` 和 `weekday` 均按 UTC 计算。
 
 {{api:Clock,std.time}}
 

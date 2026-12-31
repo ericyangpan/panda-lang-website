@@ -16,19 +16,19 @@ Indexing starts at zero. The first lookup prints `Lin`. The second misses and pr
 
 ## Array {#array}
 
-Array methods use zero-based indices. A trailing `!` requires a writable receiver.
+Array methods use zero-based indices. A trailing `!` requires a writable receiver. Use `slice` for an independent array or `view` to borrow a range for reading.
 
 {{api:Array}}
 
 ## Map {#map}
 
-Use `keys()` and `values()` before making edits to keep their positions aligned.
+Use `key_at` or `value_at` for one position. Positions follow the first insertion of each key. Updating a value keeps its position. Removing a key and inserting it again moves it to the end.
 
 {{api:Map}}
 
 ## Option and Result {#option}
 
-An option describes absence. A result preserves the reason for failure.
+An option describes absence. A result preserves the reason for failure. Use `ok?` or `err?` to check the outcome alone. Use `match` to read its value or error.
 
 {{api:Option,Result}}
 
@@ -40,6 +40,6 @@ A view retains read access to its source through the last use.
 
 ## std.collections {#sets}
 
-Set operations work on arrays and keep the first occurrence of each selected item.
+Use `unique?` to check for repeated keys and `duplicates` to list them in order of first appearance. For an array sorted by `T.before?`, `lower_bound` and `upper_bound` delimit the range of equal items. Neither search checks that the input is sorted.
 
 {{api:std.collections}}

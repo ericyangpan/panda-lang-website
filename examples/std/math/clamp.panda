@@ -1,0 +1,8 @@
+use std.math
+
+fn main()
+  fails Bounds
+  uses Console
+
+  do print(try math.clamp(125, min: 0, max: 100))
+  do print(try math.clamp(-4, min: 0, max: 100))

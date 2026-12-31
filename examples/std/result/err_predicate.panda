@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  do print((Int.max + 1).err?())
+  do print((12 + 3).err?())

@@ -1,0 +1,8 @@
+fn main()
+  uses Console
+
+  mut prices = Map[String, Int]()
+  prices.set!("tea", 8)
+  prices.set!("milk", 5)
+  do print(prices.value_at(1).value_or(0))
+  do print(prices.value_at(-1).value_or(0))

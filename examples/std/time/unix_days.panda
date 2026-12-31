@@ -1,0 +1,8 @@
+use std.time
+
+fn main()
+  uses Console
+
+  do print(time.unix_days(-1))
+  do print(time.unix_days(0))
+  do print(time.unix_days(86400000))

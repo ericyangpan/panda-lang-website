@@ -1,0 +1,7 @@
+use std.math
+
+fn main()
+  uses Console
+
+  do print(math.midpoint(-3, 0))
+  do print(math.midpoint(Int.min, Int.max))

@@ -47,6 +47,14 @@ const fence = '```'
 const escape = (text) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const constraints = {
+  '0 <= from <= to <= length()': '0 <= from <= to <= length()',
+  'to is exclusive': '不包含 to 所指的位置',
+  'T cannot be another Result': 'T 不能再是 Result 类型',
+  'returns None when index < 0 or index >= length()':
+    '当 index < 0 或 index >= length() 时返回 None',
+  'positive distances rotate left, negative distances rotate right':
+    '正数向左轮换，负数向右轮换',
+  'items sorted by T.before?': 'items 须按 T.before? 指定的顺序排列',
   '0 <= index <= length()': '0 <= index <= length()',
   '0 <= index < length()': '0 <= index < length()',
   '0 <= length <= length()': '0 <= length <= length()',

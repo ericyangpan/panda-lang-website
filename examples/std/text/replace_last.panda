@@ -1,0 +1,7 @@
+use std.text
+
+fn main()
+  fails text.TextError
+  uses Console
+
+  do print(try text.replace_last("ababa", "aba", with: "X"))

@@ -1,0 +1,7 @@
+use std.collections
+
+fn main()
+  uses Console
+
+  do print(collections.unique?([2, 5, 8]))
+  do print(collections.unique?([2, 5, 2]))

@@ -1,0 +1,6 @@
+fn main()
+  uses Console
+
+  let total = 25 + 17
+  do print(total.ok?())
+  do print((Int.max + 1).ok?())

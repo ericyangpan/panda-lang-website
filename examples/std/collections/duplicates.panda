@@ -1,0 +1,8 @@
+use std.collections
+
+fn main()
+  uses Console
+
+  let tags = ["red", "blue", "blue", "green", "red"]
+  for tag in collections.duplicates(tags)
+    do print(tag)

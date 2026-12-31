@@ -1,0 +1,8 @@
+fn main()
+  fails Bounds
+  uses Console
+
+  let fruit = ["pear", "plum", "lime", "fig"]
+  let pair = try fruit.slice(from: 1, to: 3)
+  for item in pair
+    do print(item)

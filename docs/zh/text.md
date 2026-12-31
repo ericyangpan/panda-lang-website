@@ -18,7 +18,7 @@ Panda 使用 UTF-8 保存字符串。计数或遍历前，先选择字节、Unic
 
 ## std.text {#text}
 
-使用 `std.text` 处理 Unicode 空白、字面匹配、分割、拼接和数字格式化。
+使用 `std.text` 处理 Unicode 空白、字面匹配、分割、拼接和数字格式化。`parse_int_radix` 和 `from_int_radix` 共享 `base:` 参数。解析时允许正负号，格式化时使用小写字母。
 
 {{api:std.text}}
 
