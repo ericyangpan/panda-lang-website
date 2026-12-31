@@ -279,6 +279,7 @@ function renderPage(page, t) {
 }
 
 export function buildDocs(base) {
+  const licenseUrl = base + '/LICENSE.txt'
   const links = [base + '/', base + '/zh/']
   const index = [
     '# Panda ' + catalog.compiler,
@@ -292,6 +293,8 @@ export function buildDocs(base) {
       '/std/examples.json) · [All pages](' +
       base +
       '/llms-full.txt)',
+    '',
+    '[MIT License](' + licenseUrl + ')',
   ]
   const published = {}
   const full = []
@@ -331,7 +334,7 @@ export function buildDocs(base) {
             [
               heading,
               '',
-              '[' + (zh ? '网页版' : 'Web version') + '](' + url + ')',
+              `[${zh ? '网页版' : 'Web version'}](${url}) · [MIT](${licenseUrl})`,
             ].join('\n'),
           )
           .replaceAll('](/', '](' + base + '/') + '\n'
@@ -367,7 +370,7 @@ export function buildDocs(base) {
   writeFileSync(
     'dist/std/examples.json',
     JSON.stringify(
-      { compiler: catalog.compiler, examples: published },
+      { compiler: catalog.compiler, license: 'MIT', licenseUrl, examples: published },
       null,
       2,
     ) + '\n',

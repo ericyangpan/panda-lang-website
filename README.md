@@ -58,6 +58,10 @@ The full check lints, type-checks and runs each standard library program in a te
 
 `npm run deploy` requires the matching compiler and editor tooling. It runs full verification before Wrangler can publish to the Worker `panda-lang-website` at `panda.yangpan.com`. A Git push runs CI without deploying. Public sibling repositories enable the cross-repository job. The native checks in that job require the matching compiler script.
 
+## License
+
+The website code, documentation and examples are available under the [MIT License](LICENSE). The published license is available as [plain text](https://panda.yangpan.com/LICENSE.txt). The website artwork and branding are separate from this grant. The [Inter](public/assets/inter-LICENSE.txt) and [JetBrains Mono](public/assets/jetbrains-mono-LICENSE.txt) fonts retain their own licenses.
+
 ## TODO
 
 - [ ] Publish versioned English and Simplified Chinese developer guides and standard library references for each Panda release, keeping earlier editions available. The first release to support versioned documentation is still undecided.

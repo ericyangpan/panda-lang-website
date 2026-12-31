@@ -82,6 +82,7 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
     <div class="doc-resources">
       <a href="${page.url}index.md">${icon('file')}Markdown</a>
       <a href="/llms.txt">llms.txt</a>
+      <a href="/LICENSE.txt" rel="license">MIT</a>
     </div>
     <div class="pager">${step(-1, local('← Previous', '← 上一页'))}${step(1, local('Next →', '下一页 →'))}</div>
   </main>
@@ -90,7 +91,7 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
     <div class="outline">${chapters}</div>
     <a href="${page.url}index.md">${icon('file')}${local('View Markdown', '查看 Markdown')}</a>
     <a href="/llms.txt">${icon('code')}llms.txt</a>
-    <small>v${version} · ${t.status}</small>
+    <small>v${version} · ${t.status} · <a href="/LICENSE.txt" rel="license">MIT</a></small>
   </aside>
 </div>
 <dialog aria-label="${search}" closedby="any">

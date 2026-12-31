@@ -1,5 +1,5 @@
 import { catalog, program } from './examples.js'
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { english, chinese } from './content.js'
 import { highlight } from './highlight.js'
 import { buildDocs } from './docs.js'
@@ -109,13 +109,18 @@ function render(t, zh) {
     <div>${t.faq.map(([q, a]) => `<details><summary>${q}${icon('plus')}</summary><p>${a}</p></details>`).join('')}</div>
   </section>
 </main>
-<footer class="wrap">${brand}<a href="#overview">${t.top} ${icon('arrow')}</a></footer>
+<footer class="wrap">
+  ${brand}
+  <a href="/LICENSE.txt" rel="license">${zh ? 'MIT 许可证' : 'MIT License'}</a>
+  <a href="#overview">${t.top} ${icon('arrow')}</a>
+</footer>
 </body>
 </html>`
 }
 
 rmSync('dist', { recursive: true, force: true })
 cpSync('public', 'dist', { recursive: true })
+copyFileSync('LICENSE', 'dist/LICENSE.txt')
 mkdirSync('dist/zh')
 writeFileSync('dist/index.html', render(english, false))
 writeFileSync('dist/zh/index.html', render(chinese, true))

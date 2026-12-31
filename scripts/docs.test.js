@@ -42,6 +42,21 @@ test('all HTML links, files and anchors resolve', () => {
     assert.doesNotMatch(html, /\{\{(api|demo):|\/Users\/|\/private\/tmp\//)
   }
 })
+test('all editions and machine-readable examples reference the project license', () => {
+  const notice = readFileSync('LICENSE', 'utf8')
+  assert.match(notice, /^MIT License\n/)
+  assert.equal(read('/LICENSE.txt'), notice)
+  const { license, licenseUrl } = JSON.parse(read('/std/examples.json'))
+  assert.equal(license, 'MIT')
+  assert.equal(licenseUrl, base + '/LICENSE.txt')
+  assert(read('/llms.txt').includes(licenseUrl))
+  for (const [path, html] of pages) {
+    assert(html.includes('href="/LICENSE.txt" rel="license"'), path)
+    if (path !== '/' && path !== '/zh/')
+      assert(read(path + 'index.md').includes(licenseUrl), path)
+  }
+})
+
 test('every article has matching translations, Markdown and index entries', () => {
   const full = read('/llms-full.txt')
   const index = read('/llms.txt')
