@@ -42,3 +42,7 @@ The English and Simplified Chinese pages under `/docs/`, `/std/`, `/zh/docs/` an
 `docs/examples.json` maps each callable symbol to a standalone program and its expected output. The build uses these records for the bilingual API pages, Markdown and `/std/examples.json`. The default command is `panda run example.panda`. Host examples include the required input, grants or HTTP request.
 
 `npm run verify:examples` requires Panda 0.22.0 on PATH or an absolute `PANDA` path. It lints, checks and runs the published examples in temporary directories and compares their output. HTTP examples use a loopback server. Outbound requests use a mock response.
+
+## TODO
+
+- [ ] Publish versioned English and Simplified Chinese developer guides and standard library references for each Panda release, keeping earlier editions available. The first release to support versioned documentation is still undecided.
