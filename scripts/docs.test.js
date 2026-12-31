@@ -2,14 +2,15 @@ import { loadExamples, demos } from './examples.js'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
+import { icon } from './icons.js'
 
 const read = (name) => readFileSync('dist' + name, 'utf8')
 const { compiler } = JSON.parse(read('/capabilities.json'))
 const base = 'https://dotpanda.dev'
 const repositories = [
   'https://github.com/panda-prime/panda',
-  'https://github.com/ericyangpan/panda-lang-tooling',
-  'https://github.com/ericyangpan/panda-lang-website',
+  'https://github.com/panda-prime/tooling',
+  'https://github.com/panda-prime/website',
 ]
 const paths = [...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   (m) => new URL(m[1]).pathname,
@@ -45,6 +46,19 @@ function checkLink(href, path = '/') {
 
 const inEdition = (path, root) =>
   path.startsWith(root) || path.startsWith(root.replace('/docs/', '/std/'))
+
+test('every page has an accessible icon-only link to its translation', () => {
+  for (const [path, html] of pages) {
+    const zh = path.startsWith('/zh/')
+    const target = zh ? path.slice(3) : '/zh' + path
+    const label = zh ? '切换到英文' : 'Switch to Chinese'
+    const link = html.match(/<a class="locale" ([^>]+)>(.*?)<\/a>/)
+    assert.ok(link, path)
+    assert.ok(link[1].includes(`href="${target}"`), path)
+    assert.ok(link[1].includes(`aria-label="${label}"`), path)
+    assert.equal(link[2], icon('languages'), path)
+  }
+})
 
 test('all HTML links, files and anchors resolve', () => {
   for (const [path, html] of pages) {

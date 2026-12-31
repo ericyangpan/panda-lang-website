@@ -79,17 +79,16 @@ export function setupNavigation({ accepts, anchors, swap, after }) {
     document.documentElement.lang = next.documentElement.lang
     const translated = next.querySelector('.locale')
     locale.replaceChildren(...translated.childNodes)
-    locale.lang = translated.lang
+    locale.hreflang = translated.hreflang
+    locale.ariaLabel = translated.ariaLabel
+    locale.title = translated.title
     document.querySelector('#theme').ariaLabel =
       next.querySelector('#theme').ariaLabel
     document.title = next.title
     const selector = metadata.join(',')
     document.head.querySelectorAll(selector).forEach((node) => node.remove())
     document.head.append(...next.head.querySelectorAll(selector))
-    locale.setAttribute(
-      'href',
-      next.querySelector('.locale').getAttribute('href'),
-    )
+    locale.setAttribute('href', translated.getAttribute('href'))
     displayed = path
   }
 

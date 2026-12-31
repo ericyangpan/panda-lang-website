@@ -3,8 +3,8 @@ const paths = {
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
   file: '<path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/>',
   hash: '<path d="M4 9h16M3 15h16M10 3 7 21M17 3l-3 18"/>',
-  globe:
-    '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>',
+  languages:
+    '<path d="M2 5h13M8.5 2v3M12 5c-1 5-4.5 9-9 11M5 8c1.3 2.6 3.4 4.8 6 6.3M12 22l5-12 5 12M13.7 18h6.6"/>',
   moon: '<path d="M21 13A9 9 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',

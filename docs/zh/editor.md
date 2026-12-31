@@ -23,7 +23,7 @@
 
 ## 语法与语义高亮 {#highlighting}
 
-[Panda 编辑器工具仓库](https://github.com/ericyangpan/panda-lang-tooling)提供了各编辑器的安装说明。Panda 的语法规则能识别 `.panda` 文件中的关键字、字面量和注释。VS Code 和 JetBrains 使用 TextMate 规则，Neovim 和 Zed 使用 Tree-sitter。
+[Panda 编辑器工具仓库](https://github.com/panda-prime/tooling)提供了各编辑器的安装说明。Panda 的语法规则能识别 `.panda` 文件中的关键字、字面量和注释。VS Code 和 JetBrains 使用 TextMate 规则，Neovim 和 Zed 使用 Tree-sitter。
 
 语义高亮需要客户端支持 `textDocument/semanticTokens/full`。发送请求前，请从服务器的 `initialize` 响应确认它也支持此功能。如果不支持，可以保留语法高亮，并用本地编译器查看[诊断](/zh/docs/diagnostics/)。
 
