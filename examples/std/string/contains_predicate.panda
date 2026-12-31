@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  let title = "Hello, Panda"
+  do print(title.contains?("Panda"))

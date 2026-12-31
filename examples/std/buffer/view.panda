@@ -1,0 +1,7 @@
+fn main()
+  uses Console
+
+  let samples = Buffer([7, 9])
+  let window = samples.view()
+  for sample in window
+    do print(sample)

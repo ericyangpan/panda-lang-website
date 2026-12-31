@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  let votes = [true, false, true]
+  do print(votes.count(true))

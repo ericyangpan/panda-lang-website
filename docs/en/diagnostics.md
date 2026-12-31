@@ -6,21 +6,11 @@ Use the diagnostic code and kind to identify an error. Display the message to a 
 
 Save this deliberately incomplete example as `broken.panda` and run `panda check broken.panda --json`.
 
-```panda
-fn main()
-  do print(42)
-```
+{{guide:broken}}
 
 The first diagnostic contains these fields.
 
-```json
-{
-  "code": "E0501",
-  "kind": "undeclared_effect",
-  "missingEffects": ["Console"],
-  "primary": { "file": "broken.panda", "startByte": 15, "endByte": 20 }
-}
-```
+{{diagnostic:broken}}
 
 If printing is intentional, add `uses Console` inside `main` before the statement. Otherwise remove the interaction. Recheck the result.
 

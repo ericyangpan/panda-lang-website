@@ -1,0 +1,6 @@
+fn main()
+  uses Console
+
+  let samples = Buffer([5, 8])
+  do print(samples.get(1).value_or(-1))
+  do print(samples.get(2).value_or(-1))

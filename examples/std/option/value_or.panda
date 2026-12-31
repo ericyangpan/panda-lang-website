@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  let name: Option[String] = None
+  do print(name.value_or("Guest"))

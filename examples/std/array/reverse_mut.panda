@@ -1,0 +1,7 @@
+fn main()
+  uses Console
+
+  mut steps = [1, 2, 3]
+  steps.reverse!()
+  for step in steps
+    do print(step)

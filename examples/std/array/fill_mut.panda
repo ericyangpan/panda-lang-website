@@ -1,0 +1,7 @@
+fn main()
+  uses Console
+
+  mut scores = [5, 2, 9]
+  scores.fill!(0)
+  for score in scores
+    do print(score)

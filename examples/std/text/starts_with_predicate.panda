@@ -1,0 +1,6 @@
+use std.text
+
+fn main()
+  uses Console
+
+  do print(text.starts_with?("https://example.org", "https://"))

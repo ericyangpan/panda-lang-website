@@ -6,12 +6,7 @@
 
 将这个函数添加到 `src/math/square.panda`。固定用例没有参数，返回 `Unit`。
 
-```panda
-fn test_negative_input()
-  match square(-3)
-    Ok(value) -> assert(value == 9)
-    Err(_) -> assert(false)
-```
+{{guide:negative_input}}
 
 通过的测试需要正常结束，并至少执行一次断言。没有执行断言的分支报告 `unchecked`。出现 `assertionFailed` 时，查看失败断言的位置。
 
@@ -19,10 +14,7 @@ fn test_negative_input()
 
 如果 `test_` 函数带有不可变的 `Int` 或 `Bool` 参数，运行器会生成输入。用种子重现输入序列。每个用例独立统计断言次数。
 
-```sh
-panda test --seed 42 --json
-panda verify --json
-```
+{{commands:test}}
 
 ## 验证改动 {#verify}
 

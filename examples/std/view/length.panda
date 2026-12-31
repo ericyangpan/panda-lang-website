@@ -1,0 +1,7 @@
+fn main()
+  fails Bounds
+  uses Console
+
+  let values = [10, 20, 30, 40]
+  let pair = try values.view(1..3)
+  do print(pair.length())

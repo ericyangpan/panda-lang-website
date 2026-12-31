@@ -1,0 +1,7 @@
+fn main()
+  fails Bounds
+  uses Console
+
+  mut bytes = Buffer[Byte](4, 0)
+  try bytes.set!(1, 255)
+  do print(bytes.get(1).value_or(-1))

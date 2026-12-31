@@ -8,22 +8,9 @@
 
 ## 派生记录编解码器 {#derive}
 
-将这些声明放在包模块中，例如 `src/main.panda` 的入口函数之前。
+将程序保存为一个新项目的 `src/main.panda`。解码时会填入缺省端口，程序先打印 `8080`，再输出编码后的配置。
 
-```panda
-use std.json
-
-pub type Settings
-  pub init
-  pub host: String
-  pub port: Int = 8080
-
-extend Settings as json.Encodable
-  derive
-
-extend type Settings as json.Decodable
-  derive
-```
+{{guide:settings}}
 
 两个方向都需要显式实现。派生要求字段公开，解码还要求公开构造器。解码器为缺失的 `port` 填入 `8080`，拒绝把显式的 `null` 当作整数，也拒绝重复键和未知键。
 

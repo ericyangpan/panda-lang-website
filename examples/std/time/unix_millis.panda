@@ -1,0 +1,8 @@
+use std.time
+
+fn main()
+  fails time.ClockError
+  uses Clock, Console
+
+  let now = try do time.unix_millis()
+  do print(now >= 0)

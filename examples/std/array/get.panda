@@ -1,0 +1,6 @@
+fn main()
+  uses Console
+
+  let names = ["Lin", "Kai"]
+  do print(names.get(1).value_or("Guest"))
+  do print(names.get(2).value_or("Guest"))

@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  let route = ["api", "v1", "users"]
+  do print(route.starts_with?(["api", "v1"]))

@@ -1,0 +1,68 @@
+{
+  "name": "Panda",
+  "scopeName": "source.panda",
+  "fileTypes": [
+    "panda"
+  ],
+  "patterns": [
+    {
+      "name": "comment.line.documentation.panda",
+      "match": "##.*$"
+    },
+    {
+      "name": "comment.line.number-sign.panda",
+      "match": "#.*$"
+    },
+    {
+      "name": "string.quoted.double.panda",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.panda",
+          "match": "\\\\(?:\"|\\\\|n|t|r|0)"
+        },
+        {
+          "name": "invalid.illegal.escape.panda",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "constant.numeric.panda",
+      "match": "(?<![\\p{XID_Continue}_])[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?d?"
+    },
+    {
+      "name": "constant.language.panda",
+      "match": "(?<![\\p{XID_Continue}_])(?:HalfEven|false|None|Some|true|Err|Ok)(?![\\p{XID_Continue}_]|(?:\\?|!))"
+    },
+    {
+      "name": "keyword.control.panda",
+      "match": "(?<![\\p{XID_Continue}_])(?:restrictions|interface|continue|discard|effects|forbids|derive|errors|extend|within|alias|break|const|fails|match|where|while|else|fail|loop|take|type|uses|and|for|let|mut|pkg|pub|try|use|as|do|fn|if|in|or|_)(?![\\p{XID_Continue}_]|(?:\\?|!))"
+    },
+    {
+      "name": "support.type.panda",
+      "match": "(?<![\\p{XID_Continue}_])(?:InexactDivision|DivisionByZero|PrecisionLoss|Environment|NativeError|InputError|HeapAlloc|Arguments|NonFinite|Overflow|Console|Decimal|Invalid|Network|Buffer|Option|Result|String|Bounds|Native|Array|Float|Clock|Bool|Byte|Self|Unit|View|Http|Int|Map)(?![\\p{XID_Continue}_]|(?:\\?|!))"
+    },
+    {
+      "name": "support.function.panda",
+      "match": "(?<![\\p{XID_Continue}_])(?:read_stdin|print)(?![\\p{XID_Continue}_]|(?:\\?|!))(?= *(?:\\[[^\\n(]*\\] *)?\\()"
+    },
+    {
+      "name": "entity.name.function.panda",
+      "match": "(?<![\\p{XID_Continue}_])[\\p{XID_Start}_][\\p{XID_Continue}_]*(?:\\?|!)?(?= *(?:\\[[^\\n(]*\\] *)?\\()"
+    },
+    {
+      "name": "entity.name.type.panda",
+      "match": "(?<![\\p{XID_Continue}_])\\p{Lu}[\\p{XID_Continue}_]*"
+    },
+    {
+      "name": "variable.other.panda",
+      "match": "(?<![\\p{XID_Continue}_])[\\p{XID_Start}_][\\p{XID_Continue}_]*(?:\\?|!)?"
+    },
+    {
+      "name": "keyword.operator.panda",
+      "match": "(?:\\.\\.=|\\*=|\\+=|-=|->|\\.\\.|//|<=|==|=>|>=|\\|>|\\$|%|\\(|\\)|\\*|\\+|,|-|\\.|/|:|<|=|>|@|\\[|\\]|\\|)"
+    }
+  ]
+}

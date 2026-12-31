@@ -1,0 +1,7 @@
+use std.math
+
+fn main()
+  fails DivisionByZero, InexactDivision, Overflow
+  uses Console
+
+  do print(try math.pow(2, 10))

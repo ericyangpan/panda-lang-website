@@ -1,0 +1,8 @@
+fn main()
+  fails Bounds
+  uses Console
+
+  let data = [10, 20, 30, 40]
+  let middle = try data.view(1..3)
+  for item in middle
+    do print(item)

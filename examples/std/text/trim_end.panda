@@ -1,0 +1,7 @@
+use std.text
+
+fn main()
+  uses Console
+
+  let name = text.trim_end("  Lin  ")
+  do print(name == "  Lin")

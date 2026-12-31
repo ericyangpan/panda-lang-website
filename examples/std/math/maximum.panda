@@ -1,0 +1,7 @@
+use std.math
+
+fn main()
+  uses Console
+
+  let scores = [42, 88, 61]
+  do print(math.maximum(scores).value_or(0))

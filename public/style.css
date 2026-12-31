@@ -440,6 +440,9 @@ pre:focus-visible {
   color: #898b84;
   user-select: none;
 }
+.comment {
+  color: #b0b7ab;
+}
 .keyword {
   color: var(--rust);
 }

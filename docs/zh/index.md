@@ -1,6 +1,6 @@
 # 第一个 Panda 程序
 
-在浏览器里运行一个完整的 Panda 程序。每个示例都由 Panda 0.22.0 编译成 WebAssembly，在你的设备上执行。
+在浏览器里运行一个完整的 Panda 程序。每个示例都由 Panda {{version}} 编译成 WebAssembly，在你的设备上执行。
 
 ## 打印问候语 {#hello}
 
@@ -8,7 +8,7 @@
 
 {{demo:first}}
 
-输出应为 `Hello, Panda!`。你可以复制源码，保存为 `first.panda`。编译器仍在内部开发，浏览器可以直接运行本指南附带的程序。
+输出应为 `Hello, Panda!`。你可以复制源码，保存为 `first.panda`。无需安装本地编译器即可在浏览器里运行这些示例。
 
 ## 读懂这三行 {#read}
 

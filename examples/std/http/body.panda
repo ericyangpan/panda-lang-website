@@ -1,0 +1,8 @@
+use std.http
+
+fn main()
+  fails http.HttpError
+  uses Http
+
+  let message = try do http.body()
+  try do http.respond(status: 200, body: message, content_type: "text/plain")

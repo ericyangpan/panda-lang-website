@@ -6,12 +6,22 @@
     "build": "node scripts/build.js",
     "test": "npm run build && node --test",
     "preview": "npm run build && wrangler dev",
-    "deploy": "npm test && wrangler deploy",
+    "deploy": "npm run verify:docs && wrangler deploy",
     "verify:examples": "npm run build && node scripts/verify-examples.js",
-    "demos": "node scripts/demos.js"
+    "demos": "node scripts/demos.js --sync",
+    "verify:docs": "node scripts/verify-docs.js",
+    "sync:compiler": "node scripts/verify-docs.js --sync",
+    "diff:compiler": "node scripts/verify-docs.js --diff"
   },
   "devDependencies": {
+    "@shikijs/core": "4.8.3",
+    "@shikijs/engine-oniguruma": "4.8.3",
     "marked": "18.4.5",
-    "wrangler": "4.147.0"
+    "wrangler": "4.177.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "8.23.4"
+    }
   }
 }

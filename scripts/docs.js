@@ -1,3 +1,10 @@
+import {
+  catalog,
+  program,
+  loadExamples,
+  defaultCommand,
+  guideFiles,
+} from './examples.js'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { marked } from 'marked'
 import { pageTemplate } from './docs-template.js'
@@ -31,13 +38,19 @@ const library = [
     ['std', 'collections', 'text', 'math', 'json', 'host'],
   ],
 ]
-const catalog = JSON.parse(readFileSync('public/capabilities.json', 'utf8'))
-const examples = JSON.parse(readFileSync('docs/examples.json', 'utf8'))
+const examples = loadExamples()
+const commands = JSON.parse(
+  readFileSync('examples/guides/commands.json', 'utf8'),
+)
 const descriptions = JSON.parse(readFileSync('docs/symbols.json', 'utf8'))
 const fence = '```'
 const escape = (text) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const constraints = {
+  '0 <= index <= length()': '0 <= index <= length()',
+  '0 <= index < length()': '0 <= index < length()',
+  '0 <= length <= length()': '0 <= length <= length()',
+  'O(1)': 'O(1)',
   'T is a storable value': 'T 是可存储的值',
   'copy on write': '写时复制',
   'T supports ==': 'T 支持 ==',
@@ -74,18 +87,24 @@ function contract(symbol, zh) {
       const items = form[key] ?? symbol[key]
       if (items.length) lines.push('  ' + key + ' ' + items.join(', '))
     }
-    for (const rule of form.constraints)
-      lines.push('# ' + (zh ? (constraints[rule] ?? rule) : rule))
+    for (const rule of form.constraints) {
+      if (zh && !constraints[rule])
+        throw Error(
+          'Missing constraint translation for ' + symbol.name + ' ' + rule,
+        )
+      lines.push('# ' + (zh ? constraints[rule] : rule))
+    }
     return [fence + 'text', ...lines, fence].join('\n')
   })
   const summary = descriptions[symbol.name]?.[zh ? 'zh' : 'en']
-  if (!summary) throw Error('Missing description for ' + symbol.name)
+  if (!summary?.trim()) throw Error('Missing description for ' + symbol.name)
   if (symbol.kind === 'function') {
     const example = examples[symbol.name]
     if (!example) throw Error('Missing example for ' + symbol.name)
     const code = (language, text) => [fence + language, text, fence].join('\n')
     blocks.push(code('panda', example.source.trimEnd()))
-    if (example.command) blocks.push(code('sh', example.command))
+    if (example.command !== defaultCommand)
+      blocks.push(code('sh', example.command))
     if (example.request) {
       blocks.push(
         zh ? '在另一个终端发送请求' : 'Send a request from a second terminal',
@@ -114,17 +133,32 @@ function readPages(zh) {
         (isLibrary ? 'std/' : 'docs/') +
         (slug === 'index' || slug === 'std' ? '' : slug + '/')
       const url = (zh ? '/zh/' : '/') + path
-      const source = readFileSync(
+      const template = readFileSync(
         'docs/' + (zh ? 'zh' : 'en') + '/' + slug + '.md',
         'utf8',
       )
+      marked.walkTokens(marked.lexer(template), (token) => {
+        if (token.type === 'code' && !['json', 'text'].includes(token.lang))
+          throw Error('Use a checked demo, guide or command block in ' + slug)
+      })
+      const source = template
         .trim()
-        .replace(/\{\{demo:(\w+)\}\}/g, (_, file) => {
-          const program = readFileSync(
-            'examples/' + file + '.panda',
-            'utf8',
-          ).trimEnd()
-          return [fence + 'panda ' + file, program, fence].join('\n')
+        .replaceAll('{{version}}', catalog.compiler)
+        .replace(/\{\{commands:(\w+)\}\}/g, (_, key) =>
+          [fence + 'sh', ...commands[key], fence].join('\n'),
+        )
+        .replace(/\{\{(demo|guide|diagnostic):(\w+)\}\}/g, (_, mode, file) => {
+          if (mode === 'diagnostic')
+            return [
+              fence + 'json',
+              readFileSync(
+                'examples/guides/' + file + '.json',
+                'utf8',
+              ).trimEnd(),
+              fence,
+            ].join('\n')
+          const code = program(mode + 's', file).trimEnd()
+          return [fence + 'panda ' + mode + ' ' + file, code, fence].join('\n')
         })
         .replace(/\{\{api:([\w.,]+)\}\}/g, (_, list) =>
           list
@@ -143,6 +177,8 @@ function readPages(zh) {
             })
             .join('\n\n'),
         )
+      if (/\{\{[\w:]+/.test(source))
+        throw Error('Unresolved directive in ' + slug)
       const [start, ...rest] = source.split(/\n(?=##+ )/)
       const [title, ...intro] = start.slice(2).trim().split('\n')
       const sections = rest.map((part) => {
@@ -177,12 +213,23 @@ function readPages(zh) {
 }
 
 function codeBlock({ text, lang = '' }, t) {
-  if (lang === 'text') return `<pre><code>${escape(text)}</code></pre>`
-  const [type, file] = lang.split(' ')
+  if (lang === 'text')
+    return `<pre role="region" aria-label="${t.plainText}" tabindex="0"><code>${escape(text)}</code></pre>`
+  const [type, mode, name] = lang.split(' ')
+  const file = mode === 'demo' ? name : undefined
+  const label =
+    mode === 'guide'
+      ? guideFiles[name]
+      : file
+        ? file + '.panda'
+        : type === 'panda'
+          ? 'example.panda'
+          : type
+  if (!label) throw Error('Missing code label for ' + lang)
   const code = type === 'panda' ? highlight(text) : escape(text)
   const copy = `<button type="button" class="copy-code" aria-label="${t.copy}" title="${t.copy}">${icon('copy')}</button>`
-  const header = `<div class="code-head">${icon(type === 'sh' ? 'terminal' : 'code')}${file ? file + '.panda' : type === 'panda' ? 'example.panda' : type}${copy}${file ? `<button type="submit" class="run">${icon('play')}${t.run}</button>` : ''}</div>`
-  const pre = `<pre tabindex="0"><code>${code}</code></pre>`
+  const header = `<div class="code-head">${icon(type === 'sh' ? 'terminal' : 'code')}${label}${copy}${file ? `<button type="submit" class="run">${icon('play')}${t.run}</button>` : ''}</div>`
+  const pre = `<pre role="region" aria-label="${label}" tabindex="0"><code>${code}</code></pre>`
   if (!file) return `<div class="snippet">${header}${pre}</div>`
   const input =
     file === 'hello'
@@ -262,7 +309,6 @@ export function buildDocs(base) {
             url: url + '#' + id,
             zhUrl: base + '/zh' + p.url + '#' + id,
             description: descriptions[label],
-            command: 'panda run example.panda',
             ...examples[label],
           }
         }
@@ -271,7 +317,7 @@ export function buildDocs(base) {
       mkdirSync(dir, { recursive: true })
       const md =
         p.source
-          .replace(/^```panda \w+$/gm, '```panda')
+          .replace(/^```panda (?:demo|guide) \w+$/gm, '```panda')
           .replace(/ \{#[\w-]+\}$/gm, '')
           .replace(/^# .+$/m, (heading) =>
             [

@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  let icon = "🐼"
+  do print(icon.bytes().length())

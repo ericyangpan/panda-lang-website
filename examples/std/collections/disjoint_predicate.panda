@@ -1,0 +1,6 @@
+use std.collections
+
+fn main()
+  uses Console
+
+  do print(collections.disjoint?([1, 3, 5], [2, 4]))

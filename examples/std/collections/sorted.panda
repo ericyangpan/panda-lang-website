@@ -1,0 +1,7 @@
+use std.collections
+
+fn main()
+  uses Console
+
+  for item in collections.sorted([9, 2, 5])
+    do print(item)

@@ -1,0 +1,6 @@
+fn main()
+  uses Console
+
+  let bytes = "AB".bytes()
+  do print(bytes.get(0).value_or(-1))
+  do print(bytes.get(2).value_or(-1))

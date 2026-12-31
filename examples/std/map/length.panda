@@ -1,0 +1,7 @@
+fn main()
+  uses Console
+
+  mut stock = Map[String, Int]()
+  stock.set!("tea", 6)
+  stock.set!("tea", 7)
+  do print(stock.length())

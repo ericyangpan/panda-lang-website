@@ -1,0 +1,8 @@
+fn main()
+  fails Bounds
+  uses Console
+
+  mut scores = [90, 82, 74, 69]
+  try scores.truncate!(2)
+  for score in scores
+    do print(score)

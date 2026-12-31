@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  let path = ["src", "lib", "main.panda"]
+  do print(path.ends_with?(["lib", "main.panda"]))

@@ -1,0 +1,7 @@
+use std.collections
+
+fn main()
+  uses Console
+
+  for item in collections.intersection([3, 1, 2, 3], [2, 3, 4])
+    do print(item)

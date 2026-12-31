@@ -1,0 +1,8 @@
+fn main()
+  uses Console
+
+  mut stock = Map[String, Int]()
+  stock.set!("tea", 6)
+  stock.set!("coffee", 3)
+  for key in stock.keys()
+    do print(key)

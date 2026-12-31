@@ -1,0 +1,11 @@
+fn main()
+  uses Console
+
+  mut stock = Map[String, Int]()
+  stock.set!("tea", 6)
+  mut update = Map[String, Int]()
+  update.set!("tea", 8)
+  update.set!("coffee", 3)
+  stock.merge!(update)
+  for count in stock.values()
+    do print(count)

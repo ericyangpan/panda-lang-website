@@ -1,4 +1,5 @@
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { catalog, program } from './examples.js'
+import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { english, chinese } from './content.js'
 import { highlight } from './highlight.js'
 import { buildDocs } from './docs.js'
@@ -56,7 +57,7 @@ function render(t, zh) {
         <a class="primary" href="#examples">${t.try} ${icon('arrow')}</a>
         <a class="secondary" href="${link}docs/">${icon('book')} ${zh ? '阅读文档' : 'Read the docs'}</a>
       </div>
-      <div class="version"><span>v0.22.0</span> ${t.status}</div>
+      <div class="version"><span>v${catalog.compiler}</span> ${t.status}</div>
     </div>
     <img class="art" width="1536" height="1024" src="/assets/panda.webp" fetchpriority="high" alt="">
   </section>
@@ -74,11 +75,8 @@ function render(t, zh) {
       <form id="demo">
         ${programs
           .map((name, i) => {
-            const code = readFileSync(
-              'examples/' + name + '.panda',
-              'utf8',
-            ).trimEnd()
-            return `<pre id="${name}" tabindex="0" aria-label="${name}.panda" ${i ? 'hidden' : ''}><code>${code
+            const code = program('demos', name).trimEnd()
+            return `<pre role="region" id="${name}" tabindex="0" aria-label="${name}.panda" ${i ? 'hidden' : ''}><code>${code
               .split('\n')
               .map((line) => `<span class="line">${highlight(line)}</span>`)
               .join('\n')}</code></pre>`

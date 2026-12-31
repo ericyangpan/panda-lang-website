@@ -1,0 +1,7 @@
+fn main()
+  fails Bounds
+  uses Console
+
+  let scores = [5, 9]
+  let score = try scores.get(1).require(Bounds)
+  do print(score)

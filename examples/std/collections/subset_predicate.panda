@@ -1,0 +1,6 @@
+use std.collections
+
+fn main()
+  uses Console
+
+  do print(collections.subset?(["tea", "milk"], ["tea"]))

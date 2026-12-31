@@ -1,0 +1,8 @@
+fn main()
+  uses Console
+
+  mut stock = Map[String, Int]()
+  stock.set!("tea", 6)
+  let removed = stock.remove!("tea")
+  do print(removed.value_or(0))
+  do print(stock.contains?("tea"))

@@ -1,3 +1,4 @@
+import { loadExamples, demos } from './examples.js'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
@@ -74,11 +75,29 @@ test('every article has matching translations, Markdown and index entries', () =
     }
   }
 })
+test('code blocks identify the right files in both languages', () => {
+  for (const root of ['/', '/zh/']) {
+    for (const [slug, file] of [
+      ['docs/diagnostics', 'broken.panda'],
+      ['docs/tests', 'src/math/square.panda'],
+      ['std/json', 'src/main.panda'],
+      ['std/text', 'example.panda'],
+    ]) {
+      const page = pages.get(root + slug + '/')
+      assert(page.includes('aria-label="' + file + '"'), slug)
+      assert(page.includes('>' + file + '<button'), slug)
+    }
+  }
+  for (const [path, html] of pages)
+    for (const [pre] of html.matchAll(/<pre\b[^>]*>/g)) {
+      assert.match(pre, /role="region"/, path)
+      assert.match(pre, /tabindex="0"/, path)
+      assert.match(pre, /aria-label="[^"]+"/, path)
+    }
+})
+
 test('each catalog symbol and example is published in both languages', () => {
   const catalog = JSON.parse(read('/capabilities.json'))
-  const demos = readdirSync('examples')
-    .map((f) => f.replace(/\.panda$/, ''))
-    .sort()
   for (const root of ['/docs/', '/zh/docs/']) {
     const local = paths.filter((path) => inEdition(path, root))
     const symbols = local.flatMap((path) =>
@@ -93,7 +112,7 @@ test('each catalog symbol and example is published in both languages', () => {
       assert.ok(existsSync('dist/demos/' + name + '.wasm'))
       assert.ok(
         read('/llms-full.txt').includes(
-          readFileSync('examples/' + name + '.panda', 'utf8'),
+          readFileSync('examples/demos/' + name + '.panda', 'utf8'),
         ),
       )
     }
@@ -123,10 +142,7 @@ test('every callable has matching source and output in HTML, Markdown and JSON',
     .map((s) => s.name)
     .sort()
   assert.deepEqual(Object.keys(examples).sort(), names)
-  assert.deepEqual(
-    Object.keys(JSON.parse(readFileSync('docs/examples.json', 'utf8'))).sort(),
-    names,
-  )
+  assert.deepEqual(Object.keys(loadExamples()).sort(), names)
   for (const [name, example] of Object.entries(examples)) {
     const { url, zhUrl, source, output, command } = example
     assert.ok(source.includes('fn main()') && source.endsWith('\n'), name)

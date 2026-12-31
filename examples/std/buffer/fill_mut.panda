@@ -1,0 +1,7 @@
+fn main()
+  uses Console
+
+  mut flags = Buffer([true, true])
+  flags.fill!(false)
+  for flag in flags
+    do print(flag)

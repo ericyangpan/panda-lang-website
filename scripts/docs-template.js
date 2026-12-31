@@ -13,7 +13,10 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
   const search = local('Search docs', '搜索文档')
   const toc = local('On this page', '本页内容')
   const close = local('Close', '关闭')
-  const title = page.title === section ? section + ' · Panda' : page.title + ' · Panda ' + section
+  const title =
+    page.title === section
+      ? section + ' · Panda'
+      : page.title + ' · Panda ' + section
   const chapters = page.sections
     .filter((s) => !s.isApi)
     .map((s) => `<a href="#${s.id}">${s.label}</a>`)

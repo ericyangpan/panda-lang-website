@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  let queue = ["Lin", "Kai"]
+  do print(queue.first().value_or("Guest"))

@@ -1,0 +1,9 @@
+use std.text
+
+fn main()
+  fails text.TextError
+  uses Console
+
+  let lines = try text.lines("one\r\ntwo\n")
+  for line in lines
+    do print(line)

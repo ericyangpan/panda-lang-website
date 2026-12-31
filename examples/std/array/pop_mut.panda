@@ -1,0 +1,6 @@
+fn main()
+  uses Console
+
+  mut stack = ["undo"]
+  do print(stack.pop!().value_or("empty"))
+  do print(stack.pop!().value_or("empty"))

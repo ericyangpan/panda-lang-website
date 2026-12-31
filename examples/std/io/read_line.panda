@@ -1,0 +1,8 @@
+use std.io
+
+fn main()
+  fails InputError
+  uses Console
+
+  let line = try do io.read_line()
+  do print(line.value_or("No input"))

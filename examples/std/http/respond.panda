@@ -1,0 +1,7 @@
+use std.http
+
+fn main()
+  fails http.HttpError
+  uses Http
+
+  try do http.respond(status: 200, body: "online", content_type: "text/plain")

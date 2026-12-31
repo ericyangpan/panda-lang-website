@@ -1,3 +1,11 @@
+import { program } from './examples.js'
+
+// Keep the three introductory fragments tied to a tested source file.
+const square = program('demos', 'square').split('\n')
+const signature = square[0]
+const failure = square.find((line) => line.startsWith('  fails ')).trim()
+const capability = square.find((line) => line.startsWith('  uses ')).trim()
+
 export const english = {
   title: 'Panda — The Panda Programming Language',
   nav: ['Overview', 'Examples', 'Language guide', 'FAQ'],
@@ -9,6 +17,7 @@ export const english = {
   guide: 'Language guide',
   status: 'In development',
   run: 'Run',
+  plainText: 'Plain text',
   copy: 'Copy code',
   copied: 'Copied',
   input: 'Input',
@@ -25,17 +34,17 @@ export const english = {
   lessons: [
     [
       'Read a signature',
-      'fn square(_ x: Int) -> Int',
+      signature,
       'The parameter x is a signed 64-bit integer. The underscore lets you call the function as <code>square(12)</code>. The arrow gives the return type.',
     ],
     [
       'Handle a failure',
-      'fails Overflow',
+      failure,
       'Multiplication can overflow. The <code>try</code> in square passes that failure to its caller. A <code>match</code> lets the caller handle <code>Ok</code> and <code>Err</code> separately.',
     ],
     [
       'Declare a capability',
-      'uses Console',
+      capability,
       'A function that prints a value needs the Console capability. The <code>do</code> in <code>do print(value)</code> marks the interaction. The compiler checks that the caller has declared it.',
     ],
   ],
@@ -50,7 +59,7 @@ export const english = {
     ],
     [
       'Can I install Panda?',
-      'The compiler is in development and is not yet publicly available. You can run the examples on this page without installing anything.',
+      'You can run these examples in your browser. They use the development compiler and the .panda file extension. The earlier 0.19.0 compiler uses .pnd files.',
     ],
   ],
   top: 'Back to top',
@@ -66,6 +75,7 @@ export const chinese = {
   guide: '语言指南',
   status: '开发中',
   run: '运行',
+  plainText: '纯文本',
   copy: '复制代码',
   copied: '已复制',
   input: '输入',
@@ -81,17 +91,17 @@ export const chinese = {
   lessons: [
     [
       '读懂函数签名',
-      'fn square(_ x: Int) -> Int',
+      signature,
       '参数 x 是一个 64 位有符号整数。下划线表示调用时可以省略参数名，直接写 <code>square(12)</code>。箭头后面是返回类型。',
     ],
     [
       '处理失败',
-      'fails Overflow',
+      failure,
       '整数乘法可能溢出。square 里的 <code>try</code> 把失败传给调用方，调用方用 <code>match</code> 分别处理 <code>Ok</code> 和 <code>Err</code>。',
     ],
     [
       '声明所需能力',
-      'uses Console',
+      capability,
       '打印内容需要 Console 能力。<code>do print(value)</code> 中的 <code>do</code> 标记了这次交互。编译器会检查调用方是否声明了所需能力。',
     ],
   ],
@@ -106,7 +116,7 @@ export const chinese = {
     ],
     [
       '现在可以安装 Panda 吗？',
-      '编译器仍在开发中，暂未开放下载。无需安装任何工具就能运行本页示例。',
+      '本页示例可直接在浏览器中运行。示例使用开发版编译器和 .panda 文件后缀，较早的 0.19.0 编译器使用 .pnd 后缀。',
     ],
   ],
   top: '回到顶部',

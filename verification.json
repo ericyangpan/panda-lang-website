@@ -1,0 +1,12 @@
+{
+  "compiler": "0.22.0",
+  "symbols": 169,
+  "examples": 127,
+  "sha256": {
+    "catalog": "64c7068e3ab716890fb6588159721569dd2f3bc242b270746e6d98f7e4ca7647",
+    "grammar": "a7c9abf8b7e53ce3a1bc609e1a6717ce10cf43ab02a80e3a94ecd88efa32c524",
+    "programs": "8c78941043146ab116ba75966956e50aff9fb887e8a64ee47d4924a6222822b9",
+    "browser": "c40628f7c3af085c54b12ed02a80de9a9136a824dc6453d49c928063ca9fbf93",
+    "verifier": "9b7780a695b25adee6eb268957673ae2ad0b9adf0e8a9bd795b191a0829eb977"
+  }
+}

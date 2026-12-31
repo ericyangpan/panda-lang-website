@@ -1,0 +1,7 @@
+fn main()
+  uses Console
+
+  mut page = [1, 2]
+  page.append_all!([3, 4])
+  for number in page
+    do print(number)

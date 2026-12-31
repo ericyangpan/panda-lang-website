@@ -1,0 +1,7 @@
+use std.collections
+
+fn main()
+  uses Console
+
+  for item in collections.symmetric_difference([1, 2], [2, 3])
+    do print(item)

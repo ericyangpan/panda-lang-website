@@ -1,0 +1,9 @@
+use std.fs
+
+fn main()
+  fails fs.FileError
+  uses Console, FileSystem.Read
+
+  let names = try do fs.list("data")
+  for name in names
+    do print(name)

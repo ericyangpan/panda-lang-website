@@ -1,0 +1,7 @@
+fn main()
+  uses Console
+
+  mut colors = ["red", "blue"]
+  colors.append!("green")
+  for color in colors
+    do print(color)

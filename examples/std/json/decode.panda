@@ -1,0 +1,9 @@
+use std.json
+
+fn main()
+  fails json.DecodeError
+  uses Console
+
+  let scores = try json.decode[Array[Int]]("[8,13]")
+  for score in scores
+    do print(score)

@@ -1,0 +1,7 @@
+use std.math
+
+fn main()
+  fails Overflow
+  uses Console
+
+  do print(try math.product([2, 3, 4]))

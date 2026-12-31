@@ -1,0 +1,6 @@
+fn main()
+  uses Console
+
+  mut stock = Map[String, Int]()
+  do print(stock.get_or_insert!("tea", 6))
+  do print(stock.get_or_insert!("tea", 9))

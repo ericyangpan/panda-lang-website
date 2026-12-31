@@ -1,0 +1,6 @@
+fn main()
+  fails InputError
+  uses Console
+
+  let text = try do read_stdin()
+  do print(text)

@@ -1,0 +1,6 @@
+fn main()
+  uses Console
+
+  mut queue = ["build", "test"]
+  queue.clear!()
+  do print(queue.length())

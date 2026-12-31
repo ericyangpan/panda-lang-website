@@ -1,0 +1,9 @@
+use std.text
+
+fn main()
+  fails text.TextError
+  uses Console
+
+  let fields = try text.split("a,,b", by: ",")
+  do print(fields.length())
+  do print(fields.get(1).value_or("missing") == "")

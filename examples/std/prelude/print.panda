@@ -1,0 +1,4 @@
+fn main()
+  uses Console
+
+  do print("Hello, Panda!")

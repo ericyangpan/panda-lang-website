@@ -1,0 +1,6 @@
+fn main()
+  uses Console
+
+  mut stock = Map[String, Int]()
+  stock.set!("tea", 0)
+  do print(stock.contains?("tea"))

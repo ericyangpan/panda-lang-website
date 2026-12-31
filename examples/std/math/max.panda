@@ -1,0 +1,6 @@
+use std.math
+
+fn main()
+  uses Console
+
+  do print(math.max(-5, 0))

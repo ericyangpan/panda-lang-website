@@ -6,21 +6,11 @@
 
 将这个有意缺少声明的示例保存到 `broken.panda`，然后运行 `panda check broken.panda --json`。
 
-```panda
-fn main()
-  do print(42)
-```
+{{guide:broken}}
 
 第一条诊断包含以下字段。
 
-```json
-{
-  "code": "E0501",
-  "kind": "undeclared_effect",
-  "missingEffects": ["Console"],
-  "primary": { "file": "broken.panda", "startByte": 15, "endByte": 20 }
-}
-```
+{{diagnostic:broken}}
 
 如果确实需要打印，在 `main` 内的语句前添加 `uses Console`。如果无需打印，可以移除这次交互，然后重新检查。
 

@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  let sizes = ["S", "M", "L"]
+  do print(sizes.length())

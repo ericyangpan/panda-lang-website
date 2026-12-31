@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  let scores = [0]
+  do print(scores.first().some?())

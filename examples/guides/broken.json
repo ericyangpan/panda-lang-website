@@ -1,0 +1,6 @@
+{
+  "code": "E0501",
+  "kind": "undeclared_effect",
+  "missingEffects": ["Console"],
+  "primary": { "file": "broken.panda", "startByte": 15, "endByte": 20 }
+}

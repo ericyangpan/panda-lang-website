@@ -1,0 +1,9 @@
+use std.math
+
+fn main()
+  uses Console
+
+  let times = [42, 38, 40]
+  match math.minimum(times)
+    Some(best) -> do print(best)
+    None -> do print("No times")

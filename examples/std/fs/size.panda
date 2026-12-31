@@ -1,0 +1,8 @@
+use std.fs
+
+fn main()
+  fails fs.FileError
+  uses Console, FileSystem.Read
+
+  let bytes = try do fs.size("icon.txt")
+  do print(bytes)

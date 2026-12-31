@@ -1,0 +1,8 @@
+use std.http
+
+fn main()
+  fails http.HttpError
+  uses Http
+
+  let verb = try do http.method()
+  try do http.respond(status: 200, body: verb, content_type: "text/plain")

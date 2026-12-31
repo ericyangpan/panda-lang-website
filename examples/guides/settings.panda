@@ -1,0 +1,20 @@
+use std.json
+
+pub type Settings
+  pub init
+  pub host: String
+  pub port: Int = 8080
+
+extend Settings as json.Encodable
+  derive
+
+extend type Settings as json.Decodable
+  derive
+
+fn main()
+  fails json.DecodeError, json.EncodeError
+  uses Console
+
+  let settings = try json.decode[Settings]("{\"host\":\"localhost\"}")
+  do print(settings.port)
+  do print(try json.encode(settings))

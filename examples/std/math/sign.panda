@@ -1,0 +1,7 @@
+use std.math
+
+fn main()
+  uses Console
+
+  for n in [-5, 0, 8]
+    do print(math.sign(n))

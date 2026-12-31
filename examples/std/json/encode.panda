@@ -1,0 +1,7 @@
+use std.json
+
+fn main()
+  fails json.EncodeError
+  uses Console
+
+  do print(try json.encode(["tea", "milk"]))

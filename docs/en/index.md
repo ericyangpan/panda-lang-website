@@ -1,6 +1,6 @@
 # Your first program
 
-Run a complete Panda program in your browser. Each example uses Panda 0.22.0 and runs locally as WebAssembly.
+Run a complete Panda program in your browser. Each example uses Panda {{version}} and runs locally as WebAssembly.
 
 ## Say hello {#hello}
 
@@ -8,7 +8,7 @@ Select **Run**. The program writes one line to the console.
 
 {{demo:first}}
 
-You should see `Hello, Panda!`. You can copy the source as `first.panda`. The browser runs the bundled programs, so you can follow this guide while the compiler is still in private development.
+You should see `Hello, Panda!`. You can copy the source as `first.panda`. The bundled examples run in your browser without a local compiler.
 
 ## Read the three lines {#read}
 

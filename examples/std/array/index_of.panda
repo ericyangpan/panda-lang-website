@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  let stops = ["A", "B", "C", "B"]
+  do print(stops.index_of("B").value_or(-1))

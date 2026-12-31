@@ -1,0 +1,8 @@
+fn main()
+  fails Bounds
+  uses Console
+
+  mut orders = ["tea", "coffee"]
+  let served = try orders.remove!(0)
+  do print(served)
+  do print(orders.first().value_or("empty"))

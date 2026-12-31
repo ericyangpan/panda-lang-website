@@ -1,4 +1,4 @@
-// Browser host for the three bundled Panda programs.
+// Browser host for the bundled Panda programs.
 export async function execute(bytes, input = '') {
   const encoder = new TextEncoder()
   const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })

@@ -1,0 +1,7 @@
+fn main()
+  fails Bounds
+  uses Console
+
+  mut readings = [17, 19, 21]
+  try readings.set!(1, 22)
+  do print(readings.get(1).value_or(0))

@@ -1,0 +1,7 @@
+use std.collections
+
+fn main()
+  uses Console
+
+  for item in collections.unique(["tea", "milk", "tea"])
+    do print(item)

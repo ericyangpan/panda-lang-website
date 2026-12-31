@@ -1,0 +1,7 @@
+use std.env
+
+fn main()
+  uses Arguments, Console
+
+  let args = do env.args()
+  do print(args.first().value_or("Guest"))

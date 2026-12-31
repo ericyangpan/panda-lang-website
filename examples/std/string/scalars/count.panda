@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  let flag = "🇯🇵"
+  do print(flag.scalars().count())

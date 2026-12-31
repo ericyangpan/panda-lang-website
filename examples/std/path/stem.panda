@@ -1,0 +1,6 @@
+use std.path
+
+fn main()
+  uses Console
+
+  do print(path.stem("data/events.tar.gz"))

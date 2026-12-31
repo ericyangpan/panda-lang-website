@@ -1,0 +1,8 @@
+fn main()
+  fails Bounds
+  uses Console
+
+  mut states = ["draft"]
+  let previous = try states.replace!(0, "ready")
+  do print(previous)
+  do print(states.first().value_or("unknown"))

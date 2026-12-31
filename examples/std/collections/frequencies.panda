@@ -1,0 +1,8 @@
+use std.collections
+
+fn main()
+  uses Console
+
+  let votes = ["tea", "milk", "tea"]
+  let counts = collections.frequencies(votes)
+  do print(counts.get("tea").value_or(0))

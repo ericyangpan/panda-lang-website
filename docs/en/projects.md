@@ -1,24 +1,16 @@
 # Projects and builds
 
-These commands use the Panda 0.22.0 development CLI. The compiler is not yet available for public download. You can run the [browser examples](/docs/) without installing it.
+These commands use the Panda {{version}} development CLI. The 0.19.0 compiler accepts `.pnd` files. The `.panda` examples here require the newer development compiler. You can run the [browser examples](/docs/) without installing it.
 
 ## Create an application {#init}
 
-```sh
-panda init garden
-cd garden
-panda verify
-panda run --locked
-```
+{{commands:create}}
 
 The starter application prints `144`. The entry in `src/main.panda` imports `math.square` from `src/math/square.panda`. `Panda.toml` describes the package and `Panda.lock` pins its resolved dependencies. `--locked` requires a matching lockfile.
 
 ## Choose a target {#build}
 
-```sh
-panda build --locked --target wasm -o garden.wasm
-panda build --locked --target native -o garden
-```
+{{commands:build}}
 
 `panda run` uses the embedded WebAssembly host. A standalone Wasm module needs matching Panda imports. Native builds use the local Rust compiler and platform linker. Run trusted programs only.
 

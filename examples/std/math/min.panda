@@ -1,0 +1,6 @@
+use std.math
+
+fn main()
+  uses Console
+
+  do print(math.min(120, 100))

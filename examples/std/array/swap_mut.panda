@@ -1,0 +1,8 @@
+fn main()
+  fails Bounds
+  uses Console
+
+  mut seats = ["Lin", "Kai"]
+  try seats.swap!(0, 1)
+  for guest in seats
+    do print(guest)

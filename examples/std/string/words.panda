@@ -1,0 +1,6 @@
+fn main()
+  uses Console
+
+  let line = "  green   tea "
+  for word in line.words()
+    do print(word)

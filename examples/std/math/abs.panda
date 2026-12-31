@@ -1,0 +1,7 @@
+use std.math
+
+fn main()
+  fails Overflow
+  uses Console
+
+  do print(try math.abs(-12))

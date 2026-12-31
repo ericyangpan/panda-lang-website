@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  let states = ["queued", "active", "done"]
+  do print(states.last().value_or("idle"))

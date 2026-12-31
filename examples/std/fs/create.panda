@@ -1,0 +1,9 @@
+use std.fs
+
+fn main()
+  fails fs.FileError
+  uses Console, FileSystem.Write
+
+  let text = "Panda"
+  try do fs.create("note.txt", data: text.bytes())
+  do print("Created note.txt")

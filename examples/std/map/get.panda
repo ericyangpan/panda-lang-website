@@ -1,0 +1,7 @@
+fn main()
+  uses Console
+
+  mut stock = Map[String, Int]()
+  stock.set!("tea", 6)
+  do print(stock.get("tea").value_or(0))
+  do print(stock.get("coffee").value_or(0))

@@ -1,0 +1,30 @@
+{
+  "lookup": [
+    "panda capabilities Array.get --json",
+    "panda capabilities std.text.split --json"
+  ],
+  "inspect": [
+    "panda inspect square --refs --json",
+    "panda inspect square --impact --json",
+    "panda check --json",
+    "panda verify --json"
+  ],
+  "editor": [
+    "panda fmt --dry-run",
+    "panda fix --dry-run --json"
+  ],
+  "create": [
+    "panda init garden",
+    "cd garden",
+    "panda verify",
+    "panda run --locked"
+  ],
+  "build": [
+    "panda build --locked --target wasm -o garden.wasm",
+    "panda build --locked --target native -o garden"
+  ],
+  "test": [
+    "panda test --seed 42 --json",
+    "panda verify --json"
+  ]
+}

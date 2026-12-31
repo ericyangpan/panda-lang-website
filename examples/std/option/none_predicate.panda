@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  let names = ["Lin"]
+  do print(names.get(1).none?())

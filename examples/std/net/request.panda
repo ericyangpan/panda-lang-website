@@ -1,0 +1,8 @@
+use std.net
+
+fn main()
+  fails net.NetworkError
+  uses Console, Network
+
+  let status = try do net.request("order-42")
+  do print(status)

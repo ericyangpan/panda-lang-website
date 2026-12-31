@@ -1,4 +1,3 @@
-import { tmpdir } from 'node:os'
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -9,10 +8,15 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs'
-import { createInterface } from 'node:readline'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { createInterface } from 'node:readline'
+import { catalog, hosts, invocation, loadExamples } from './examples.js'
+import { verifyCalls } from './standard-calls.js'
 
-async function serve(example, panda, cwd) {
+const panda = process.env.PANDA || 'panda'
+
+async function serve(example, { target, body }, cwd) {
   const args = example.command
     .replace('127.0.0.1:8080', '127.0.0.1:0')
     .split(' ')
@@ -26,17 +30,13 @@ async function serve(example, panda, cwd) {
   try {
     const lines = createInterface({ input: server.stdout })
     const { value } = await lines[Symbol.asyncIterator]().next()
-    const port = value?.match(/^Listening on http:\/\/127\.0\.0\.1:(\d+)$/)?.[1]
-    assert.ok(port, 'Expected a loopback listener')
-    const request = example.request
-      .replaceAll("'", '')
-      .replace('127.0.0.1:8080', '127.0.0.1:' + port)
-    const [, , ...params] = request.split(' ')
-    const url = new URL(params.pop())
-    assert.equal(url.origin, 'http://127.0.0.1:' + port)
-    const response = await fetch(url, {
-      method: params[0] === '--data' ? 'POST' : 'GET',
-      body: params[1],
+    const origin = value?.match(
+      /^Listening on (http:\/\/127\.0\.0\.1:\d+)$/,
+    )?.[1]
+    assert(origin, 'Expected a loopback listener')
+    const response = await fetch(origin + target, {
+      method: body === undefined ? 'GET' : 'POST',
+      body,
       redirect: 'error',
       signal: AbortSignal.timeout(5000),
     })
@@ -48,54 +48,68 @@ async function serve(example, panda, cwd) {
   }
 }
 
-async function verify(name, example, panda, cwd) {
-  if (name.startsWith('std.http.')) return serve(example, panda, cwd)
-
-  const options = { cwd, encoding: 'utf8', timeout: 10000, input: '' }
-  if (name === 'read_stdin') options.input = 'red\nblue'
-  if (name === 'std.io.read_line') options.input = 'red\nblue\n'
-  if (name === 'std.env.value') options.env = { ...process.env, REGION: 'east' }
-  if (name === 'std.fs.read') writeFileSync(join(cwd, 'note.txt'), 'Panda')
-  if (name === 'std.fs.size') writeFileSync(join(cwd, 'icon.txt'), '🐼')
-  if (name === 'std.fs.list') {
-    mkdirSync(join(cwd, 'data'))
-    for (const file of ['b.txt', 'a.txt'])
-      writeFileSync(join(cwd, 'data', file), '')
+async function run(name, example, cwd) {
+  const input = hosts[name] ?? {}
+  const { flags, command, request } = invocation(input)
+  assert.equal(example.command, command)
+  assert.equal(example.request, request)
+  writeFileSync(join(cwd, 'example.panda'), example.source)
+  const options = {
+    cwd,
+    encoding: 'utf8',
+    timeout: 10000,
+    input: input.stdin ?? '',
   }
-  const invocation = example.command.match(/panda (run example\.panda.*)$/)
-  assert.ok(invocation, name)
-  const args = invocation[1].split(' ')
-  const output = execFileSync(panda, args, options)
-  assert.equal(output.replace(/\n$/, ''), example.output, name)
-  if (name === 'std.fs.create')
-    assert.equal(readFileSync(join(cwd, 'note.txt'), 'utf8'), 'Panda')
+  for (const action of ['lint', 'check'])
+    execFileSync(panda, [action, 'example.panda'], options)
+  if (input.http) return serve(example, input.http, cwd)
+  if (input.region) options.env = { ...process.env, REGION: input.region }
+  if (input.read) writeFileSync(join(cwd, input.read), input.contents)
+  if (input.list) {
+    mkdirSync(join(cwd, input.list))
+    for (const file of input.files)
+      writeFileSync(join(cwd, input.list, file), '')
+  }
+  const output = execFileSync(
+    panda,
+    ['run', 'example.panda', ...flags],
+    options,
+  )
+  assert.equal(output, example.output + '\n', name + ' output')
+  if (input.create)
+    assert.equal(readFileSync(join(cwd, input.create), 'utf8'), input.contents)
 }
 
-const panda = process.env.PANDA || 'panda'
 const data = JSON.parse(readFileSync('dist/std/examples.json', 'utf8'))
+assert.equal(data.compiler, catalog.compiler)
 assert.equal(
   execFileSync(panda, ['--version'], { encoding: 'utf8' }).trim(),
   'panda ' + data.compiler,
 )
-for (const [name, example] of Object.entries(data.examples)) {
-  const cwd = mkdtempSync(join(tmpdir(), 'panda-example-'))
-  try {
-    writeFileSync(join(cwd, 'example.panda'), example.source)
-    for (const action of ['lint', 'check'])
-      execFileSync(panda, [action, 'example.panda'], {
-        cwd,
-        stdio: 'inherit',
-        timeout: 10000,
-      })
-    await verify(name, example, panda, cwd)
-  } catch (cause) {
-    throw Error('Failed example for ' + name, { cause })
-  } finally {
-    rmSync(cwd, { recursive: true, force: true })
+const files = loadExamples()
+assert.deepEqual(Object.keys(data.examples).sort(), Object.keys(files).sort())
+const temp = mkdtempSync(join(tmpdir(), 'panda-examples-'))
+const failures = []
+try {
+  for (const [i, [name, example]] of Object.entries(data.examples).entries()) {
+    const cwd = join(temp, String(i))
+    mkdirSync(cwd)
+    try {
+      assert.equal(example.source, files[name].source, name + ' source')
+      assert.equal(example.output, files[name].output, name + ' output')
+      await run(name, example, cwd)
+    } catch (error) {
+      failures.push(new Error(name + ': ' + error.message))
+    }
   }
+  if (failures.length)
+    throw new AggregateError(failures, failures.length + ' failed examples')
+  verifyCalls(panda, data.examples, temp)
+} finally {
+  rmSync(temp, { recursive: true, force: true })
 }
 console.log(
-  'Verified ' +
+  'Verified resolved calls and runtime results for ' +
     Object.keys(data.examples).length +
     ' examples with Panda ' +
     data.compiler,

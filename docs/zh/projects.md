@@ -1,24 +1,16 @@
 # 项目与构建
 
-本页命令使用 Panda 0.22.0 开发版命令行工具。编译器尚未开放下载。[浏览器示例](/zh/docs/)无需安装即可运行。
+本页命令使用 Panda {{version}} 开发版命令行工具。0.19.0 编译器使用 `.pnd` 后缀。这里的 `.panda` 程序需要新版开发编译器。[浏览器示例](/zh/docs/)无需安装即可运行。
 
 ## 创建应用 {#init}
 
-```sh
-panda init garden
-cd garden
-panda verify
-panda run --locked
-```
+{{commands:create}}
 
 初始应用打印 `144`。`src/main.panda` 中的入口从 `src/math/square.panda` 导入 `math.square`。`Panda.toml` 描述包，`Panda.lock` 固定解析后的依赖。`--locked` 要求锁文件与项目一致。
 
 ## 选择目标 {#build}
 
-```sh
-panda build --locked --target wasm -o garden.wasm
-panda build --locked --target native -o garden
-```
+{{commands:build}}
 
 `panda run` 使用内置 WebAssembly 宿主。独立 Wasm 模块需要匹配的 Panda 导入。原生构建使用本地 Rust 编译器和平台链接器。只运行可信程序。
 

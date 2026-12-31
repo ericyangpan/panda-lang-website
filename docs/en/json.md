@@ -8,22 +8,9 @@ Import `std.json`. The type argument to `json.decode` selects the expected shape
 
 ## Derive a record codec {#derive}
 
-Place these declarations in a package module such as `src/main.panda`, before the entry function.
+Save this program as `src/main.panda` in a fresh package. Decoding fills in the missing port. The program prints `8080` and then the encoded settings.
 
-```panda
-use std.json
-
-pub type Settings
-  pub init
-  pub host: String
-  pub port: Int = 8080
-
-extend Settings as json.Encodable
-  derive
-
-extend type Settings as json.Decodable
-  derive
-```
+{{guide:settings}}
 
 Each direction requires an explicit implementation. Derivation requires public fields. Decoding also requires a public initializer. The decoder fills in a missing `port` with `8080`, rejects a supplied `null` for this integer and rejects duplicate or unknown keys.
 

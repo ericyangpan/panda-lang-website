@@ -1,0 +1,4 @@
+fn test_negative_input()
+  match square(-3)
+    Ok(value) -> assert(value == 9)
+    Err(_) -> assert(false)

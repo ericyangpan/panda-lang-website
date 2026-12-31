@@ -28,4 +28,4 @@
 
 ## 运行示例 {#examples}
 
-每个函数和方法都附有完整程序和预期结果。使用 Panda 0.22.0 时，在空目录中将代码保存为 `example.panda`，执行 `panda run example.panda`。涉及宿主操作时，请使用示例下方的命令。[示例索引](/std/examples.json)按符号名提供源码、运行命令和预期结果。
+每个函数和方法都附有完整程序和预期结果。使用 Panda {{version}} 时，在空目录中将代码保存为 `example.panda`，执行 `panda run example.panda`。涉及宿主操作时，请使用示例下方的命令。[示例索引](/std/examples.json)按符号名提供源码、运行命令和预期结果。

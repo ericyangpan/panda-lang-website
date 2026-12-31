@@ -1,0 +1,8 @@
+fn main()
+  uses Console
+
+  mut stock = Map[String, Int]()
+  stock.set!("tea", 6)
+  let previous = stock.replace!("tea", 8)
+  do print(previous.value_or(0))
+  do print(stock.get("tea").value_or(0))

@@ -1,0 +1,10 @@
+fn main()
+  uses Console
+
+  mut stock = Map[String, Int]()
+  stock.set!("tea", 6)
+  stock.set!("coffee", 3)
+  let counts = stock.values()
+  stock.clear!()
+  for count in counts
+    do print(count)

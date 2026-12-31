@@ -1,0 +1,7 @@
+use std.math
+
+fn main()
+  fails NonFinite
+  uses Console
+
+  do print(try math.sqrt(2.25))

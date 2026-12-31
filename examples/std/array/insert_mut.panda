@@ -1,0 +1,8 @@
+fn main()
+  fails Bounds
+  uses Console
+
+  mut stops = ["A", "C"]
+  try stops.insert!(1, "B")
+  for stop in stops
+    do print(stop)

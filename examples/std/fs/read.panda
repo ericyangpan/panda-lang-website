@@ -1,0 +1,8 @@
+use std.fs
+
+fn main()
+  fails fs.FileError
+  uses Console, FileSystem.Read
+
+  let note = try do fs.read("note.txt")
+  do print(note)

@@ -1,0 +1,6 @@
+use std.math
+
+fn main()
+  uses Console
+
+  do print(math.odd?(-3))

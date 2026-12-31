@@ -1,0 +1,5 @@
+fn main()
+  uses Console
+
+  let pixels = Buffer(16, 0)
+  do print(pixels.length())

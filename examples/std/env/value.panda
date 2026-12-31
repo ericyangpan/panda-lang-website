@@ -1,0 +1,8 @@
+use std.env
+
+fn main()
+  fails env.EnvError
+  uses Console, Environment
+
+  let region = try do env.value("REGION")
+  do print(region)

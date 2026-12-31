@@ -1,0 +1,6 @@
+fn main()
+  uses Console
+
+  let text = "A👋🏽"
+  for scalar in text.scalars()
+    do print(scalar)
