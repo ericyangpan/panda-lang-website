@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { marked } from 'marked'
 import { changes } from './changes.js'
+import { verifyHover } from './standard-calls.js'
 import {
   catalog,
   demos,
@@ -133,4 +134,30 @@ test('highlighting preserves program text and escapes HTML for the page CSP', ()
   }
   assert.match(highlight('items.append!(2)'), /class="function">append!/)
   assert.match(highlight('let rows = 1 # rows'), /class="comment"># rows/)
+})
+
+test('editor hover must match the contract and source location, including byte overloads', () => {
+  const symbol = catalog.symbols.find((s) => s.name === 'View.get')
+  const range = {
+    start: { line: 1, character: 5 },
+    end: { line: 1, character: 8 },
+  }
+  const contents = {
+    value:
+      'View[Byte].get(_ index: Int) -> Option[Int]  [a byte reads as an Int from 0 through 255]',
+  }
+  verifyHover(symbol, range, { range, contents })
+  assert.throws(
+    () => verifyHover(symbol, range, { range: null, contents }),
+    /hover range/,
+  )
+  for (const value of [
+    contents.value.replace('Option[Int]', 'Option[Byte]'),
+    contents.value + ' uses Console',
+  ]) {
+    assert.throws(
+      () => verifyHover(symbol, range, { range, contents: { value } }),
+      /hover contract differs/,
+    )
+  }
 })

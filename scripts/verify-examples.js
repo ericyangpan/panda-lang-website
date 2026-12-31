@@ -109,7 +109,7 @@ try {
   rmSync(temp, { recursive: true, force: true })
 }
 console.log(
-  'Verified resolved calls and runtime results for ' +
+  'Verified resolved calls, hover contracts and runtime results for ' +
     Object.keys(data.examples).length +
     ' examples with Panda ' +
     data.compiler,
