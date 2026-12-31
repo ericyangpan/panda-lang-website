@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
 import { marked } from 'marked'
-import { buildEditions, markdownLinks } from './editions.js'
+import { buildEditions, editionLink, markdownLinks } from './editions.js'
 
 const base = 'https://panda.yangpan.com'
 const read = (path) => readFileSync('dist' + path, 'utf8')
@@ -11,16 +11,63 @@ const sitemap = (root) =>
   [...read(root + '/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 const paths = sitemap('').map((href) => new URL(href).pathname)
 
+const agentFiles = ['capabilities.json', 'std/examples.json', 'llms.txt', 'llms-full.txt']
+const pins = new Set(agentFiles.map((file) => base + '/v/' + compiler + '/' + file))
+
+function agentPin(page, href) {
+  return (
+    (page === '/next/llms.txt' || page === '/next/llms-full.txt') &&
+    pins.has(href)
+  )
+}
+
+test('only the two preview agent documents may link to these exact compiler files', () => {
+  const pinned = base + '/v/' + compiler + '/'
+  for (const page of ['/next/llms.txt', '/next/llms-full.txt']) {
+    for (const name of agentFiles) {
+      assert.ok(agentPin(page, pinned + name))
+      assert.ok(!agentPin(page, base + '/v/0.19.0/' + name))
+      assert.ok(!agentPin(page, pinned + name + '?other=1'))
+      assert.ok(!agentPin('/next/docs/agents/index.md', pinned + name))
+    }
+    assert.ok(!agentPin(page, pinned + 'docs/index.md'))
+  }
+})
+
+test('local links retain the query, fragment and explicit edition', () => {
+  const convert = (url) => editionLink(url, base, '/next')
+  for (const url of [
+    '#anchor',
+    './runtime.js',
+    '//cdn.example.com/style.css',
+    base + '.example.org/',
+    'https://github.com/ericyangpan/panda-lang',
+    '/versions.json?format=json',
+    base + '/versions.json',
+    '/v/0.25.0/zh/docs/',
+    base + '/next/std/',
+  ])
+    assert.equal(convert(url), url)
+  assert.equal(convert(base + '?a=b#start'), base + '/next/?a=b#start')
+  for (const origin of ['', base]) {
+    const page = '/zh/docs/?lang=zh#start'
+    assert.equal(convert(origin + page), origin + '/next' + page)
+  }
+})
+
 test('Markdown preserves inline, indented and fenced example text', () => {
   const sample = '[example](/docs/?x=1#here)'
   const code = [
     '`' + sample + '`',
     '``' + sample + '`x``',
+    '\\' + sample,
     '    ' + sample,
     '```panda\n' + sample + '\n```',
     '~~~sh\n' + sample + '\n~~~',
   ].join('\n\n')
   const article = code + '\n\n' + sample + '\n'
+  const windows = article.replaceAll('\n', '\r\n')
+  assert.equal(markdownLinks(windows, (url) => url), windows)
   assert.equal(
     markdownLinks(article, (url) => '/next' + url),
     code + '\n\n[example](/next/docs/?x=1#here)\n',
@@ -57,7 +104,7 @@ for (const root of ['/next', '/v/' + compiler]) {
     const target = url.pathname
     const message = page + ' -> ' + href
     if (target !== '/versions.json')
-      assert.ok(target.startsWith(root + '/'), message)
+      assert.ok(target.startsWith(root + '/') || agentPin(page, href), message)
     if (!target.endsWith('/')) {
       assert.ok(existsSync('dist' + target), message)
       return
@@ -102,17 +149,19 @@ for (const root of ['/next', '/v/' + compiler]) {
   test(root + ' keeps Markdown, agent documents and search targets local', () => {
     const full = read(root + '/llms-full.txt')
     const index = read(root + '/llms.txt')
-    const checkMarkdown = (text) =>
+    const checkMarkdown = (text, page) =>
       marked.walkTokens(marked.lexer(text), (token) => {
-        if (token.type === 'link' || token.type === 'image') check(token.href)
+        if (token.type === 'link' || token.type === 'image')
+          check(token.href, page)
       })
-    checkMarkdown(index)
-    checkMarkdown(full)
+    checkMarkdown(index, root + '/llms.txt')
+    checkMarkdown(full, root + '/llms-full.txt')
     for (const path of paths) {
       if (path === '/' || path === '/zh/') continue
       const file = root + path + 'index.md'
       assert.ok(index.includes(base + file), file)
       assert.ok(full.includes(read(file)), file)
+      checkMarkdown(read(file), file)
     }
     for (const file of ['/docs/search.json', '/zh/docs/search.json']) {
       const records = JSON.parse(read(root + file))

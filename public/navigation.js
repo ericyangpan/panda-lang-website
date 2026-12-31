@@ -72,7 +72,9 @@ export function setupNavigation({ accepts, anchors, swap, after }) {
     )
       throw Error(path)
     swap(next, path)
-    document.querySelector('.versions').replaceWith(next.querySelector('.versions'))
+    document
+      .querySelector('.versions')
+      .replaceWith(next.querySelector('.versions'))
     document.documentElement.lang = next.documentElement.lang
     const translated = next.querySelector('.locale')
     locale.replaceChildren(...translated.childNodes)

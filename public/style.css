@@ -829,21 +829,6 @@ footer .brand {
     justify-self: start;
   }
 }
-@media (max-width: 35rem) {
-  #version-list {
-    position: fixed;
-    position-area: none;
-    inset: 4rem 0 auto;
-    margin: 0 auto;
-  }
-  .tools {
-    gap: 0.4rem;
-  }
-  .locale:after,
-  .tools .locale svg {
-    display: none;
-  }
-}
 @media (max-width: 48rem) {
   .hero {
     display: flex;
@@ -960,6 +945,21 @@ footer .brand {
     text-indent: 0;
   }
 }
+@media (max-width: 35rem) {
+  #version-list {
+    position: fixed;
+    position-area: none;
+    inset: 4rem 0 auto;
+    margin: 0 auto;
+  }
+  .tools {
+    gap: 0.4rem;
+  }
+  .locale:after,
+  .tools .locale svg {
+    display: none;
+  }
+}
 @media (max-width: 32rem) {
   .project-links {
     order: 1;
@@ -967,24 +967,26 @@ footer .brand {
   }
 }
 @media (max-width: 24rem) {
-  header .brand {
+  .actions a {
+    padding-inline: 0.7rem;
+    font-size: 0.88rem;
+  }
+  .bar {
+    gap: 0.5rem;
+  }
+  header :is(.bar, .docs-bar) .brand {
+    font-size: 1.1rem;
+  }
+  .intro p {
+    font-size: 1.05rem;
+  }
+}
+@media (max-width: 22rem) {
+  header :is(.bar, .docs-bar) .brand {
     font-size: 0;
     gap: 0;
   }
   header .brand-mark {
     font-size: 1.9rem;
-  }
-  .actions a {
-    padding-inline: 0.7rem;
-    font-size: 0.88rem;
-  }
-  .tools {
-    gap: 0.45rem;
-  }
-  .locale:after {
-    display: none;
-  }
-  .intro p {
-    font-size: 1.05rem;
   }
 }

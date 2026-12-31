@@ -13,7 +13,7 @@ export function versionChoices(index, { pathname, search, hash }) {
     (v) => v.version === index.preview && v.status === 'preview',
   )
   const page = pathname.replace(/^\/(?:next|v\/\d+\.\d+\.\d+)\//, '/')
-  if (!preview || !/^\/(zh\/)?((docs|std)\/([\w-]+\/)?)?$/.test(page)) return []
+  if (!preview || !/^\/(zh\/)?((docs|std)\/([\w-]+\/)*)?$/.test(page)) return []
   const alias = index.default ? '/v/' + index.default + '/' : '/next/'
   const current =
     pathname === page ? alias : pathname.slice(0, -page.length) + '/'
@@ -26,8 +26,8 @@ export function versionChoices(index, { pathname, search, hash }) {
   targets.push(
     [home + 'docs/', local('Open the docs', '查看文档')],
     [home, local('Open the homepage', '打开首页')],
-    ['/', local('Open the homepage', '打开英文首页')],
   )
+  if (zh) targets.push(['/', '打开英文首页'])
   const badges = {
     preview: local('Preview', '预览版'),
     stable: local('Stable', '正式版'),
@@ -85,19 +85,28 @@ export function setupVersions() {
     }
     list.onclick = () => list.hidePopover?.()
     const choices = versionChoices(index, location)
-    if (!choices.length) {
-      const pinned = list.lastElementChild.querySelector('a')
-      pinned.search = location.search
-      pinned.hash = location.hash
+    const current = choices.find((item) => item.current)
+    if (
+      !current ||
+      current.version !== picker.dataset.version ||
+      current.note
+    ) {
+      // A stale or unavailable index must not label this page as another version.
+      for (const link of list.querySelectorAll('[data-version-link]')) {
+        if (
+          link.pathname.startsWith('/next/') &&
+          document.body.classList.contains('documentation')
+        )
+          continue
+        link.search = location.search
+        link.hash = location.hash
+      }
       return
     }
-    const current = choices.find((item) => item.current)
-    if (current && current.version === picker.dataset.version) {
-      const button = picker.querySelector('button')
-      button.querySelector('span').textContent = current.badge
-      button.ariaLabel =
-        list.ariaLabel + ', v' + current.version + ' ' + current.badge
-    }
+    const button = picker.querySelector('button')
+    button.querySelector('span').textContent = current.badge
+    button.ariaLabel =
+      list.ariaLabel + ', v' + current.version + ' ' + current.badge
     const focused = [...list.querySelectorAll('a')].indexOf(
       document.activeElement,
     )

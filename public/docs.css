@@ -650,12 +650,6 @@ dialog p {
     display: none;
   }
 }
-@media (max-width: 24rem) {
-  .docs-bar .brand {
-    font-size: 0;
-    gap: 0;
-  }
-}
 
 .contract p {
   font-size: 0.96rem;
