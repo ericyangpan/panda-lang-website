@@ -74,6 +74,17 @@ function versionItem({ version, label, href, note, current }) {
   return item
 }
 
+// Loading a newer index can insert editions ahead of the focused link.
+export function replaceVersionLinks(list, button, items) {
+  const active = list.ownerDocument.activeElement
+  const selected = list.contains(active) && active.href
+  list.replaceChildren(...items)
+  if (!selected) return
+  const match = [...list.querySelectorAll('a')].find((a) => a.href === selected)
+  const target = match || button
+  target.focus()
+}
+
 export function setupVersions() {
   let index
   function update() {
@@ -107,11 +118,7 @@ export function setupVersions() {
     button.querySelector('span').textContent = current.badge
     button.ariaLabel =
       list.ariaLabel + ', v' + current.version + ' ' + current.badge
-    const focused = [...list.querySelectorAll('a')].indexOf(
-      document.activeElement,
-    )
-    list.replaceChildren(...choices.map(versionItem))
-    if (focused >= 0) list.querySelectorAll('a')[focused]?.focus()
+    replaceVersionLinks(list, button, choices.map(versionItem))
   }
   async function load() {
     try {
