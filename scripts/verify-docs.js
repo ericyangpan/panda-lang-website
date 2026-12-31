@@ -86,6 +86,7 @@ site(
   'scripts/discovery.test.js',
   'scripts/editions.test.js',
   'scripts/demos.test.js',
+  'scripts/deploy.test.js',
   'scripts/docs.test.js',
   'scripts/versions-ui.test.js',
   'scripts/workflow.test.js',

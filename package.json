@@ -7,7 +7,7 @@
     "build": "node scripts/build.js",
     "test": "npm run build && node --test",
     "preview": "npm run build && wrangler dev",
-    "deploy": "npm run verify:docs && wrangler deploy",
+    "deploy": "node scripts/deploy.js",
     "verify:examples": "npm run build && node scripts/verify-examples.js",
     "demos": "node scripts/demos.js --sync",
     "verify:docs": "node scripts/verify-docs.js",
