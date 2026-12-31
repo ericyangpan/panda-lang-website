@@ -2,9 +2,9 @@
 
 [English](https://panda.yangpan.com/) · [简体中文](https://panda.yangpan.com/zh/)
 
-The site is static HTML, CSS and JavaScript. Node.js 24 and npm build both locales from `scripts/content.js` and the Panda programs in `examples/`. The browser runs the bundled WebAssembly modules locally. The site has no server-side compiler.
+Node.js 24 and npm build static HTML, Markdown, CSS, JavaScript and search indexes for both languages. Browser examples run locally in WebAssembly. Only `dist/` is served. The Inter and JetBrains Mono fonts include their SIL Open Font Licenses in `public/assets/`.
 
-## Development
+## Standalone development
 
 ```sh
 npm ci
@@ -12,36 +12,51 @@ npm test
 npm run preview
 ```
 
-`npm run build` generates `dist/`. Only that directory is served. The Inter and JetBrains Mono fonts are self-hosted with their SIL Open Font Licenses in `public/assets/`.
+`npm test` builds the site, runs the checked-in WebAssembly modules and checks links, anchors, translations, catalog coverage, example text, command groups, search indexes and recorded input hashes. It requires no compiler checkout. Changes to compiler-facing inputs require a new successful compiler check.
 
-## Examples
+## Authoring
 
-The checked-in modules in `public/demos/` are built with Panda 0.22.0. Updates to example source require the compiler on PATH or the `PANDA` environment variable pointing to its executable.
+The developer guides live at `/docs/` and `/zh/docs/`. The standard library lives at `/std/` and `/zh/std/`. Both use the page list in `scripts/docs.js`. Articles start with a title and introduction. Use the same `{#stable-id}` on matching second-level headings in both languages.
+
+| Source | Rendered content |
+| --- | --- |
+| `public/capabilities.json` | Compiler version, API signatures, effects, constraints and the language inventory |
+| `docs/symbols.json` | English and Chinese descriptions for every catalog symbol |
+| `examples/demos/` | Programs for `{{demo:name}}` and the home page, with input and output pairs in `cases.json` |
+| `examples/guides/` | Guide programs, CLI groups and expected diagnostic fields |
+| `examples/std/` | One program and one `.stdout` or HTTP `.body` file per callable, inserted with `{{api:prefix}}` |
+| `examples/host.json` | Extra arguments, permissions, test files, standard input and loopback requests for host examples |
+
+Use `{{version}}`, `{{guide:name}}` and `{{commands:name}}` for compiler details and code in prose. Reuse the registered program instead of duplicating it in translations. The build also emits `index.md` for every article, `llms.txt`, `llms-full.txt`, `sitemap.xml` and `/std/examples.json`.
+
+For `Array.get`, edit `examples/std/array/get.panda` and `get.stdout`. For `std.text.split`, use `text/split` under the same root. Global functions use `prelude/`. A final `!` becomes `_mut` and `?` becomes `_predicate`. Expected stdout includes the final newline. HTTP bodies are exact. All ordinary programs use `panda run example.panda`. Host commands and their test inputs come from the same fixtures. Outbound requests use a mock response.
+
+## Verifying with a compiler
+
+Use trusted sibling checkouts named `panda-lang`, `panda-lang-tooling` and `panda-lang-website`. Install Node.js 24, npm, Python 3, Rust and a C compiler. These checks require a development compiler that exports language metadata and resolved standard calls. The earlier 0.19.0 compiler uses `.pnd` and cannot check the current examples.
 
 ```sh
-npm run demos
-npm test
+npm ci
+(cd ../panda-lang-tooling && npm ci && npm run setup)
+python3 ../panda-lang/tools/check-docs.py
 ```
 
-`public/runtime.js` implements the console and text operations used by these programs. The host only supports the bundled examples. The tests check their output, including Unicode input and integer overflow.
+The compiler script builds the selected source, verifies the tooling against the compiler's examples, SDK and benchmarks, and runs `panda verify-docs`. A local report in the compiler's `target/docs-verification.json` records all three revisions and working tree flags. For an existing compiler and other tooling paths, use absolute paths.
+
+```sh
+export PANDA=/absolute/path/to/panda
+export PANDA_TOOLING=/absolute/path/to/panda-lang-tooling
+npm run diff:compiler
+npm run verify:docs
+```
+
+The diff command reports changed signatures, capabilities, language tokens and other fields, including changes within a single compiler version. A nonempty diff exits with status 1. For an intentional upgrade, use `python3 ../panda-lang/tools/check-docs.py --sync` or `npm run sync:compiler`. Update affected grammar rules, translations, sources and expected outputs by hand. Repeat the checks without `--sync` after reviewing the generated changes.
+
+The full check lints, type-checks and runs each standard library program in a temporary directory. The language server resolves the documented call and its source range. The verifier also rebuilds the WebAssembly modules, compares CLI and browser output, exercises the guide projects, checks the intentional diagnostic and tests incorrect fixtures. Outputs and translations are never regenerated from observed results. The verification record is refreshed only after a successful sync. Its content hashes detect stale inputs in standalone CI.
 
 ## Production
 
-`npm run deploy` tests, builds and publishes the site to the Cloudflare Worker `panda-lang-website` at `panda.yangpan.com`. A Git push does not trigger deployment.
-
-## Documentation
-
-The English and Simplified Chinese pages under `/docs/`, `/std/`, `/zh/docs/` and `/zh/std/` share an ordered page list in `scripts/docs.js`. Each Markdown file starts with a title and an introductory paragraph. Second-level headings use a matching `{#stable-id}` suffix in both languages. A `{{demo:name}}` block embeds a program from `examples/`. A `{{api:prefix}}` block selects entries by namespace or exact name.
-
-`public/capabilities.json` is the development compiler's public contract catalog from `panda capabilities --json`. `docs/symbols.json` contains the English and Chinese descriptions. The website build does not need the compiler repository. It emits each article as HTML and `index.md`, a local search index per language, `sitemap.xml`, `llms.txt` and `llms-full.txt`.
-
-`npm test` builds the site and checks the links, translations, search targets, API coverage, Markdown exports and WebAssembly examples.
-
-## Standard library
-
-`docs/examples.json` maps each callable symbol to a standalone program and its expected output. The build uses these records for the bilingual API pages, Markdown and `/std/examples.json`. The default command is `panda run example.panda`. Host examples include the required input, grants or HTTP request.
-
-`npm run verify:examples` requires Panda 0.22.0 on PATH or an absolute `PANDA` path. It lints, checks and runs the published examples in temporary directories and compares their output. HTTP examples use a loopback server. Outbound requests use a mock response.
+`npm run deploy` requires the matching compiler and editor tooling. It runs full verification before Wrangler can publish to the Worker `panda-lang-website` at `panda.yangpan.com`. A Git push runs CI without deploying. Public sibling repositories enable the cross-repository job. The native checks in that job require the matching compiler script.
 
 ## TODO
 
