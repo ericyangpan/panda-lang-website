@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
 
 const read = (name) => readFileSync('dist' + name, 'utf8')
+const { compiler } = JSON.parse(read('/capabilities.json'))
 const base = 'https://panda.yangpan.com'
 const repositories = ['', '-tooling', '-website'].map(
   (suffix) => 'https://github.com/ericyangpan/panda-lang' + suffix,
@@ -22,6 +23,12 @@ function checkLink(href, path = '/') {
   const url = new URL(href, base + path)
   if (repositories.includes(url.href)) return
   assert.equal(url.origin, base)
+  for (const edition of ['/next/', '/v/' + compiler + '/']) {
+    if (!url.pathname.startsWith(edition)) continue
+    assert.ok(existsSync('dist' + url.pathname + 'index.html'), href)
+    url.pathname = url.pathname.slice(edition.length - 1)
+    break
+  }
   if (!url.pathname.endsWith('/')) {
     assert.ok(existsSync('dist' + url.pathname), href)
     return
@@ -47,7 +54,6 @@ test('all HTML links, files and anchors resolve', () => {
   }
 })
 test('both home pages link to the public projects and distinguish the compiler versions', () => {
-  const { compiler } = JSON.parse(read('/capabilities.json'))
   for (const path of ['/', '/zh/']) {
     const html = pages.get(path)
     const faq = html.split('id="faq"')[1].split('</section>')[0]

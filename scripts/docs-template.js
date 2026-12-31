@@ -1,6 +1,19 @@
 import { icon } from './icons.js'
 import { chinese, english } from './content.js'
 
+export function versionChooser(version, path, zh) {
+  const label = zh ? '选择版本' : 'Choose version'
+  const preview = zh ? '预览版' : 'Preview'
+  // The preview may outlive a page in this snapshot. Only its home is permanent.
+  return `<div class="versions" data-version="${version}">
+    <button type="button" popovertarget="version-list" aria-label="${label}, v${version} ${preview}"><code>v${version}</code> <span>${preview}</span></button>
+    <ul id="version-list" popover="auto" aria-label="${label}">
+      <li><a data-version-link href="/next/${zh ? 'zh/' : ''}">${zh ? '最新预览版首页' : 'Latest preview home'}</a></li>
+      <li><a data-version-link href="/v/${version}${path}"><code>v${version}</code> ${zh ? '固定版本' : 'Pinned version'}</a></li>
+    </ul>
+  </div>`
+}
+
 export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
   const t = zh ? chinese : english
   const local = (en, cn) => (zh ? cn : en)
@@ -63,6 +76,7 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
     <div class="docs-home">${links}</div>
     <button class="find-docs" aria-label="${search}" aria-haspopup="dialog">${icon('search')}<span>${search}</span><kbd>⌘ K</kbd></button>
     <div class="tools">
+      ${versionChooser(version, page.url, zh)}
       <a class="locale" href="${local('/zh/', '/') + page.path}" lang="${local('zh-Hans', 'en')}">${icon('globe')}${t.switch}</a>
       <button disabled id="theme" aria-label="${t.theme}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>
     </div>
@@ -70,7 +84,7 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
 </header>
 <div class="doc-layout">
   <details class="directory" open>
-    <summary>${icon('menu')}${page.library ? local('Browse library', '标准库目录') : local('Browse docs', '文档目录')}<span>v${version}</span></summary>
+    <summary>${icon('menu')}${page.library ? local('Browse library', '标准库目录') : local('Browse docs', '文档目录')}</summary>
     <div class="mobile-sections">${links}</div>
     <div class="tree" role="navigation" aria-label="${section}">${side}</div>
   </details>

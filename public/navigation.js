@@ -1,3 +1,5 @@
+import { setupVersions } from './versions-ui.js'
+
 const metadata = [
   'meta[property^="og:"]',
   'meta[name="description"]',
@@ -21,13 +23,17 @@ export function setupNavigation({ accepts, anchors, swap, after }) {
     history.replaceState({ ...history.state, pageEntry: entry }, '')
   }
   rememberEntry()
-  locale.hash = location.hash
+  const updateVersions = setupVersions()
+  function updateLinks() {
+    locale.search = location.search
+    locale.hash = location.hash
+    updateVersions()
+  }
+  updateLinks()
   addEventListener('scroll', () => positions.set(entry, scrollY), {
     passive: true,
   })
-  addEventListener('hashchange', () => {
-    locale.hash = location.hash
-  })
+  addEventListener('hashchange', updateLinks)
 
   // Only retain a few recent responses. The live sidebar never leaves the document.
   function load(path) {
@@ -66,6 +72,7 @@ export function setupNavigation({ accepts, anchors, swap, after }) {
     )
       throw Error(path)
     swap(next, path)
+    document.querySelector('.versions').replaceWith(next.querySelector('.versions'))
     document.documentElement.lang = next.documentElement.lang
     const translated = next.querySelector('.locale')
     locale.replaceChildren(...translated.childNodes)
@@ -111,7 +118,7 @@ export function setupNavigation({ accepts, anchors, swap, after }) {
         }
       }
       if (html) show(html, path)
-      locale.hash = url.hash
+      updateLinks()
       const heading = mark && document.getElementById(mark.id)
       const y = heading
         ? scrollY + heading.getBoundingClientRect().top - mark.offset
@@ -143,7 +150,7 @@ export function setupNavigation({ accepts, anchors, swap, after }) {
     if (
       url.origin !== location.origin ||
       (link !== locale && !accepts?.(url.pathname)) ||
-      url.search
+      (url.search && link !== locale)
     )
       return
     if (
