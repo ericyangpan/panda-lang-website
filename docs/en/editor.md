@@ -23,7 +23,7 @@ Open `src/main.panda` in the [sample project](/docs/projects/#init). Hover over 
 
 ## Syntax and semantic highlighting {#highlighting}
 
-[Panda editor tools](https://github.com/ericyangpan/panda-lang-tooling) include installation instructions for each editor. The Panda grammar recognizes keywords, literals and comments in `.panda` files. VS Code and JetBrains use TextMate rules. Neovim and Zed use Tree-sitter.
+[Panda editor tools](https://github.com/panda-prime/tooling) include installation instructions for each editor. The Panda grammar recognizes keywords, literals and comments in `.panda` files. VS Code and JetBrains use TextMate rules. Neovim and Zed use Tree-sitter.
 
 For semantic highlighting, use a client that supports `textDocument/semanticTokens/full`. Check the server’s `initialize` response for support before sending requests. If unavailable, keep syntax highlighting and use the local compiler for [diagnostics](/docs/diagnostics/).
 
