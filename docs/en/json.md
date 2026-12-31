@@ -16,6 +16,8 @@ Each direction requires an explicit implementation. Derivation requires public f
 
 An optional field without a default becomes `None` when absent. Explicit `null` also maps to `None` for that field. Encoding `None` emits the key with a null value.
 
+A derived record respects the handwritten JSON implementation of a nominal integer or string field, including a present optional field. Encoding and decoding are independent. If the encoder masks a secret, the record contains the masked value. If either implementation fails, the record reports the field path. The default scalar mapping applies only in a direction without a custom implementation.
+
 ## std.json {#json}
 
 Select encoding and decoding separately for each record type.
