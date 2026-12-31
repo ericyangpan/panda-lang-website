@@ -1,6 +1,11 @@
 import { icon } from './icons.js'
 import { chinese, english } from './content.js'
 
+export function languageSwitch(zh, path = '') {
+  const label = (zh ? chinese : english).switch
+  return `<a class="locale" href="${zh ? '/' : '/zh/'}${path}" hreflang="${zh ? 'en' : 'zh-Hans'}" aria-label="${label}" title="${label}">${icon('languages')}</a>`
+}
+
 export function versionChooser(version, path, zh) {
   const label = zh ? '选择版本' : 'Choose version'
   const preview = zh ? '预览版' : 'Preview'
@@ -77,7 +82,7 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
     <button class="find-docs" aria-label="${search}" aria-haspopup="dialog">${icon('search')}<span>${search}</span><kbd>⌘ K</kbd></button>
     <div class="tools">
       ${versionChooser(version, page.url, zh)}
-      <a class="locale" href="${local('/zh/', '/') + page.path}" lang="${local('zh-Hans', 'en')}">${icon('globe')}${t.switch}</a>
+      ${languageSwitch(zh, page.path)}
       <button disabled id="theme" aria-label="${t.theme}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>
     </div>
   </div>

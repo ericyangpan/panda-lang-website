@@ -14,7 +14,7 @@ export const english = {
   title: 'Panda — The Panda Programming Language',
   nav: ['Overview', 'Examples', 'Language guide', 'FAQ'],
   theme: 'Dark mode',
-  switch: '中文',
+  switch: 'Switch to Chinese',
   intro:
     'A statically typed programming language for people to read, agents to write, and compilers to verify.',
   try: 'Try Panda',
@@ -77,7 +77,7 @@ export const chinese = {
   title: 'Panda 编程语言',
   nav: ['概览', '示例', '语言指南', '常见问题'],
   theme: '深色模式',
-  switch: 'English',
+  switch: '切换到英文',
   intro: 'Panda 是一门静态类型编程语言，方便人阅读、智能体编写、编译器验证。',
   try: '试用 Panda',
   guide: '语言指南',

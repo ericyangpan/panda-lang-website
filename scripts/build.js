@@ -5,7 +5,7 @@ import { english, chinese, github } from './content.js'
 import { highlight } from './highlight.js'
 import { buildDocs } from './docs.js'
 import { buildEditions } from './editions.js'
-import { versionChooser } from './docs-template.js'
+import { languageSwitch, versionChooser } from './docs-template.js'
 import { icon } from './icons.js'
 
 const base = 'https://dotpanda.dev'
@@ -46,7 +46,7 @@ function render(t, zh) {
     <nav id="navigation">${sections.map((id, i) => `<a href="#${id}">${t.nav[i]}</a>`).join('')}<a href="${link}docs/">${zh ? '开发文档' : 'Docs'}</a><a href="${link}std/">${zh ? '标准库' : 'Standard library'}</a></nav>
     <div class="tools">
       ${versionChooser(catalog.compiler, link, zh)}
-      <a class="locale" href="${zh ? '/' : '/zh/'}" lang="${zh ? 'en' : 'zh-Hans'}">${icon('globe')}${t.switch}</a>
+      ${languageSwitch(zh)}
       <button disabled id="theme" aria-label="${t.theme}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>
       <button disabled id="menu" aria-label="${zh ? '菜单' : 'Menu'}" aria-controls="navigation" aria-expanded="false">${icon('menu')}</button>
     </div>
