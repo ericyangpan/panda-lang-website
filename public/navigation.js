@@ -1,13 +1,12 @@
 const metadata = [
+  'meta[property^="og:"]',
   'meta[name="description"]',
   'link[rel="canonical"]',
   'link[rel="alternate"]',
 ]
 
-export function setupNavigation({ directory, small, updatePage, track }) {
-  const tree = new Map(
-    [...directory.querySelectorAll('a')].map((a) => [a.pathname, a]),
-  )
+// Keep the last visible page until the entire destination is ready.
+export function setupNavigation({ accepts, anchors, swap, after }) {
   const locale = document.querySelector('.locale')
   const pages = new Map()
   const positions = new Map()
@@ -19,7 +18,7 @@ export function setupNavigation({ directory, small, updatePage, track }) {
 
   function rememberEntry() {
     entry = ++serial
-    history.replaceState({ ...history.state, docEntry: entry }, '')
+    history.replaceState({ ...history.state, pageEntry: entry }, '')
   }
   rememberEntry()
   locale.hash = location.hash
@@ -50,18 +49,29 @@ export function setupNavigation({ directory, small, updatePage, track }) {
   }
   pages.set(displayed, Promise.resolve(document.documentElement.outerHTML))
 
+  function readingPosition() {
+    const heading = [...document.querySelectorAll(anchors)].findLast(
+      (node) => node.getBoundingClientRect().top <= 130,
+    )
+    return (
+      heading && { id: heading.id, offset: heading.getBoundingClientRect().top }
+    )
+  }
+
   function show(html, path) {
     const next = new DOMParser().parseFromString(html, 'text/html')
     if (
-      next.body.dataset.root !== document.body.dataset.root ||
-      next.querySelector('.tree [aria-current]')?.getAttribute('href') !== path
+      !next.querySelector('.locale') ||
+      new URL(next.querySelector('link[rel=canonical]').href).pathname !== path
     )
       throw Error(path)
-    const main = next.querySelector('main')
-    const aside = next.querySelector('aside')
-    if (!main || !aside) throw Error(path)
-    document.querySelector('main').replaceWith(main)
-    document.querySelector('aside').replaceWith(aside)
+    swap(next, path)
+    document.documentElement.lang = next.documentElement.lang
+    const translated = next.querySelector('.locale')
+    locale.replaceChildren(...translated.childNodes)
+    locale.lang = translated.lang
+    document.querySelector('#theme').ariaLabel =
+      next.querySelector('#theme').ariaLabel
     document.title = next.title
     const selector = metadata.join(',')
     document.head.querySelectorAll(selector).forEach((node) => node.remove())
@@ -70,10 +80,7 @@ export function setupNavigation({ directory, small, updatePage, track }) {
       'href',
       next.querySelector('.locale').getAttribute('href'),
     )
-    tree.get(displayed).removeAttribute('aria-current')
-    tree.get(path).setAttribute('aria-current', 'page')
     displayed = path
-    updatePage()
   }
 
   function place(url, y) {
@@ -84,7 +91,7 @@ export function setupNavigation({ directory, small, updatePage, track }) {
     if (target?.matches('h2,h3')) target.classList.add('linked-section')
     if (y == null && target) target.scrollIntoView({ behavior: 'instant' })
     else scrollTo({ top: y ?? 0, behavior: 'instant' })
-    track()
+    after()
   }
 
   async function navigate(url, restore = false) {
@@ -93,6 +100,9 @@ export function setupNavigation({ directory, small, updatePage, track }) {
     try {
       const html = path === displayed ? null : await load(path)
       if (task !== pending) return
+      const translating = !restore && path === locale.pathname
+      const mark = translating && readingPosition()
+      const previousY = scrollY
       if (!restore) {
         positions.set(entry, scrollY)
         if (url.href !== location.href) {
@@ -102,19 +112,14 @@ export function setupNavigation({ directory, small, updatePage, track }) {
       }
       if (html) show(html, path)
       locale.hash = url.hash
-      if (small.matches) directory.open = false
-      else {
-        const active = tree.get(path)
-        const link = active.getBoundingClientRect()
-        const box = directory.getBoundingClientRect()
-        if (link.top < box.top) directory.scrollTop += link.top - box.top
-        if (link.bottom > box.bottom)
-          directory.scrollTop += link.bottom - box.bottom
-      }
+      const heading = mark && document.getElementById(mark.id)
+      const y = heading
+        ? scrollY + heading.getBoundingClientRect().top - mark.offset
+        : previousY
       const main = document.querySelector('main')
       main.tabIndex = -1
       main.focus({ preventScroll: true })
-      place(url, restore ? positions.get(entry) : null)
+      place(url, restore ? positions.get(entry) : translating ? y : null)
     } catch {
       if (task !== pending) return
       if (restore || url.href === location.href) location.reload()
@@ -135,7 +140,11 @@ export function setupNavigation({ directory, small, updatePage, track }) {
     const link = e.target.closest('a[href]')
     if (!link || link.target || link.hasAttribute('download')) return
     const url = new URL(link.href)
-    if (url.origin !== location.origin || !tree.has(url.pathname) || url.search)
+    if (
+      url.origin !== location.origin ||
+      (link !== locale && !accepts?.(url.pathname)) ||
+      url.search
+    )
       return
     if (
       url.pathname === displayed &&
@@ -153,10 +162,10 @@ export function setupNavigation({ directory, small, updatePage, track }) {
   })
   addEventListener('popstate', (e) => {
     pending++
-    if (!e.state?.docEntry) {
+    if (!e.state?.pageEntry) {
       rememberEntry()
       if (displayed === location.pathname) return
-    } else entry = e.state.docEntry
+    } else entry = e.state.pageEntry
     navigate(new URL(location.href), true)
   })
 }

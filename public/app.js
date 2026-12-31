@@ -1,3 +1,4 @@
+import { setupNavigation } from './navigation.js'
 import './toggle-theme.js'
 import { execute } from './runtime.js'
 
@@ -99,3 +100,39 @@ find('form').onsubmit = async (event) => {
 for (const button of document.querySelectorAll('button[disabled]')) {
   button.disabled = false
 }
+
+setupNavigation({
+  anchors: 'main section[id]',
+  swap(next) {
+    // Keep the editor mounted, including its active file, input and last run.
+    for (const selector of ['nav', '.intro', '#guide', 'footer']) {
+      find(selector).replaceWith(next.querySelector(selector))
+    }
+    for (const selector of ['#menu', '#examples', '.files', '#copy']) {
+      find(selector).ariaLabel = next.querySelector(selector).ariaLabel
+    }
+    const translated = next.querySelector('#copy')
+    copy.title = translated.title
+    copy.dataset.feedback = translated.dataset.feedback
+    input.parentElement.firstChild.data =
+      next.querySelector('label').firstChild.data
+    Object.assign(output.dataset, next.querySelector('output').dataset)
+    if (output.className === 'error') output.textContent = output.dataset.error
+    else if (!output.className && !run.disabled)
+      output.textContent = output.dataset.ready
+    for (const selector of [
+      '#run',
+      '.output-title',
+      '.note',
+      '#faq h2',
+      '#faq summary',
+      '#faq p',
+    ]) {
+      const nodes = next.querySelectorAll(selector)
+      document
+        .querySelectorAll(selector)
+        .forEach((node, i) => node.replaceChildren(...nodes[i].childNodes))
+    }
+  },
+  after: syncAnchor,
+})
