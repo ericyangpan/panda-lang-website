@@ -8,7 +8,7 @@ Import `std.json`. The type argument to `json.decode` selects the expected shape
 
 ## Derive a record codec {#derive}
 
-Place these declarations in a package module such as `src/main.pnd`, before the entry function.
+Place these declarations in a package module such as `src/main.panda`, before the entry function.
 
 ```panda
 use std.json

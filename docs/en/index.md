@@ -8,7 +8,7 @@ Select **Run**. The program writes one line to the console.
 
 {{demo:first}}
 
-You should see `Hello, Panda!`. You can copy the source as `first.pnd`. The browser runs the bundled programs, so you can follow this guide while the compiler is still in private development.
+You should see `Hello, Panda!`. You can copy the source as `first.panda`. The browser runs the bundled programs, so you can follow this guide while the compiler is still in private development.
 
 ## Read the three lines {#read}
 

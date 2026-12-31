@@ -9,12 +9,12 @@ garden/
   Panda.toml
   Panda.lock
   src/
-    main.pnd
+    main.panda
     math/
-      square.pnd
+      square.panda
 ```
 
-`use math.square` in `main.pnd` imports the function into that file. Another file in the same directory must declare its own imports. Standard modules use the reserved `std` namespace. Standalone files may import standard modules.
+`use math.square` in `main.panda` imports the function into that file. Another file in the same directory must declare its own imports. Standard modules use the reserved `std` namespace. Standalone files may import standard modules.
 
 ## Choose visibility {#visibility}
 

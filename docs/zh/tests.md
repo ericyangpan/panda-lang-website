@@ -4,7 +4,7 @@
 
 ## 添加用例 {#case}
 
-将这个函数添加到 `src/math/square.pnd`。固定用例没有参数，返回 `Unit`。
+将这个函数添加到 `src/math/square.panda`。固定用例没有参数，返回 `Unit`。
 
 ```panda
 fn test_negative_input()

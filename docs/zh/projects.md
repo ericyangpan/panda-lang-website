@@ -11,7 +11,7 @@ panda verify
 panda run --locked
 ```
 
-初始应用打印 `144`。`src/main.pnd` 中的入口从 `src/math/square.pnd` 导入 `math.square`。`Panda.toml` 描述包，`Panda.lock` 固定解析后的依赖。`--locked` 要求锁文件与项目一致。
+初始应用打印 `144`。`src/main.panda` 中的入口从 `src/math/square.panda` 导入 `math.square`。`Panda.toml` 描述包，`Panda.lock` 固定解析后的依赖。`--locked` 要求锁文件与项目一致。
 
 ## 选择目标 {#build}
 

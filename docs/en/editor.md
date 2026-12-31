@@ -6,12 +6,12 @@ Connect a language server client to the development compiler for diagnostics, si
 
 | Setting | Value |
 | --- | --- |
-| File pattern | `*.pnd` |
+| File pattern | `*.panda` |
 | Language ID | `panda` |
 | Command | `panda lsp --stdio` |
 | Transport | Standard input and output |
 
-Open `src/main.pnd` in the [sample project](/docs/projects/). Hover over `square` for its signature. Go to definition opens the declaration in the math module. The server uses open buffers, including unsaved changes.
+Open `src/main.panda` in the [sample project](/docs/projects/). Hover over `square` for its signature. Go to definition opens the declaration in the math module. The server uses open buffers, including unsaved changes.
 
 ## Preview formatting {#format}
 

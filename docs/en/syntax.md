@@ -1,6 +1,6 @@
 # Source and syntax
 
-Panda source is UTF-8. Use a lowercase `.pnd` extension. A file contains declarations, and an application starts with a private, zero-argument `fn main()` returning `Unit`.
+Panda source is UTF-8. Use a lowercase `.panda` extension. A file contains declarations, and an application starts with a private, zero-argument `fn main()` returning `Unit`.
 
 ## Layout {#layout}
 

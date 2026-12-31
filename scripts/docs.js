@@ -99,7 +99,7 @@ function readPages(zh) {
         .trim()
         .replace(/\{\{demo:(\w+)\}\}/g, (_, file) => {
           const program = readFileSync(
-            'examples/' + file + '.pnd',
+            'examples/' + file + '.panda',
             'utf8',
           ).trimEnd()
           return [fence + 'panda ' + file, program, fence].join('\n')
@@ -158,7 +158,7 @@ function codeBlock({ text, lang = '' }, t) {
   const [type, file] = lang.split(' ')
   const code = type === 'panda' ? highlight(text) : escape(text)
   const copy = `<button type="button" class="copy-code" aria-label="${t.copy}" title="${t.copy}">${icon('copy')}</button>`
-  const header = `<div class="code-head">${icon(type === 'sh' ? 'terminal' : 'code')}${file ? file + '.pnd' : type}${copy}${file ? `<button type="submit" class="run">${icon('play')}${t.run}</button>` : ''}</div>`
+  const header = `<div class="code-head">${icon(type === 'sh' ? 'terminal' : 'code')}${file ? file + '.panda' : type}${copy}${file ? `<button type="submit" class="run">${icon('play')}${t.run}</button>` : ''}</div>`
   const pre = `<pre tabindex="0"><code>${code}</code></pre>`
   if (!file) return `<div class="snippet">${header}${pre}</div>`
   const input =

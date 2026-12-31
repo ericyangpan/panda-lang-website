@@ -9,12 +9,12 @@ garden/
   Panda.toml
   Panda.lock
   src/
-    main.pnd
+    main.panda
     math/
-      square.pnd
+      square.panda
 ```
 
-在 `main.pnd` 中写 `use math.square` 会把函数导入该文件。同目录的另一个文件需声明自己的导入。标准模块使用保留的 `std` 命名空间。独立文件也可以导入标准模块。
+在 `main.panda` 中写 `use math.square` 会把函数导入该文件。同目录的另一个文件需声明自己的导入。标准模块使用保留的 `std` 命名空间。独立文件也可以导入标准模块。
 
 ## 选择可见性 {#visibility}
 

@@ -4,7 +4,7 @@
 
 ## 缺失能力声明 {#example}
 
-将这个有意缺少声明的示例保存到 `broken.pnd`，然后运行 `panda check broken.pnd --json`。
+将这个有意缺少声明的示例保存到 `broken.panda`，然后运行 `panda check broken.panda --json`。
 
 ```panda
 fn main()
@@ -18,7 +18,7 @@ fn main()
   "code": "E0501",
   "kind": "undeclared_effect",
   "missingEffects": ["Console"],
-  "primary": { "file": "broken.pnd", "startByte": 15, "endByte": 20 }
+  "primary": { "file": "broken.panda", "startByte": 15, "endByte": 20 }
 }
 ```
 

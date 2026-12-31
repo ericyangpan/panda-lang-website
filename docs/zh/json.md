@@ -8,7 +8,7 @@
 
 ## 派生记录编解码器 {#derive}
 
-将这些声明放在包模块中，例如 `src/main.pnd` 的入口函数之前。
+将这些声明放在包模块中，例如 `src/main.panda` 的入口函数之前。
 
 ```panda
 use std.json

@@ -4,7 +4,7 @@ In the [garden project](/docs/projects/#init), keep a test beside the function i
 
 ## Add a case {#case}
 
-Add this function to `src/math/square.pnd`. A fixed test takes no parameters and returns `Unit`.
+Add this function to `src/math/square.panda`. A fixed test takes no parameters and returns `Unit`.
 
 ```panda
 fn test_negative_input()

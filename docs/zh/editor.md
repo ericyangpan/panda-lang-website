@@ -6,12 +6,12 @@
 
 | 设置 | 值 |
 | --- | --- |
-| 文件模式 | `*.pnd` |
+| 文件模式 | `*.panda` |
 | 语言 ID | `panda` |
 | 命令 | `panda lsp --stdio` |
 | 传输 | 标准输入和输出 |
 
-打开[示例项目](/zh/docs/projects/)里的 `src/main.pnd`。悬停在 `square` 上查看签名，跳转到定义会打开 math 模块中的声明。服务器使用已打开的缓冲区，包括尚未保存的修改。
+打开[示例项目](/zh/docs/projects/)里的 `src/main.panda`。悬停在 `square` 上查看签名，跳转到定义会打开 math 模块中的声明。服务器使用已打开的缓冲区，包括尚未保存的修改。
 
 ## 预览格式化 {#format}
 

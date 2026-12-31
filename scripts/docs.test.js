@@ -77,7 +77,7 @@ test('every article has matching translations, Markdown and index entries', () =
 test('each catalog symbol and example is published in both languages', () => {
   const catalog = JSON.parse(read('/capabilities.json'))
   const demos = readdirSync('examples')
-    .map((f) => f.replace(/\.pnd$/, ''))
+    .map((f) => f.replace(/\.panda$/, ''))
     .sort()
   for (const root of ['/docs/', '/zh/docs/']) {
     const local = paths.filter((path) => inEdition(path, root))
@@ -93,7 +93,7 @@ test('each catalog symbol and example is published in both languages', () => {
       assert.ok(existsSync('dist/demos/' + name + '.wasm'))
       assert.ok(
         read('/llms-full.txt').includes(
-          readFileSync('examples/' + name + '.pnd', 'utf8'),
+          readFileSync('examples/' + name + '.panda', 'utf8'),
         ),
       )
     }

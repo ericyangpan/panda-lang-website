@@ -11,7 +11,7 @@ panda verify
 panda run --locked
 ```
 
-The starter application prints `144`. The entry in `src/main.pnd` imports `math.square` from `src/math/square.pnd`. `Panda.toml` describes the package and `Panda.lock` pins its resolved dependencies. `--locked` requires a matching lockfile.
+The starter application prints `144`. The entry in `src/main.panda` imports `math.square` from `src/math/square.panda`. `Panda.toml` describes the package and `Panda.lock` pins its resolved dependencies. `--locked` requires a matching lockfile.
 
 ## Choose a target {#build}
 

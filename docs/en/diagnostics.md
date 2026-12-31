@@ -4,7 +4,7 @@ Use the diagnostic code and kind to identify an error. Display the message to a 
 
 ## A missing capability {#example}
 
-Save this deliberately incomplete example as `broken.pnd` and run `panda check broken.pnd --json`.
+Save this deliberately incomplete example as `broken.panda` and run `panda check broken.panda --json`.
 
 ```panda
 fn main()
@@ -18,7 +18,7 @@ The first diagnostic contains these fields.
   "code": "E0501",
   "kind": "undeclared_effect",
   "missingEffects": ["Console"],
-  "primary": { "file": "broken.pnd", "startByte": 15, "endByte": 20 }
+  "primary": { "file": "broken.panda", "startByte": 15, "endByte": 20 }
 }
 ```
 

@@ -66,7 +66,7 @@ function render(t, zh) {
       <div class="toolbar">
         <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="files" role="group" aria-label="${t.choose}">
-          ${programs.map((name, i) => `<button disabled data-file="${name}" aria-pressed="${!i}">${icon('code')}${name}.pnd</button>`).join('')}
+          ${programs.map((name, i) => `<button disabled data-file="${name}" aria-pressed="${!i}">${icon('code')}${name}.panda</button>`).join('')}
         </div>
         <button disabled id="copy" aria-label="${t.copy}" title="${t.copy}" data-feedback="${t.copied}">${icon('copy')}${icon('check')}</button>
         <button disabled id="run" type="submit" form="demo">${icon('play')}${t.run}</button>
@@ -75,10 +75,10 @@ function render(t, zh) {
         ${programs
           .map((name, i) => {
             const code = readFileSync(
-              'examples/' + name + '.pnd',
+              'examples/' + name + '.panda',
               'utf8',
             ).trimEnd()
-            return `<pre id="${name}" tabindex="0" aria-label="${name}.pnd" ${i ? 'hidden' : ''}><code>${code
+            return `<pre id="${name}" tabindex="0" aria-label="${name}.panda" ${i ? 'hidden' : ''}><code>${code
               .split('\n')
               .map((line) => `<span class="line">${highlight(line)}</span>`)
               .join('\n')}</code></pre>`
