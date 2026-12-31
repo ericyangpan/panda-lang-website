@@ -17,7 +17,7 @@ export const english = {
     'A statically typed programming language for people to read, agents to write, and compilers to verify.',
   try: 'Try Panda',
   guide: 'Language guide',
-  status: 'In development',
+  status: 'Developer preview',
   run: 'Run',
   plainText: 'Plain text',
   copy: 'Copy code',
@@ -57,11 +57,11 @@ export const english = {
     ],
     [
       'How do coding agents use Panda?',
-      'Agents can inspect function signatures and read structured diagnostics with <code>panda check --json</code>. The compiler reports errors such as a missing capability or an unhandled failure.',
+      'Agents use the <a href="/docs/agents/#version">workspace compiler</a> to check the version and look up function contracts. <code>panda check --json</code> reports missing capabilities and unhandled failures.',
     ],
     [
       'Can I install Panda?',
-      `Build the <a href="${github}">compiler from source</a> to run Panda locally. Version 0.19.0 uses <code>.pnd</code> files. The examples here use <code>.panda</code> and the ${catalog.compiler} development compiler. You can try them in your browser without installing anything.`,
+      `If you have a verified kit for your platform, <a href="/docs/projects/#install">check the installed version</a> with <code>panda --version</code>. The browser examples need no installation. They use Panda ${catalog.compiler} and <code>.panda</code> files. Panda 0.19.0 uses <code>.pnd</code> and lacks some of the APIs shown here.`,
     ],
     [
       'Is Panda open source?',
@@ -79,7 +79,7 @@ export const chinese = {
   intro: 'Panda 是一门静态类型编程语言，方便人阅读、智能体编写、编译器验证。',
   try: '试用 Panda',
   guide: '语言指南',
-  status: '开发中',
+  status: '开发预览',
   run: '运行',
   plainText: '纯文本',
   copy: '复制代码',
@@ -118,11 +118,11 @@ export const chinese = {
     ],
     [
       '编程智能体如何使用 Panda？',
-      '智能体可以查看函数签名，通过 <code>panda check --json</code> 读取结构化诊断。编译器会报告缺少能力声明、未处理失败等问题。',
+      '智能体通过<a href="/zh/docs/agents/#version">工作区的编译器</a>核对版本、查询函数契约。<code>panda check --json</code> 会报告缺少能力声明、未处理失败等问题。',
     ],
     [
       '现在可以安装 Panda 吗？',
-      `可以从<a href="${github}">源码构建编译器</a>，在本地运行 Panda。0.19.0 使用 <code>.pnd</code> 文件。本站示例使用 ${catalog.compiler} 开发版和 <code>.panda</code> 文件，无需安装即可在浏览器中体验。`,
+      `若已有适合你平台且经过验证的开发包，安装后请用 <code>panda --version</code> <a href="/zh/docs/projects/#install">核对版本</a>。浏览器示例无需安装，使用 Panda ${catalog.compiler} 和 <code>.panda</code> 文件。Panda 0.19.0 使用 <code>.pnd</code>，缺少部分示例所需的接口。`,
     ],
     [
       'Panda 开源吗？',

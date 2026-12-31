@@ -1,6 +1,14 @@
 # Working with agents
 
-Before editing a call, look up its exact labels and requirements. The development CLI can answer both questions with versioned JSON.
+Use the workspace compiler to decide which calls a project can make. This guide covers Panda {{version}}.
+
+## Match the workspace {#version}
+
+1. Run `panda --version` and `panda capabilities --json` with the same executable the project uses. Check `ok`, `compiler` and, when present, `language.sourceExtension`. The integer `version` identifies the JSON schema.
+2. Read `/versions.json` at the site root once. Match `versions[].version` to the compiler and keep the entry’s `path` for every request. For this edition the path is `/v/{{version}}/`. The development preview at `/next/` can change. If `default` is `null`, no default release is listed.
+3. Compare the contracts you need, including `fails`, `uses`, `forbids` and constraints. Two preview builds can share a version number. If the catalogs differ, follow the local compiler.
+
+If a local query is unavailable, report which capabilities remain unverified. Never substitute the latest online catalog. If the site lacks a matching edition, keep using local queries and [diagnostics](/docs/diagnostics/).
 
 ## Look up a contract {#lookup}
 
@@ -8,7 +16,7 @@ Before editing a call, look up its exact labels and requirements. The developmen
 
 `Array.get` is a query key. The receiver is `Array[T]` and the call is `items.get(index)`. The return type `Option[T]` requires handling absence. Read `additionalForms` for specialized receivers and alternate argument lists.
 
-Without a local compiler, read the [capabilities catalog](/capabilities.json). It lists standard imports and selected built-ins. Project declarations and runtime permissions require separate checks.
+The catalog covers standard imports and selected built-ins. Check project declarations and runtime permissions separately.
 
 ## Trace an edit {#inspect}
 
@@ -20,6 +28,6 @@ For `inspect` and `diff`, `ok: true` together with `checked: false` signals part
 
 ## Read the site as text {#markdown}
 
-Start with [llms.txt](/llms.txt) for the bilingual index. Each page has a Markdown link. [llms-full.txt](/llms-full.txt) contains both editions, including program sources and API signatures.
+Under the same version path, read [llms.txt](/llms.txt) for the bilingual Markdown index or [llms-full.txt](/llms-full.txt) for all pages, program sources and API signatures.
 
-Look up the same symbol in the [standard library examples](/std/examples.json) and the [API catalog](/capabilities.json). Check the compiler versions match. Each example includes a complete source file, command and expected output. HTTP examples include a second terminal request and the expected response body.
+Look up a symbol in the [API catalog](/capabilities.json) at `/v/{{version}}/capabilities.json` and the [example index](/std/examples.json) at `/v/{{version}}/std/examples.json`. Check both `compiler` fields against the workspace. Each example includes the source, command and expected output. HTTP examples also include a second terminal request and the expected response body.

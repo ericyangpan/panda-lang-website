@@ -1,6 +1,12 @@
 # 编辑器与格式化
 
-将支持语言服务器协议的编辑器连接到开发版编译器，即可查看诊断、签名和源码位置。
+使用项目的 Panda 编译器查看诊断、签名和源码位置。编辑器扩展有独立的版本号。本指南适用于 Panda {{version}}。
+
+## 核对编译器 {#version}
+
+用编辑器配置的编译器执行 `panda --version` 和 `panda capabilities --json`，再[与项目终端核对](/zh/docs/projects/#install)。若两边使用的编译器不同，请指定项目编译器的绝对路径，重启语言服务器。只更新扩展无法将 `.pnd` 项目升级为 `.panda` 项目。
+
+在 VS Code 中，将 `panda.server.path` 设为编译器的绝对路径。扩展只在受信任的工作区启动语言服务器。若编译器不兼容，可将 `panda.server.enabled` 设为 `false`，排查安装问题期间仍可使用语法高亮。
 
 ## 配置客户端 {#lsp}
 
@@ -11,13 +17,13 @@
 | 命令 | `panda lsp --stdio` |
 | 传输 | 标准输入和输出 |
 
-打开[示例项目](/zh/docs/projects/)里的 `src/main.panda`。悬停在 `square` 上查看签名，跳转到定义会打开 math 模块中的声明。服务器使用已打开的缓冲区，包括尚未保存的修改。
+打开[示例项目](/zh/docs/projects/#init)里的 `src/main.panda`。悬停在 `square` 上查看签名，跳转到定义会打开 math 模块中的声明。服务器使用已打开的缓冲区，包括尚未保存的修改。
 
 ## 语法与语义高亮 {#highlighting}
 
 [Panda 编辑器工具仓库](https://github.com/ericyangpan/panda-lang-tooling)提供了各编辑器的安装说明。Panda 的语法规则能识别 `.panda` 文件中的关键字、字面量和注释。VS Code 和 JetBrains 使用 TextMate 规则，Neovim 和 Zed 使用 Tree-sitter。
 
-需要语义高亮时，将支持 `textDocument/semanticTokens/full` 的客户端连接到开发版编译器。若 VS Code 找不到编译器，可将 `panda.server.path` 设为编译器的绝对路径。扩展只在受信任的工作区启动语言服务器。将 `panda.server.enabled` 设为 `false` 后，仍可使用语法高亮。
+语义高亮需要客户端支持 `textDocument/semanticTokens/full`。发送请求前，请从服务器的 `initialize` 响应确认它也支持此功能。如果不支持，可以保留语法高亮，并用本地编译器查看[诊断](/zh/docs/diagnostics/)。
 
 ## 预览格式化 {#format}
 

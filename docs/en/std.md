@@ -28,4 +28,4 @@ A trailing `!` requires a writable receiver. A trailing `?` usually marks a bool
 
 ## Running examples {#examples}
 
-Each function and method includes a complete program with its expected result. With Panda {{version}}, save the program as `example.panda` in a fresh directory and run `panda run example.panda`. For host operations, use the commands shown below the code. The [example catalog](/std/examples.json) pairs each symbol with its source, invocation and expected result.
+Each function and method includes a complete program with its expected result. After [checking your compiler version](/docs/projects/#install) against Panda {{version}}, save the program as `example.panda` in an empty directory and run `panda run example.panda`. For host operations, use the commands shown below the code. The [example catalog](/std/examples.json) pairs each symbol with its source, invocation and expected result.

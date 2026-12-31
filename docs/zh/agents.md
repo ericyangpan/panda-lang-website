@@ -1,6 +1,14 @@
 # 编程智能体工作流
 
-修改调用前先查明准确的标签和要求。开发版命令行工具可以用带版本号的 JSON 回答这两个问题。
+项目能调用哪些接口，以工作区实际使用的编译器为准。本指南适用于 Panda {{version}}。
+
+## 匹配工作区版本 {#version}
+
+1. 用项目实际使用的编译器执行 `panda --version` 和 `panda capabilities --json`。检查 `ok` 和 `compiler`。若报告包含 `language.sourceExtension`，也要核对源文件后缀。整数 `version` 表示 JSON 格式版本。
+2. 从站点根目录读取一次 `/versions.json`。找到 `versions[].version` 与编译器版本一致的条目，后续请求都使用该条目的 `path`。本版路径为 `/v/{{version}}/`。开发预览路径 `/next/` 的内容会更新。`default` 为 `null` 表示尚未列出默认发行版。
+3. 比较所需接口的契约，包括 `fails`、`uses`、`forbids` 和约束。同一个预览版本号可能对应多次构建。目录有差异时，以本地编译器为准。
+
+若本地无法查询，说明哪些能力尚未验证，切勿用官网最新目录补齐。如果网站没有对应版本的文档，继续使用本地查询和[诊断](/zh/docs/diagnostics/)。
 
 ## 查找契约 {#lookup}
 
@@ -8,7 +16,7 @@
 
 `Array.get` 是查询键。接收者为 `Array[T]`，调用写作 `items.get(index)`。返回类型 `Option[T]` 要求处理缺失情况。`additionalForms` 给出了特化接收者和其他参数形式。
 
-没有本地编译器时可读取[能力目录](/capabilities.json)。其中列出标准导入和部分内置符号。项目声明和运行时授权需要分别检查。
+目录收录标准导入和部分内置符号。项目声明和运行时授权需要分别检查。
 
 ## 评估修改范围 {#inspect}
 
@@ -20,6 +28,6 @@
 
 ## 读取纯文本文档 {#markdown}
 
-[llms.txt](/llms.txt) 提供双语索引。每页都有 Markdown 链接。[llms-full.txt](/llms-full.txt) 包含两种语言的完整文档、程序源码和 API 签名。
+在同一版本路径下读取 [llms.txt](/llms.txt) 获取双语 Markdown 索引，或读取 [llms-full.txt](/llms-full.txt) 获取全部文档、程序源码和 API 签名。
 
-用同一符号名查询[标准库示例](/std/examples.json)和 [API 目录](/capabilities.json)，先核对编译器版本。每个示例都有完整源码、运行命令和预期输出。HTTP 示例还包含在另一个终端发出的请求和预期响应正文。
+用同一符号名查询 [API 目录](/capabilities.json) `/v/{{version}}/capabilities.json` 和[示例索引](/std/examples.json) `/v/{{version}}/std/examples.json`，核对两份文件的 `compiler` 是否与工作区一致。每个示例都提供源码、运行命令和预期输出。HTTP 示例还列出了在另一个终端发送请求的命令和预期响应正文。

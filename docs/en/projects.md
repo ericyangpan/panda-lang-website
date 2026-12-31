@@ -1,12 +1,25 @@
 # Projects and builds
 
-These commands use the Panda {{version}} development CLI. The 0.19.0 compiler accepts `.pnd` files. The `.panda` examples here require the newer development compiler. You can run the [browser examples](/docs/) without installing it.
+These commands use Panda {{version}}. You can [run your first program](/docs/) in the browser without installing anything.
+
+## Check your installation {#install}
+
+Run `panda --version` in the project terminal. For this guide, expect `panda {{version}}` and use `.panda` files. Panda 0.19.0 uses `.pnd`. Renaming a file cannot add missing APIs such as [`math.midpoint`](/std/math/#api-std.math.midpoint).
+
+When migrating, check every source file in the application, its dependencies and its tests. Compare the number of tests before and after migration. The current compiler skips any tests left in `.pnd` files.
+
+The development preview at `/next/` can change. Bookmark `/v/{{version}}/` for this edition. If a matching compiler or verified kit is unavailable for your platform, use the browser examples.
+
+- For an **offline kit**, check the version, operating system, CPU architecture and SHA-256 against a trusted source. Follow `docs/tooling/installation.md` from the matching compiler revision. Install into a new, dedicated directory and put its `bin` first on `PATH`.
+- When **building from source**, pin the exact compiler commit. Preview builds can share a version number.
 
 ## Create an application {#init}
 
 {{commands:create}}
 
 The starter application prints `144`. The entry in `src/main.panda` imports `math.square` from `src/math/square.panda`. `Panda.toml` describes the package and `Panda.lock` pins its resolved dependencies. `--locked` requires a matching lockfile.
+
+To check the standard library, save the [`math.midpoint` example](/std/math/#api-std.math.midpoint) as `example.panda` in a separate directory. Run `panda run example.panda` there. It prints `-2` and `-1` on separate lines.
 
 ## Choose a target {#build}
 
@@ -23,3 +36,7 @@ Use `panda pkg fetch --locked` to restore dependencies from the lockfile. `panda
 ## Run workers {#workers}
 
 `panda batch --workers 2` runs the entry independently for each UTF-8 input line. It releases output in order if all invocations succeed. `panda serve --listen 127.0.0.1:8080` gives an HTTP service a fresh request context each time. Check the corresponding entry with `panda verify --host batch` or `panda verify --host serve`.
+
+## Roll back a kit {#rollback}
+
+For an installation managed by `tools/distribute.py`, use `status` to list installed versions. Run `rollback` with the same `--prefix` to activate the highest installed version below the current one. Recheck `panda --version`, restart the [language server](/docs/editor/#lsp) and use the documentation for that version.
