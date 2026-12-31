@@ -27,7 +27,7 @@ const replace = (relative, data, run) => {
   }
 }
 
-function rejects(args, error) {
+function rejects(args, ...errors) {
   const result = spawnSync(process.execPath, args, {
     cwd,
     encoding: 'utf8',
@@ -36,7 +36,8 @@ function rejects(args, error) {
   })
   if (result.error) throw result.error
   assert.equal(result.status, 1, result.stderr)
-  assert.match(result.stderr, error)
+  for (const error of errors) assert.match(result.stderr, error)
+  return result.stdout
 }
 
 try {
@@ -66,21 +67,44 @@ try {
   replace(module, Buffer.from('stale'), () =>
     rejects([resolve('scripts/demos.js')], /first\.wasm is stale/),
   )
-  const catalog = JSON.parse(readFileSync(file('public/capabilities.json')))
-  catalog.symbols[0].signature = 'obsolete'
-  replace('public/capabilities.json', JSON.stringify(catalog), () =>
-    rejects([resolve('scripts/verify-docs.js')], /Review the changes/),
+  const catalogFile = 'public/capabilities.json'
+  const catalog = JSON.parse(readFileSync(file(catalogFile)))
+  const verify = resolve('scripts/verify-docs.js')
+  const sqrt = catalog.symbols.find((s) => s.name === 'std.math.sqrt')
+  const signature = sqrt.signature
+  sqrt.signature = 'obsolete'
+  replace(catalogFile, JSON.stringify(catalog), () =>
+    rejects([verify], /Review the changes/),
   )
+  sqrt.signature = signature
+  delete sqrt.forbids
+  replace(catalogFile, JSON.stringify(catalog), () => {
+    const diff = rejects([verify, '--diff'], /std\.math\.sqrt\.forbids/)
+    assert.match(
+      diff,
+      /^~ std\.math\.sqrt\.forbids <missing> -> .*"HeapAlloc"/m,
+    )
+  })
+
   const published = JSON.parse(readFileSync(file('dist/std/examples.json')))
   const wrong = files['Array.length'].output + ' (wrong)'
   published.examples['Array.length'].output = wrong
-  replace(example + '.stdout', wrong + '\n', () =>
-    replace('dist/std/examples.json', JSON.stringify(published), () =>
-      rejects([resolve('scripts/verify-examples.js')], /Array\.length output/),
-    ),
+  writeFileSync(file(example + '.stdout'), wrong + '\n')
+  const broken = files['Array.get'].source.replace(
+    '.value_or(',
+    '.missing_value_or(',
+  )
+  published.examples['Array.get'].source = broken
+  writeFileSync(file('examples/std/array/get.panda'), broken)
+  writeFileSync(file('dist/std/examples.json'), JSON.stringify(published))
+  rejects(
+    [resolve('scripts/verify-examples.js')],
+    /Array\.length output/,
+    /Array\.get: /,
+    /example\.panda:\d+:\d+: error: unknown method 'Option\[String\]\.missing_value_or'/,
   )
   console.log(
-    'Rejected a wrong API, missing source, stale Wasm, changed signature and wrong runtime expectation',
+    'Rejected a wrong API, missing source, stale Wasm, changed signature, missing contract, unknown method and wrong runtime expectation',
   )
 } finally {
   rmSync(cwd, { recursive: true, force: true })

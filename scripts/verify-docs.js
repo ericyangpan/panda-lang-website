@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { delimiter, join, resolve } from 'node:path'
-import { changes } from './changes.js'
+import { changes, verifyCatalog } from './changes.js'
 import { evidence } from './verification.js'
 
 const mode = process.argv[2]
@@ -17,34 +17,32 @@ const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const save = (path, data) =>
   writeFileSync(path, JSON.stringify(data, null, 2) + '\n')
 const catalogFile = 'public/capabilities.json'
-const actual = JSON.parse(
-  execFileSync(panda, ['capabilities', '--json'], {
-    encoding: 'utf8',
-    timeout: 10000,
-  }),
-)
-assert(
-  actual.ok && actual.filter === null && actual.symbols.length > 0,
-  'Expected the full compiler catalog',
-)
-const diff = changes(read(catalogFile), actual)
-console.log(
-  'Panda ' +
-    actual.compiler +
-    ' · ' +
-    actual.symbols.length +
-    ' symbols · ' +
-    diff.length +
-    ' changes',
-)
-for (const line of diff) console.log(line)
-if (mode === '--diff') process.exit(diff.length ? 1 : 0)
-assert(
-  actual.language,
-  'Expected a compiler with language metadata. The 0.19.0 compiler predates this workflow.',
-)
-if (diff.length && !sync)
-  throw Error('Review the changes and run panda verify-docs --sync.')
+let actual
+try {
+  const previous = read(catalogFile)
+  actual = JSON.parse(
+    execFileSync(panda, ['capabilities', '--json'], {
+      encoding: 'utf8',
+      timeout: 10000,
+    }),
+  )
+  const diff = changes(previous, actual)
+  const count = diff.length + (diff.length === 1 ? ' change' : ' changes')
+  const summary =
+    'Panda ' + actual.compiler + ' · ' + actual.symbols.length + ' symbols · ' + count
+  // A long piped report must reach the reader before --diff exits.
+  await new Promise((done) =>
+    process.stdout.write([summary, ...diff].join('\n') + '\n', done),
+  )
+  verifyCatalog(previous, catalogFile)
+  verifyCatalog(actual, 'panda capabilities --json')
+  if (mode === '--diff') process.exit(diff.length ? 1 : 0)
+  if (diff.length && !sync)
+    throw Error('Review the changes and run panda verify-docs --sync.')
+} catch (error) {
+  console.error('Compiler catalog: ' + error.message)
+  process.exit(1)
+}
 assert(
   existsSync(join(tooling, 'package.json')) &&
     read(join(tooling, 'package.json')).name === 'panda-lang-tooling',
@@ -83,6 +81,7 @@ site('scripts/verify-guides.js')
 site('scripts/verify-rejections.js')
 site(
   '--test',
+  'scripts/changes.test.js',
   'scripts/demos.test.js',
   'scripts/docs.test.js',
   'scripts/workflow.test.js',

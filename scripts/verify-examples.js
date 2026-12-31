@@ -60,7 +60,8 @@ async function run(name, example, cwd) {
     timeout: 10000,
     input: input.stdin ?? '',
   }
-  for (const action of ['lint', 'check'])
+  // Check reports source locations for errors that block semantic lint.
+  for (const action of ['check', 'lint'])
     execFileSync(panda, [action, 'example.panda'], options)
   if (input.http) return serve(example, input.http, cwd)
   if (input.region) options.env = { ...process.env, REGION: input.region }
