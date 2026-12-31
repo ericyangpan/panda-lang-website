@@ -13,6 +13,8 @@ The development preview at `/next/` can change. Bookmark `/v/{{version}}/` for t
 - For an **offline kit**, check the version, operating system, CPU architecture and SHA-256 against a trusted source. Follow `docs/tooling/installation.md` from the matching compiler revision. Install into a new, dedicated directory and put its `bin` first on `PATH`.
 - When **building from source**, pin the exact compiler commit. Preview builds can share a version number.
 
+The site root serves the current preview manifest at `/ecosystem.json`. Check that `compilerVersion` is `{{version}}` before using `sourceRevisions.compiler` to select a [compiler commit](https://github.com/ericyangpan/panda-lang). Each digest in `kits` applies only to the listed operating system and architecture.
+
 ## Create an application {#init}
 
 {{commands:create}}

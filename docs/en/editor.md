@@ -6,7 +6,9 @@ Use the project’s Panda compiler for diagnostics, signatures and navigation. E
 
 Run `panda --version` and `panda capabilities --json` with the compiler configured in your editor. [Check the project terminal](/docs/projects/#install) for the same version and capabilities. If the results differ, set the absolute path to the project’s compiler and restart the server. A new extension alone cannot upgrade a project from `.pnd` to `.panda`.
 
-In VS Code, set `panda.server.path` to the compiler’s absolute path. The extension starts the server only in trusted workspaces. If the compiler is incompatible, set `panda.server.enabled` to `false` to keep syntax highlighting while you check the installation.
+In VS Code, set `panda.server.path` to the absolute compiler path. Language services start only in trusted workspaces. In Neovim, you can set `vim.g.panda_executable` to an absolute path before enabling Panda.
+
+Before sending document text, both clients check the server identity, Panda version, incremental sync, UTF-16 positions, hover and completion. If any check fails, static highlighting remains available. Restart language services after switching compilers.
 
 ## Configure a client {#lsp}
 

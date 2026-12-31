@@ -51,6 +51,9 @@ export function agentIntroduction(base, compiler, lookup) {
     `用工作区实际使用的编译器运行 \`${lookup}\`，确认本地支持的接口。若无法查询，本地支持情况仍待确认。`,
     '读取一次版本索引，按查询返回的 `compiler` 选择对应版本。所有文件都从该版本的 `path` 读取，并核对两个 JSON 文件中的 `compiler` 字段。',
     '',
+    'The current build record is at `/ecosystem.json`. Check `compilerVersion` before using its source revisions.',
+    '本次预览的验证清单在 `/ecosystem.json`。使用其中的源码提交前，先核对 `compilerVersion`。',
+    '',
     `[API contracts](${pinned}capabilities.json) · [Standard library examples](${pinned}std/examples.json)`,
     `[Page index](${pinned}llms.txt) · [All pages](${pinned}llms-full.txt)`,
   ].join('\n')
