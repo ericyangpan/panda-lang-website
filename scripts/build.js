@@ -8,7 +8,7 @@ import { buildEditions } from './editions.js'
 import { versionChooser } from './docs-template.js'
 import { icon } from './icons.js'
 
-const base = 'https://panda.yangpan.com'
+const base = 'https://dotpanda.dev'
 const sections = ['overview', 'examples', 'guide', 'faq']
 const programs = ['hello', 'square', 'loop']
 

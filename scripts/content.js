@@ -1,6 +1,8 @@
 import { catalog, program } from './examples.js'
 
-export const github = 'https://github.com/ericyangpan/panda-lang'
+export const github = 'https://github.com/panda-prime/panda'
+const tooling = 'https://github.com/ericyangpan/panda-lang-tooling'
+const website = 'https://github.com/ericyangpan/panda-lang-website'
 
 // Keep the three introductory fragments tied to a tested source file.
 const square = program('demos', 'square').split('\n')
@@ -65,7 +67,7 @@ export const english = {
     ],
     [
       'Is Panda open source?',
-      `Yes. The <a href="${github}">compiler</a>, <a href="${github}-tooling">editor tools</a> and <a href="${github}-website">website, docs and examples</a> are available on GitHub under the <a href="/LICENSE.txt" rel="license">MIT License</a>.`,
+      `Yes. The <a href="${github}">compiler</a>, <a href="${tooling}">editor tools</a> and <a href="${website}">website, docs and examples</a> are available on GitHub under the <a href="/LICENSE.txt" rel="license">MIT License</a>.`,
     ],
   ],
   top: 'Back to top',
@@ -126,7 +128,7 @@ export const chinese = {
     ],
     [
       'Panda 开源吗？',
-      `Panda 的<a href="${github}">编译器</a>、<a href="${github}-tooling">编辑器工具</a>和<a href="${github}-website">官网、文档与示例</a>均已在 GitHub 开源，采用 <a href="/LICENSE.txt" rel="license">MIT 许可证</a>。`,
+      `Panda 的<a href="${github}">编译器</a>、<a href="${tooling}">编辑器工具</a>和<a href="${website}">官网、文档与示例</a>均已在 GitHub 开源，采用 <a href="/LICENSE.txt" rel="license">MIT 许可证</a>。`,
     ],
   ],
   top: '回到顶部',

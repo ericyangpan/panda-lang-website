@@ -5,10 +5,12 @@ import { test } from 'node:test'
 
 const read = (name) => readFileSync('dist' + name, 'utf8')
 const { compiler } = JSON.parse(read('/capabilities.json'))
-const base = 'https://panda.yangpan.com'
-const repositories = ['', '-tooling', '-website'].map(
-  (suffix) => 'https://github.com/ericyangpan/panda-lang' + suffix,
-)
+const base = 'https://dotpanda.dev'
+const repositories = [
+  'https://github.com/panda-prime/panda',
+  'https://github.com/ericyangpan/panda-lang-tooling',
+  'https://github.com/ericyangpan/panda-lang-website',
+]
 const paths = [...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   (m) => new URL(m[1]).pathname,
 )
