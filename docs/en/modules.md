@@ -26,6 +26,8 @@ garden/
 
 A submodule has no automatic access to its parent’s private names. Moving a declaration into another directory changes its qualified identity. Define an extension in the module that owns the type.
 
+Top-level `pub` and `pkg` require a package. Omit both in a single-file script. An executable entry is always a private `fn main()`, even in a package.
+
 ## Construct a record {#construct}
 
 A public type, its fields and its initializer have separate visibility. `pub init` exposes construction. Supply field labels in declaration order. Omit a field only when a default permits it. See [JSON codecs](/std/json/#derive) for an example.

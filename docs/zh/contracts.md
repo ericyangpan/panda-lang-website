@@ -12,6 +12,10 @@
 | `uses Console` | 可能需要的外部能力 | 无外部效应 |
 | `forbids HeapAlloc` | 禁止的资源操作 | 不提供此类保证 |
 
+没有 `uses` 的函数仍可修改 `mut` 参数或 `!` 方法的接收者。外部能力与写权限互相独立。
+
+契约分组按成员展开。公开函数可以在 `fails Issues` 中使用私有分组 `errors Issues = Overflow`。调用者看到的是 `Overflow`，不能导入 `Issues`。分组也不能把私有错误类型藏在公开签名中。
+
 ## 读懂调用 {#calls}
 
 在 `try do read_stdin()` 中，`do` 标明调用需要 `Console`，外层 `try` 传递 `InputError`。调用方也可以用 `match` 处理失败，仍然需要声明该能力。参见[问候程序](/zh/docs/input/#run)。
