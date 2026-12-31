@@ -1,0 +1,27 @@
+# 标准库
+
+按模块浏览 Panda 的内置类型和标准库函数。也可以打开搜索，输入 `Array.get` 或 `std.text.split` 直接查看签名和用法。
+
+## 集合与数据 {#data}
+
+- [数组](/zh/std/collections/#array) · [映射](/zh/std/collections/#map) · [可选值与结果](/zh/std/collections/#option) · [缓冲区与视图](/zh/std/collections/#buffer)
+- [std.collections](/zh/std/collections/#sets) 用于排序、去重、计数和集合运算。
+- [std.json](/zh/std/json/#json) 在 Panda 值与 JSON 字符串之间转换。
+
+## 文本与数字 {#values}
+
+- [String](/zh/std/text/#string) 按字节、Unicode 标量或字素簇读取字符串。
+- [std.text](/zh/std/text/#text) 用于拆分、拼接、查找与格式转换。
+- [std.path](/zh/std/text/#path) 处理路径字符串，不访问文件系统。
+- [std.math](/zh/std/math/#math) 提供数值运算。另见[标量类型](/zh/std/math/#types)和[算术错误](/zh/std/math/#errors)。
+
+## 输入与宿主访问 {#host}
+
+- [控制台与 std.io](/zh/std/host/#console) 读取输入、打印结果。
+- [std.env 与 std.fs](/zh/std/host/#files) 访问参数、环境变量和文件。
+- [std.time](/zh/std/host/#time) 解析时间戳、格式化时间、读取时钟。
+- [std.http 与 std.net](/zh/std/host/#network) 处理 HTTP 请求或发出网络请求。
+
+## 读懂签名 {#contracts}
+
+`!` 表示方法需要可写的接收者，`?` 常用于返回布尔值的判断。`fails` 列出可能的失败，`uses` 列出需要的能力。初次使用 Panda 可以先阅读[开发文档](/zh/docs/)。

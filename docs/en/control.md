@@ -16,6 +16,6 @@ The output stops after `1`. The subtraction is checked before the assignment. A 
 
 ## Join branches {#branches}
 
-An `if` that produces a value needs an `else`. Every normal branch must yield a compatible type. A `match` must cover every possible case, as in [optional lookup](/docs/collections/#lookup).
+An `if` that produces a value needs an `else`. Every normal branch must yield a compatible type. A `match` must cover every possible case, as in [optional lookup](/std/collections/#lookup).
 
 `and` and `or` short-circuit at runtime. The compiler still checks both operands. A value-producing `loop` can exit with a break value. A value-producing `for` or `while` also needs an `else` for natural termination.

@@ -29,6 +29,9 @@ function checkLink(href, path = '/') {
     )
 }
 
+const inEdition = (path, root) =>
+  path.startsWith(root) || path.startsWith(root.replace('/docs/', '/std/'))
+
 test('all HTML links, files and anchors resolve', () => {
   for (const [path, html] of pages) {
     const headings = ids.get(path)
@@ -43,7 +46,7 @@ test('every article has matching translations, Markdown and index entries', () =
   const index = read('/llms.txt')
   for (const locale of ['en', 'zh']) {
     const root = locale === 'en' ? '/docs/' : '/zh/docs/'
-    const local = paths.filter((p) => p.startsWith(root))
+    const local = paths.filter((p) => inEdition(p, root))
     assert.equal(
       local.length,
       readdirSync('docs/' + locale).filter((f) => f.endsWith('.md')).length,
@@ -59,7 +62,7 @@ test('every article has matching translations, Markdown and index entries', () =
     }
     const entries = JSON.parse(read(root + 'search.json'))
     for (const { href, text } of entries) {
-      assert.ok(href.startsWith(root))
+      assert.ok(inEdition(href, root))
       assert.ok(text)
       checkLink(href)
     }
@@ -77,7 +80,7 @@ test('each catalog symbol and example is published in both languages', () => {
     .map((f) => f.replace(/\.pnd$/, ''))
     .sort()
   for (const root of ['/docs/', '/zh/docs/']) {
-    const local = paths.filter((path) => path.startsWith(root))
+    const local = paths.filter((path) => inEdition(path, root))
     const symbols = local.flatMap((path) =>
       [...read(path + 'index.md').matchAll(/^### (.+)$/gm)].map((m) => m[1]),
     )

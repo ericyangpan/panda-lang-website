@@ -28,4 +28,4 @@ A submodule has no automatic access to its parent’s private names. Moving a de
 
 ## Construct a record {#construct}
 
-A public type, its fields and its initializer have separate visibility. `pub init` exposes construction. Supply field labels in declaration order. Omit a field only when a default permits it. See [JSON codecs](/docs/json/#derive) for an example.
+A public type, its fields and its initializer have separate visibility. `pub init` exposes construction. Supply field labels in declaration order. Omit a field only when a default permits it. See [JSON codecs](/std/json/#derive) for an example.

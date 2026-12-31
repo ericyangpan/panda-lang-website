@@ -20,4 +20,4 @@
 
 [从输入读取名字](/zh/docs/input/)，让程序向你问好。想看 Panda 如何处理过大的数，可以运行[平方示例](/zh/docs/errors/#square)。
 
-查找函数时，可以搜索 `Array.get` 或浏览[标准库](/zh/docs/collections/)。工具可以从 [Markdown 索引](/llms.txt)读取文档。
+查找函数时，可以搜索 `Array.get` 或浏览[标准库](/zh/std/)。工具可以从 [Markdown 索引](/llms.txt)读取文档。

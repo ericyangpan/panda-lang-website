@@ -20,14 +20,16 @@ const groups = [
       'storage',
     ],
   ],
-  [
-    'Standard library',
-    '标准库',
-    ['collections', 'text', 'math', 'json', 'host'],
-  ],
   ['Tooling', '开发工具', ['projects', 'tests', 'editor']],
   ['For agents', '智能体指南', ['agents', 'diagnostics']],
   ['Language reference', '语言参考', ['syntax', 'expressions', 'modules']],
+]
+const library = [
+  [
+    'API reference',
+    'API 参考',
+    ['std', 'collections', 'text', 'math', 'json', 'host'],
+  ],
 ]
 const catalog = JSON.parse(readFileSync('public/capabilities.json', 'utf8'))
 const descriptions = JSON.parse(readFileSync('docs/symbols.json', 'utf8'))
@@ -82,9 +84,13 @@ function contract(symbol, zh) {
 
 function readPages(zh) {
   const used = new Set()
-  const pages = groups.flatMap(([en, cn, slugs]) =>
-    slugs.map((slug) => {
-      const path = 'docs/' + (slug === 'index' ? '' : slug + '/')
+  const pages = [...groups, ...library].flatMap((group) => {
+    const [en, cn, slugs] = group
+    const isLibrary = library.includes(group)
+    return slugs.map((slug) => {
+      const path =
+        (isLibrary ? 'std/' : 'docs/') +
+        (slug === 'index' || slug === 'std' ? '' : slug + '/')
       const url = (zh ? '/zh/' : '/') + path
       const source = readFileSync(
         'docs/' + (zh ? 'zh' : 'en') + '/' + slug + '.md',
@@ -134,14 +140,15 @@ function readPages(zh) {
       return {
         url,
         path,
+        library: isLibrary,
         group: zh ? cn : en,
         title,
         intro: intro.join('\n').trim(),
         sections,
         source,
       }
-    }),
-  )
+    })
+  })
   if (used.size !== catalog.symbols.length)
     throw Error('Incomplete API coverage')
   return pages
@@ -195,12 +202,20 @@ export function buildDocs(base) {
       '/llms-full.txt)',
   ]
   const full = []
+  const redirects = []
   for (const zh of [false, true]) {
     const pages = readPages(zh)
     const search = []
     const root = pages[0].url
     index.push('', '## ' + (zh ? '简体中文' : 'English'), '')
-    for (const [i, p] of pages.entries()) {
+    for (const p of pages) {
+      const siblings = pages.filter((item) => item.library === p.library)
+      if (p.library && p !== siblings[0]) {
+        const legacy = p.url.replace('/std/', '/docs/')
+        for (const suffix of ['', 'index.md'])
+          redirects.push(legacy + suffix + ' ' + p.url + suffix + ' 301')
+        redirects.push(legacy.slice(0, -1) + ' ' + p.url + ' 301')
+      }
       const url = base + p.url
       const dir = 'dist' + p.url
       mkdirSync(dir, { recursive: true })
@@ -209,14 +224,18 @@ export function buildDocs(base) {
           .replace(/^```panda \w+$/gm, '```panda')
           .replace(/ \{#[\w-]+\}$/gm, '')
           .replace(/^# .+$/m, (heading) =>
-            [heading, '', '[' + (zh ? '网页版' : 'Web version') + '](' + url + ')'].join('\n'),
+            [
+              heading,
+              '',
+              '[' + (zh ? '网页版' : 'Web version') + '](' + url + ')',
+            ].join('\n'),
           )
           .replaceAll('](/', '](' + base + '/') + '\n'
       writeFileSync(dir + 'index.md', md)
       const html = pageTemplate({
         base,
-        pages,
-        i,
+        pages: siblings,
+        i: siblings.indexOf(p),
         zh,
         version: catalog.compiler,
         renderPage,
@@ -241,6 +260,7 @@ export function buildDocs(base) {
     }
     writeFileSync('dist' + root + 'search.json', JSON.stringify(search))
   }
+  writeFileSync('dist/_redirects', redirects.join('\n') + '\n')
   writeFileSync('dist/llms.txt', index.join('\n') + '\n')
   writeFileSync('dist/llms-full.txt', full.join('\n---\n\n'))
   writeFileSync(

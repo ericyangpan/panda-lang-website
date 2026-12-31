@@ -20,4 +20,4 @@ You should see `Hello, Panda!`. You can copy the source as `first.pnd`. The brow
 
 [Read a name from input](/docs/input/) to change the greeting. To see how Panda handles a number too large to store, run [the square example](/docs/errors/#square).
 
-Looking up a function? Search for `Array.get` or browse the [standard library](/docs/collections/). Tools can read the [Markdown index](/llms.txt).
+Looking up a function? Search for `Array.get` or browse the [standard library](/std/). Tools can read the [Markdown index](/llms.txt).

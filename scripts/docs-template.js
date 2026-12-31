@@ -6,11 +6,14 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
   const local = (en, cn) => (zh ? cn : en)
   const page = pages[i]
   const home = local('/', '/zh/')
-  const docs = local('Docs', '文档')
+  const docs = local('Docs', '开发文档')
+  const library = local('Standard library', '标准库')
+  const section = page.library ? library : docs
+  const links = `<a href="${home}docs/"${page.library ? '' : ' aria-current="true"'}>${docs}</a><a href="${home}std/"${page.library ? ' aria-current="true"' : ''}>${library}</a>`
   const search = local('Search docs', '搜索文档')
   const toc = local('On this page', '本页内容')
   const close = local('Close', '关闭')
-  const title = page.title + ' · Panda ' + docs
+  const title = page.title === section ? section + ' · Panda' : page.title + ' · Panda ' + section
   const chapters = page.sections
     .filter((s) => !s.isApi)
     .map((s) => `<a href="#${s.id}">${s.label}</a>`)
@@ -49,12 +52,12 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
 <link rel="stylesheet" href="/docs.css">
 <script type="module" src="/docs.js"></script>
 </head>
-<body class="documentation" data-root="${pages[0].url}" data-failed="${t.failed}" data-copied="${t.copied}">
+<body class="documentation" data-root="${home}docs/" data-failed="${t.failed}" data-copied="${t.copied}">
 <a class="skip" href="#content">${local('Skip to content', '跳到正文')}</a>
 <header>
   <div class="docs-bar">
     <a class="brand" href="${home}"><span class="brand-mark" aria-hidden="true">🐼</span>Panda</a>
-    <a class="docs-home" href="${pages[0].url}">${docs}</a>
+    <div class="docs-home">${links}</div>
     <button class="find-docs" aria-label="${search}" aria-haspopup="dialog">${icon('search')}<span>${search}</span><kbd>⌘ K</kbd></button>
     <div class="tools">
       <a class="locale" href="${local('/zh/', '/') + page.path}" lang="${local('zh-Hans', 'en')}">${icon('globe')}${t.switch}</a>
@@ -64,8 +67,9 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
 </header>
 <div class="doc-layout">
   <details class="directory" open>
-    <summary>${icon('menu')}${local('Browse docs', '文档目录')}<span>v${version}</span></summary>
-    <div class="tree" role="navigation" aria-label="${docs}">${side}</div>
+    <summary>${icon('menu')}${page.library ? local('Browse library', '标准库目录') : local('Browse docs', '文档目录')}<span>v${version}</span></summary>
+    <div class="mobile-sections">${links}</div>
+    <div class="tree" role="navigation" aria-label="${section}">${side}</div>
   </details>
   <main id="content">
     <div class="crumb">${icon('book')}${page.group}</div>

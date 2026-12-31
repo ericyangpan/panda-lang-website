@@ -16,6 +16,6 @@
 
 ## 合并分支 {#branches}
 
-产生值的 `if` 需要 `else`。正常结束的分支要给出兼容的类型。`match` 必须覆盖所有可能的情况，可参考[可选值查找](/zh/docs/collections/#lookup)。
+产生值的 `if` 需要 `else`。正常结束的分支要给出兼容的类型。`match` 必须覆盖所有可能的情况，可参考[可选值查找](/zh/std/collections/#lookup)。
 
 `and` 和 `or` 在运行时短路求值，编译器仍会检查两个操作数。产生值的 `loop` 可用带值的 `break` 退出。产生值的 `for` 和 `while` 还需要用 `else` 处理自然结束。

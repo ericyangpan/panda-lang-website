@@ -54,6 +54,16 @@ dialog button {
   font-size: 1.42rem;
   gap: 0.42rem;
 }
+.mobile-sections {
+  display: none;
+}
+.docs-home a, .mobile-sections a {
+  color: var(--body);
+  white-space: nowrap;
+}
+.docs-home a[aria-current], .mobile-sections a[aria-current] {
+  color: var(--rust);
+}
 .docs-home {
   font-size: 1.04rem;
   font-weight: 580;
@@ -70,7 +80,7 @@ dialog button {
 .find-docs {
   margin-inline: auto 1rem;
   border: 1px solid var(--line);
-  width: min(23rem, 33vw);
+  width: min(23rem, 28vw);
   padding: 0.58rem 0.8rem;
   border-radius: 0.65rem;
   color: var(--muted);
@@ -175,7 +185,7 @@ aside > a {
 aside a:hover,
 .doc-resources a:hover,
 .pager a:hover,
-.docs-home:hover {
+.docs-home a:hover {
   color: var(--rust);
 }
 aside small {
@@ -621,7 +631,13 @@ dialog p {
     padding: 0.75rem 1rem;
   }
 }
-@media (max-width: 22rem) {
+@media (max-width: 36rem) {
+  .mobile-sections {
+    display: flex;
+    padding: 0.5rem 0.82rem 1.1rem;
+    gap: 1.5rem;
+    font-weight: 600;
+  }
   .docs-home {
     display: none;
   }

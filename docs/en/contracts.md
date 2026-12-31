@@ -18,7 +18,7 @@ In `try do read_stdin()`, `do` marks a call requiring `Console`. The outer `try`
 
 ## Grant access {#grants}
 
-`uses FileSystem.Read` describes a requirement. The host decides which file can be read on each run. A grant for one file does not authorize another. See [host operations](/docs/host/) for command examples.
+`uses FileSystem.Read` describes a requirement. The host decides which file can be read on each run. A grant for one file does not authorize another. See [host operations](/std/host/) for command examples.
 
 ## Limit allocation {#cost}
 

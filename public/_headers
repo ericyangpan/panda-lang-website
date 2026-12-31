@@ -12,3 +12,9 @@
 
 /zh/docs/*.md
   Content-Type: text/markdown; charset=utf-8
+
+/std/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/zh/std/*.md
+  Content-Type: text/markdown; charset=utf-8

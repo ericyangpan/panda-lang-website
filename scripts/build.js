@@ -39,7 +39,7 @@ function render(t, zh) {
 <header>
   <div class="wrap bar">
     ${brand}
-    <nav id="navigation">${sections.map((id, i) => `<a href="#${id}">${t.nav[i]}</a>`).join('')}<a href="${link}docs/">${zh ? '文档' : 'Docs'}</a></nav>
+    <nav id="navigation">${sections.map((id, i) => `<a href="#${id}">${t.nav[i]}</a>`).join('')}<a href="${link}docs/">${zh ? '开发文档' : 'Docs'}</a><a href="${link}std/">${zh ? '标准库' : 'Standard library'}</a></nav>
     <div class="tools">
       <a class="locale" href="${zh ? '/' : '/zh/'}" lang="${zh ? 'en' : 'zh-Hans'}">${icon('globe')}${t.switch}</a>
       <button disabled id="theme" aria-label="${t.theme}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>

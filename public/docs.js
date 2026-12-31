@@ -104,6 +104,7 @@ setupNavigation({
         '.docs-home',
         '.find-docs',
         '.directory summary',
+        '.mobile-sections',
         '.tree',
         'dialog',
       ]) {
