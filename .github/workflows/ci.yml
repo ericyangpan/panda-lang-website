@@ -1,4 +1,4 @@
-name: Panda website
+name: Panda website standalone checks
 
 on: [push, pull_request, workflow_dispatch]
 
@@ -20,42 +20,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: git diff --exit-code
-
-  ecosystem:
-    name: Compatible public compiler and sibling repositories
-    if: github.event.repository.private == false
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          repository: ericyangpan/panda-lang
-          path: panda-lang
-          persist-credentials: false
-      - uses: actions/checkout@v6
-        with:
-          path: panda-lang-website
-          persist-credentials: false
-      - uses: actions/checkout@v6
-        with:
-          repository: ericyangpan/panda-lang-tooling
-          path: panda-lang-tooling
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-      - run: npm ci && npm run setup
-        working-directory: panda-lang-tooling
-      - run: npm ci
-        working-directory: panda-lang-website
-      - name: Compare the website and editor grammars
-        run: cmp panda-lang-tooling/grammars/panda.tmLanguage.json panda-lang-website/vendor/panda.tmLanguage.json
-      - name: Check the editor parser against published examples
-        run: npm run verify -- ../panda-lang-website/examples
-        working-directory: panda-lang-tooling
-      - name: Verify all examples with the matching compiler
-        if: hashFiles('panda-lang/tools/check-docs.py') != ''
-        run: python3 panda-lang/tools/check-docs.py && cat panda-lang/target/docs-verification.json
-      - name: Report an older compiler checkout
-        if: hashFiles('panda-lang/tools/check-docs.py') == ''
-        run: echo "::notice::The public compiler predates verify-docs. Native example execution requires the development compiler."
+      - name: Identify the cross-repository check
+        run: |
+          echo 'This job checks this repository only. The [compiler workflow](https://github.com/ericyangpan/panda-lang/actions/workflows/ci.yml) verifies the pinned combination before deployment.' >> "$GITHUB_STEP_SUMMARY"

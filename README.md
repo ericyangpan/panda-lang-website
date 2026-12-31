@@ -54,14 +54,25 @@ The diff command reports changed signatures, capabilities, language tokens and o
 
 The full check lints, type-checks and runs each standard library program in a temporary directory. The language server resolves the documented call and its source range. The verifier requests hover information at that location and compares the displayed signature, capabilities, failures and constraints with the compiler catalog, including specialized receiver forms. The verifier also rebuilds the WebAssembly modules, compares CLI and browser output, exercises the guide projects, checks the intentional diagnostic and tests incorrect fixtures. Outputs and translations are never regenerated from observed results. The verification record is refreshed only after a successful sync. Its content hashes detect stale inputs in standalone CI.
 
+## Documentation versions
+
+A standalone build serves the current preview at the root, `/next/` and `/v/<compiler>/` in English and Simplified Chinese. It emits self-contained HTML, Markdown, search data, browser demos, catalog, examples and agent indexes for each edition. The shared `/versions.json` registry maps compiler versions to paths. An empty default (`null`) means no stable release has been selected.
+
+The compiler's candidate build reconstructs each selected historical edition from a reviewed website commit and verifies its expected file digest. For an offline preview, build two website checkouts separately, then run `node scripts/archives.js /path/to/previous/dist` in the newer one. The importer verifies the tree against `archive-receipt.json`, preserves old file bytes and rejects conflicts. Use only trusted earlier builds. Run this after `npm test`, which replaces `dist/`.
+
 ## Production
 
-`npm run deploy` requires the matching compiler and editor tooling. It runs full verification before Wrangler can publish to the Worker `panda-lang-website` at `panda.yangpan.com`. A Git push runs CI without deploying. Public sibling repositories enable the cross-repository job. The native checks in that job require the matching compiler script.
+Pushes run standalone CI without deploying. The [compiler workflow](https://github.com/ericyangpan/panda-lang/actions/workflows/ci.yml) pins the three repositories, verifies the operating systems and produces the candidate artifact.
+
+Use the matching clean compiler and website checkouts, with `panda-lang` next to this repository. Download the trusted candidate from the successful compiler run and extract the whole artifact. Its root contains `evidence/`, `editors/`, `kits/` and `site/`. Verify it locally before deploying.
+
+```sh
+npm run deploy -- /path/to/candidate --dry-run
+npm run deploy -- /path/to/candidate
+```
+
+The deployment checks the compiler and site commits, all kit digests and the staged files. Only the verified `site/` directory is sent to the existing `panda-lang-website` Worker at `panda.yangpan.com`. The command never rebuilds the site. A single-host rehearsal requires both `--local` and `--dry-run`. For rollback use the previous verified artifact and its matching checkouts.
 
 ## License
 
 The website code, documentation and examples are available under the [MIT License](LICENSE). The published license is available as [plain text](https://panda.yangpan.com/LICENSE.txt). The website artwork and branding are separate from this grant. The [Inter](public/assets/inter-LICENSE.txt) and [JetBrains Mono](public/assets/jetbrains-mono-LICENSE.txt) fonts retain their own licenses.
-
-## TODO
-
-- [ ] Publish versioned English and Simplified Chinese developer guides and standard library references for each Panda release, keeping earlier editions available. The first release to support versioned documentation is still undecided.
