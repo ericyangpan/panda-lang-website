@@ -1,0 +1,9 @@
+alias Percent = Int[0..=100]
+
+fn main()
+  uses Console
+
+  for n in [72, 101]
+    match Percent(n)
+      Ok(value) -> do print(value)
+      Err(_) -> do print("Out of range")

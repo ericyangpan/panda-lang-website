@@ -1,0 +1,10 @@
+fn main()
+  uses Console
+
+  mut data = Buffer([2, 3, 5, 7])
+  let window = data.view()
+  for n in window
+    do print(n)
+
+  data.fill!(9)
+  do print(data.get(0).value_or(0))

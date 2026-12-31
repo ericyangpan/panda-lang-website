@@ -1,0 +1,8 @@
+fn main()
+  fails Overflow
+  uses Console
+
+  mut n = 3
+  while n > 0
+    do print(n)
+    try n -= 1

@@ -1,0 +1,7 @@
+fn main()
+  uses Console
+
+  for n in [6, 7]
+    match n / 2
+      Ok(value) -> do print(value)
+      Err(_) -> do print("Not exact")

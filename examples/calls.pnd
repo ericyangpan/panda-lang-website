@@ -1,0 +1,10 @@
+fn larger(_ x: Int, than y: Int) -> Int
+  if x > y
+    x
+  else
+    y
+
+fn main()
+  uses Console
+
+  do print(larger(8, than: 5))

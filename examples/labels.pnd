@@ -1,0 +1,18 @@
+type Book
+  title: String
+
+interface Label
+  fn label() -> String
+
+extend Book as Label
+  fn label() -> String => @title
+
+fn show[T: Label](_ item: T)
+  uses Console
+
+  do print(item.label())
+
+fn main()
+  uses Console
+
+  do show(Book(title: "Panda"))
