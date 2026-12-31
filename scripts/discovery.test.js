@@ -70,7 +70,7 @@ test('the preview matches the compiler and both languages of the generated site'
 })
 
 test('both agent entry points identify the workspace query and pinned lookups', () => {
-  const base = 'https://panda.yangpan.com'
+  const base = 'https://dotpanda.dev'
   const { compiler } = json('dist/capabilities.json')
   const { lookup } = json('examples/guides/commands.json')
   for (const name of ['llms.txt', 'llms-full.txt']) {

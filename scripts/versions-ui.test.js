@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { replaceVersionLinks, versionChoices } from '../public/versions-ui.js'
 
 const read = (path) => readFileSync('dist' + path, 'utf8')
-const url = (path) => new URL(path, 'https://panda.yangpan.com')
+const url = (path) => new URL(path, 'https://dotpanda.dev')
 const pages = [
   '/',
   '/zh/',

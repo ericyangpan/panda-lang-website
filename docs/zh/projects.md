@@ -13,7 +13,7 @@
 - 使用**离线开发包**时，请从可信渠道核对版本、操作系统、处理器架构和 SHA-256。按对应编译器源码中的 `docs/tooling/installation.md` 安装到新建的专用目录，将其中的 `bin` 放在 `PATH` 首位。
 - **从源码构建**时，请固定到对应的编译器提交。同一预览版本号可能对应多次构建。
 
-当前预览的验证清单在站点根目录 `/ecosystem.json`。先确认 `compilerVersion` 为 `{{version}}`，再从 `sourceRevisions.compiler` 查找[编译器源码](https://github.com/ericyangpan/panda-lang)对应的提交。`kits` 中的校验值仅适用于列出的操作系统和处理器架构。
+当前预览的验证清单在站点根目录 `/ecosystem.json`。先确认 `compilerVersion` 为 `{{version}}`，再从 `sourceRevisions.compiler` 查找[编译器源码](https://github.com/panda-prime/panda)对应的提交。`kits` 中的校验值仅适用于列出的操作系统和处理器架构。
 
 ## 创建应用 {#init}
 

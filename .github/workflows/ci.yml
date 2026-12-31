@@ -22,4 +22,4 @@ jobs:
       - run: git diff --exit-code
       - name: Identify the cross-repository check
         run: |
-          echo 'This job checks this repository only. The [compiler workflow](https://github.com/ericyangpan/panda-lang/actions/workflows/ci.yml) verifies the pinned combination before deployment.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'This job checks this repository only. The [compiler workflow](https://github.com/panda-prime/panda/actions/workflows/ci.yml) verifies the pinned combination before deployment.' >> "$GITHUB_STEP_SUMMARY"

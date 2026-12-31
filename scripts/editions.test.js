@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { marked } from 'marked'
 import { buildEditions, editionLink, markdownLinks } from './editions.js'
 
-const base = 'https://panda.yangpan.com'
+const base = 'https://dotpanda.dev'
 const read = (path) => readFileSync('dist' + path, 'utf8')
 const { compiler } = JSON.parse(read('/capabilities.json'))
 const sitemap = (root) =>
@@ -41,7 +41,7 @@ test('local links retain the query, fragment and explicit edition', () => {
     './runtime.js',
     '//cdn.example.com/style.css',
     base + '.example.org/',
-    'https://github.com/ericyangpan/panda-lang',
+    'https://github.com/panda-prime/panda',
     '/versions.json?format=json',
     base + '/versions.json',
     '/v/0.25.0/zh/docs/',
