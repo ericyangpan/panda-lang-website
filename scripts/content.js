@@ -62,8 +62,8 @@ export const english = {
       'Agents use the <a href="/docs/agents/#version">workspace compiler</a> to check the version and look up function contracts. <code>panda check --json</code> reports missing capabilities and unhandled failures.',
     ],
     [
-      'Can I install Panda?',
-      `If you have a verified kit for your platform, <a href="/docs/projects/#install">check the installed version</a> with <code>panda --version</code>. The browser examples need no installation. They use Panda ${catalog.compiler} and <code>.panda</code> files. Panda 0.19.0 uses <code>.pnd</code> and lacks some of the APIs shown here.`,
+      'Do I need to install Panda to run the examples?',
+      `You can run the examples directly in your browser. To run them locally, <a href="/docs/projects/#install">install Panda ${catalog.compiler}</a> and save the code in a <code>.panda</code> file.`,
     ],
     [
       'Is Panda open source?',
@@ -123,8 +123,8 @@ export const chinese = {
       '智能体通过<a href="/zh/docs/agents/#version">工作区的编译器</a>核对版本、查询函数契约。<code>panda check --json</code> 会报告缺少能力声明、未处理失败等问题。',
     ],
     [
-      '现在可以安装 Panda 吗？',
-      `若已有适合你平台且经过验证的开发包，安装后请用 <code>panda --version</code> <a href="/zh/docs/projects/#install">核对版本</a>。浏览器示例无需安装，使用 Panda ${catalog.compiler} 和 <code>.panda</code> 文件。Panda 0.19.0 使用 <code>.pnd</code>，缺少部分示例所需的接口。`,
+      '运行示例需要安装 Panda 吗？',
+      `示例可以直接在浏览器中运行，无需安装。要在本地运行，请先<a href="/zh/docs/projects/#install">安装 Panda ${catalog.compiler}</a>，再将代码保存为 <code>.panda</code> 文件。`,
     ],
     [
       'Panda 开源吗？',

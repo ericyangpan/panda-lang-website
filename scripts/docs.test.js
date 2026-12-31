@@ -69,15 +69,21 @@ test('all HTML links, files and anchors resolve', () => {
     assert.doesNotMatch(html, /\{\{(api|demo):|\/Users\/|\/private\/tmp\//)
   }
 })
-test('both home pages link to the public projects and distinguish the compiler versions', () => {
+test('both home pages link to the public projects and current installation guide', () => {
   for (const path of ['/', '/zh/']) {
     const html = pages.get(path)
     const faq = html.split('id="faq"')[1].split('</section>')[0]
     for (const href of repositories) assert(faq.includes('href="' + href + '"'))
-    for (const detail of ['0.19.0', '.pnd', compiler, '.panda'])
+    for (const detail of [compiler, '.panda', path + 'docs/projects/#install'])
       assert(faq.includes(detail), path + ' ' + detail)
     assert(pages.get(path + 'docs/editor/').includes(repositories[1]))
   }
+})
+
+test('current pages and agent docs omit obsolete source migration instructions', () => {
+  for (const [path, html] of pages)
+    assert.doesNotMatch(html, /\b0\.19\.0\b|\.pnd\b/, path)
+  assert.doesNotMatch(read('/llms-full.txt'), /\b0\.19\.0\b|\.pnd\b/)
 })
 
 test('all editions and machine-readable examples reference the project license', () => {

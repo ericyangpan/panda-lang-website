@@ -4,9 +4,7 @@ These commands use Panda {{version}}. You can [run your first program](/docs/) i
 
 ## Check your installation {#install}
 
-Run `panda --version` in the project terminal. For this guide, expect `panda {{version}}` and use `.panda` files. Panda 0.19.0 uses `.pnd`. Renaming a file cannot add missing APIs such as [`math.midpoint`](/std/math/#api-std.math.midpoint).
-
-When migrating, check every source file in the application, its dependencies and its tests. Compare the number of tests before and after migration. The current compiler skips any tests left in `.pnd` files.
+Run `panda --version` in your project terminal. It should print `panda {{version}}`. Save source files with the `.panda` extension.
 
 The development preview at `/next/` can change. Bookmark `/v/{{version}}/` for this edition. If a matching compiler or verified kit is unavailable for your platform, use the browser examples.
 
