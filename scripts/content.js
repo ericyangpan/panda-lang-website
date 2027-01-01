@@ -16,7 +16,7 @@ export const english = {
   theme: 'Dark mode',
   switch: 'Switch to Chinese',
   intro:
-    'A statically typed programming language for people to read, agents to write, and compilers to verify.',
+    'Panda is a statically typed programming language. Its code is easy for humans to read, easy for agents to write, and verified by the compiler.',
   try: 'Try Panda',
   guide: 'Language guide',
   status: 'Developer preview',
@@ -78,7 +78,7 @@ export const chinese = {
   nav: ['概览', '示例', '语言指南', '常见问题'],
   theme: '深色模式',
   switch: '切换到英文',
-  intro: 'Panda 是一门静态类型编程语言。代码由人阅读、智能体编写、编译器验证。',
+  intro: 'Panda 是一门静态类型编程语言。其设计使代码便于人类阅读，利于智能体编写，并由编译器验证。',
   try: '试用 Panda',
   guide: '语言指南',
   status: '开发预览',
