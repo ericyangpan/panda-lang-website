@@ -27,22 +27,26 @@ export function designPage(base, zh, version) {
   const type = local('Typography', '字体')
   const notice = local('The MIT license for the site code does not cover the artwork or brand marks.',
     '网站代码采用 MIT 许可证，插画和品牌标识不在授权范围内。')
+  const pairing = local(
+    'Use Panda beside or below the icon. The red dot belongs to the icon. When the wordmark stands alone, use .Panda.',
+    '图标与字标横排或竖排时，只保留图标里的朱点。字标单独使用时，写作 .Panda。',
+  )
   const products = [
-    ['Panda', 'panda', 'dotpanda', local('Programming language', '编程语言')],
-    ['Bamboo', 'bamboo', 'bamboo', local('Package manager', '包管理器')],
+    ['Panda', 'panda', local('Programming language', '编程语言')],
+    ['Bamboo', 'bamboo', local('Package manager', '包管理器')],
   ]
   const download = (file, label) => `<a href="${assets}${file}" download>${label}</a>`
-  const logo = ([name, mark, word, role]) => `<div class="product">
+  const logo = ([name, mark, role]) => `<div class="product">
     <img src="${assets}${mark}.svg" width="504" height="504" alt="">
     <h3>
-      <img src="${assets}${word}-ink.svg" class="on-paper" alt="${name}" height="99">
-      <img src="${assets}${word}-paper.svg" class="on-ink" alt="${name}" height="99">
+      <img src="${assets}${mark}-ink.svg" class="on-paper" alt="${name}" height="99">
+      <img src="${assets}${mark}-paper.svg" class="on-ink" alt="${name}" height="99">
     </h3>
     <p>${role}</p>
     <div class="downloads">${download(mark + '.svg', local('Icon SVG', '图标 SVG'))}
       ${download(mark + '-1024.png', 'PNG')}
-      ${download(word + '-ink.svg', local('Ink wordmark', '墨黑字标'))}
-      ${download(word + '-paper.svg', local('Paper wordmark', '纸白字标'))}</div>
+      ${download(mark + '-ink.svg', local('Ink wordmark', '墨黑字标'))}
+      ${download(mark + '-paper.svg', local('Paper wordmark', '纸白字标'))}</div>
   </div>`
   const code = program('demos', 'square').split('\n').slice(0, 4).map(highlight).join('\n')
   const html = `<!doctype html>
@@ -83,8 +87,12 @@ ${icons}
   <section class="wrap" id="marks">
     <h2><small>01</small>${family}</h2>
     <div class="products">${products.map(logo).join('')}</div>
-    <p class="guidance">${local('Keep the red dot before the P. Match the letter height when pairing the two wordmarks. Use the square icons alone at small sizes.',
-      '朱点放在 P 前。两款字标并排时，保持大写字母等高。小尺寸下可单独使用方形图标。')}</p>
+    <p class="guidance">${pairing}</p>
+    <div class="downloads standalone">
+      <span>${local('Standalone .Panda', '独立字标 .Panda')}</span>
+      ${download('dotpanda-ink.svg', local('Ink SVG', '墨黑 SVG'))}
+      ${download('dotpanda-paper.svg', local('Paper SVG', '纸白 SVG'))}
+    </div>
     <div class="sizes">${[64, 32, 24, 16].map(size => `<div>
       ${products.map(([name, mark]) => `<img src="${assets}${mark}.svg" width="${size}" height="${size}" alt="${name}">`).join('')}
       <span>${size} px</span></div>`).join('')}</div>
@@ -124,8 +132,10 @@ ${icons}
 </html>`
   const md = [
     '# ' + title, motto, '## ' + family,
-    ...products.map(([name, mark, word, role]) =>
-      `${name} · ${role} — [SVG](${base}${assets}${mark}.svg) · [PNG](${base}${assets}${mark}-1024.png) · [Ink](${base}${assets}${word}-ink.svg) · [Paper](${base}${assets}${word}-paper.svg)`),
+    ...products.map(([name, mark, role]) =>
+      `${name} · ${role} — [SVG](${base}${assets}${mark}.svg) · [PNG](${base}${assets}${mark}-1024.png) · [Ink](${base}${assets}${mark}-ink.svg) · [Paper](${base}${assets}${mark}-paper.svg)`),
+    pairing,
+    `.Panda · [Ink](${base}${assets}dotpanda-ink.svg) · [Paper](${base}${assets}dotpanda-paper.svg)`,
     '## ' + color,
     ...colors.map(([key, han, en]) => han + ' · ' + en + ' ' + palette[key]),
     `[CSS](${base}${assets}panda.css) · [JSON](${base}${assets}palette.json)`,

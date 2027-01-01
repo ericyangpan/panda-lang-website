@@ -1,4 +1,4 @@
-import { brand, icons, wordmark } from './brand.js'
+import { brand, buildBrandAssets, icons, wordmark } from './brand.js'
 import { writeArchiveReceipt } from './archives.js'
 import { catalog, program } from './examples.js'
 import { copyFileSync, cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -127,6 +127,7 @@ ${icons}
 
 rmSync('dist', { recursive: true, force: true })
 cpSync('public', 'dist', { recursive: true })
+buildBrandAssets()
 copyFileSync('LICENSE', 'dist/LICENSE.txt')
 mkdirSync('dist/zh')
 writeFileSync('dist/index.html', render(english, false))
