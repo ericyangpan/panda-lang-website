@@ -42,7 +42,7 @@ ${icons}
 <header>
   <div class="wrap bar">
     ${brand('#overview')}
-    <nav id="navigation">${sections.map((id, i) => `<a href="#${id}">${t.nav[i]}</a>`).join('')}<a href="${link}docs/">${zh ? '开发文档' : 'Docs'}</a><a href="${link}std/">${zh ? '标准库' : 'Standard library'}</a></nav>
+    <nav id="navigation">${sections.slice(1).map((id, i) => `<a href="#${id}">${t.nav[i + 1]}</a>`).join('')}<a href="${link}docs/">${zh ? '开发文档' : 'Docs'}</a><a href="${link}std/">${zh ? '标准库' : 'Standard library'}</a><a href="${link}design/">${zh ? '设计系统' : 'Design'}</a></nav>
     <div class="tools">
       ${versionChooser(catalog.compiler, link, zh)}
       ${languageSwitch(zh)}
@@ -115,6 +115,7 @@ ${icons}
 <footer class="wrap">
   ${brand('#overview')}
   <div class="project-links">
+    <a href="${link}design/">${zh ? '设计系统' : 'Design system'}</a>
     <a href="${github}">GitHub</a>
     <a href="/LICENSE.txt" rel="license">${zh ? 'MIT 许可证' : 'MIT License'}</a>
   </div>

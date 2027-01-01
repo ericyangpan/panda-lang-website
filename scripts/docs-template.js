@@ -100,6 +100,7 @@ ${icons}
     <details class="mobile-toc"><summary>${toc}${icon('plus')}</summary>${chapters}</details>
     <div class="prose">${renderPage(page, t)}</div>
     <div class="doc-resources">
+      <a href="${home}design/">${local('Design system', '设计系统')}</a>
       <a href="${page.url}index.md">${icon('file')}Markdown</a>
       <a href="/llms.txt">llms.txt</a>
       <a href="/LICENSE.txt" rel="license">MIT</a>
@@ -111,6 +112,7 @@ ${icons}
     <div class="outline">${chapters}</div>
     <a href="${page.url}index.md">${icon('file')}${local('View Markdown', '查看 Markdown')}</a>
     <a href="/llms.txt">${icon('code')}llms.txt</a>
+    <a href="${home}design/">${icon('file')}${local('Design system', '设计系统')}</a>
     <small>v${version} · ${t.status} · <a href="/LICENSE.txt" rel="license">MIT</a></small>
   </aside>
 </div>
