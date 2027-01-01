@@ -8,8 +8,8 @@
     "zh": "具有独立值语义的有序序列。"
   },
   "Array.append!": {
-    "en": "Add one element at the end.",
-    "zh": "在末尾添加一个元素。"
+    "en": "Append a copyable value and keep the original available.",
+    "zh": "在末尾添加可复制的值，原值仍可使用。"
   },
   "Array.append_all!": {
     "en": "Append the elements of another array in order.",
@@ -66,6 +66,10 @@
   "Array.pop!": {
     "en": "Remove and return the last element if present.",
     "zh": "移除并返回末项，空数组返回 None。"
+  },
+  "Array.push!": {
+    "en": "Move a value to the end. Use take even for a temporary.",
+    "zh": "将值的所有权转移到数组末尾。临时值也要写 take。"
   },
   "Array.remove!": {
     "en": "Remove the element at an index and return it.",

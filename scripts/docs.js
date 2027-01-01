@@ -84,6 +84,7 @@ const constraints = {
   'T is Int, Float, Decimal, Bool or String':
     'T 为 Int、Float、Decimal、Bool 或 String',
   'T is a Map key': 'T 可用作 Map 的键',
+  'T is copyable': 'T 可复制',
   'GET --allow-http <exact URL> or --mock-network <response>':
     'GET --allow-http <精确 URL> 或 --mock-network <响应>',
 }

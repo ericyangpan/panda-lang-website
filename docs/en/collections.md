@@ -10,13 +10,17 @@ Indexing starts at zero. The first lookup prints `Lin`. The second misses and pr
 
 ## Choose a collection {#choose}
 
-- `Array[T]` keeps a sequence. Use `append!` to add one item and `pop!` to remove the last one.
+- `Array[T]` keeps a sequence. Use `append!(value)` to keep using the original, `push!(take value)` to transfer it and `pop!()` to remove the last item.
 - `Map[String, Int]()` creates an empty map. `get` preserves the difference between a missing key and a stored zero.
 - `use std.collections` makes `collections.unique([2, 1, 2])` available. The result keeps first appearances in order, giving `[2, 1]`.
 
 ## Array {#array}
 
 Array methods use zero-based indices. A trailing `!` requires a writable receiver. Use `slice` for an independent array or `view` to borrow a range for reading.
+
+Use `append!` for copyable elements. After `packets.push!(take packet)`, the name `packet` can no longer be read. A temporary also needs the marker, as in `packets.push!(take Buffer(3, 7))`.
+
+An `Array[Buffer[Int]]` owns its buffers exclusively. It supports `length()`, `push!`, `pop!`, `truncate!` and `clear!`. Match the result of `pop!()` directly or use `match take saved` if you stored it first. An empty array yields `None`.
 
 {{api:Array}}
 

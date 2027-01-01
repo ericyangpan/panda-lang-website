@@ -1,0 +1,9 @@
+fn main()
+  uses Console
+
+  mut packets: Array[Buffer[Int]] = []
+  let packet = Buffer(3, 7)
+  packets.push!(take packet)
+  match packets.pop!()
+    Some(data) -> do print(data.length())
+    None -> do print(0)

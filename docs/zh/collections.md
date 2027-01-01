@@ -10,13 +10,17 @@
 
 ## 选择集合 {#choose}
 
-- `Array[T]` 保存序列。用 `append!` 添加一项，用 `pop!` 取出末项。
+- `Array[T]` 保存序列。用 `append!(value)` 追加并保留原值，用 `push!(take value)` 转移所有权，用 `pop!()` 取出末项。
 - `Map[String, Int]()` 创建空映射。`get` 能区分键缺失与值为零。
 - 导入 `use std.collections` 后可调用 `collections.unique([2, 1, 2])`。结果按元素首次出现的顺序排列，得到 `[2, 1]`。
 
 ## Array {#array}
 
 数组方法的索引从零开始。名称末尾的 `!` 要求接收者可写。用 `slice` 获取独立数组，用 `view` 借用一段只读区间。
+
+`append!` 要求元素可复制。执行 `packets.push!(take packet)` 后，不能再读取原来的 `packet`。临时值也要标记转移，例如 `packets.push!(take Buffer(3, 7))`。
+
+`Array[Buffer[Int]]` 独占其中的缓冲区，支持 `length()`、`push!`、`pop!`、`truncate!` 和 `clear!`。可以直接匹配 `pop!()` 的返回值。如果先保存到变量 `saved`，就用 `match take saved` 取出缓冲区。空数组返回 `None`。
 
 {{api:Array}}
 

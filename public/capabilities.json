@@ -143,7 +143,9 @@
       "uses": []
     },
     {
-      "constraints": [],
+      "constraints": [
+        "T is copyable"
+      ],
       "fails": [],
       "forbids": [],
       "kind": "function",
@@ -318,6 +320,16 @@
       "name": "Array.pop!",
       "receiver": "Array[T]",
       "signature": "pop!() -> Option[T]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "Array.push!",
+      "receiver": "Array[T]",
+      "signature": "push!(take _ value: T) -> Unit",
       "uses": []
     },
     {
