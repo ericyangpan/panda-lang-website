@@ -1,4 +1,4 @@
-import { github, tooling, website } from './content.js'
+import { chinese, github, tooling, website } from './content.js'
 import { icon } from './icons.js'
 import { projectPage } from './project.js'
 
@@ -7,16 +7,16 @@ export function aboutPage(base, zh, version) {
   const title = local('About Panda', '关于 Panda')
   const home = zh ? '/zh/' : '/'
   const description = local(
-    'Panda is a statically typed programming language designed to make code easier for people to read and easier for agents to write correctly.',
-    'Panda 是一门静态类型编程语言，旨在让人更容易读懂代码，也让智能体更容易写对代码。',
+    'Panda is a statically typed programming language for people to read, agents to write, and compilers to verify.',
+    chinese.intro,
   )
   const name = local(
     'Take the P from People and the A from Agents. Keep the word “and” between them and you get Panda.',
     '取 People（人）的 P 和 Agents（智能体）的 A，保留中间的 and，就拼成了 Panda。',
   )
   const detail = local(
-    'A function signature tells you what the function returns, how it can fail and which capabilities it needs. If an agent writes a call that leaves an error unhandled, the compiler points it out so the agent can fix it.',
-    '只看函数签名，读者就能知道函数返回什么、可能遇到哪些错误、需要哪些能力。如果调用代码漏掉了错误处理，智能体可以根据编译器的提示补上。',
+    'Readers can see from a function’s signature what it returns, how it can fail and which capabilities it needs. Agents use that signature to write calls. The compiler checks each call against the signature.',
+    '读者从函数签名就能看出函数返回什么、可能遇到哪些错误、需要哪些能力。智能体根据签名编写调用代码，编译器检查每次调用是否符合签名的要求。',
   )
   const links = [
     [github, local('Language and compiler', '语言与编译器'), 'panda-prime/panda'],
