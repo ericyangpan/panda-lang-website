@@ -78,7 +78,7 @@ export const chinese = {
   nav: ['概览', '示例', '语言指南', '常见问题'],
   theme: '深色模式',
   switch: '切换到英文',
-  intro: 'Panda 是一门静态类型编程语言，方便人阅读、智能体编写、编译器验证。',
+  intro: 'Panda 是一门静态类型编程语言。代码由人阅读、智能体编写、编译器验证。',
   try: '试用 Panda',
   guide: '语言指南',
   status: '开发预览',
