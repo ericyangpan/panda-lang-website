@@ -317,20 +317,37 @@ summary:hover {
   right: -4%;
   transform: translateY(-50%);
 }
-.art.mesh::before,
+/* Each layer shares the same 1:2 bamboo silhouette. */
+.mesh .bamboo {
+  position: absolute;
+  top: 6%;
+  right: 2.1%;
+  width: 30%;
+  height: 90%;
+}
+.mesh .bamboo::before,
+.mesh .bamboo::after,
 .art.mesh::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-.art.mesh::before {
-  background: url(/assets/bamboo-mesh.webp) 97% 60% / auto 90% no-repeat;
+.bamboo::before {
+  background: url(/assets/bamboo-mesh.webp) center / contain no-repeat;
+  mask-image: linear-gradient(to right, transparent 22%, #000 64%);
+}
+.bamboo::after {
+  background: linear-gradient(to right, #435925 24%, transparent 66%);
+  mask: url(/assets/bamboo-wire.svg) center / contain no-repeat;
+}
+.dark .bamboo::before {
+  filter: brightness(0.78);
+}
+.dark .bamboo::after {
+  background: linear-gradient(to right, #dfedb2 24%, transparent 66%);
 }
 .art.mesh::after {
   background: url(/assets/panda-mesh.webp) center / contain no-repeat;
-}
-.dark .art.mesh::before {
-  filter: brightness(0.78);
 }
 .dark .art.mesh::after {
   background-image: url(/assets/panda-mesh-night.webp);

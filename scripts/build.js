@@ -62,7 +62,7 @@ ${icons}
       </div>
       <div class="version"><span>v${catalog.compiler}</span> ${t.status}</div>
     </div>
-    <div class="art mesh" role="img" aria-label="${zh ? '竹林前，一只熊猫正用笔记本电脑写代码，右半身的毛发逐渐变成多边形切面和三维线框。' : 'A panda codes on a laptop in front of bamboo. Its fur gives way to polygonal faces and a 3D wireframe on the right.'}"></div>
+    <div class="art mesh" role="img" aria-label="${zh ? '竹林前，一只熊猫正用笔记本电脑写代码，右半身的毛发逐渐变成多边形切面和三维线框。' : 'A panda codes on a laptop in front of bamboo. Its fur gives way to polygonal faces and a 3D wireframe on the right.'}"><span class="bamboo"></span></div>
   </section>
 
   <section id="examples" class="wrap" aria-label="${t.nav[1]}">
