@@ -1,3 +1,4 @@
+import { checkProduction, packageSite } from './site-release.js'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -22,8 +23,7 @@ export function deployment(manifest, compiler, revision, args) {
   return { dry, local }
 }
 
-if (import.meta.main) {
-  const [candidate, ...args] = process.argv.slice(2)
+function verifiedCandidate(candidate, args) {
   assert(candidate && !candidate.startsWith('-'), 'Provide the verified candidate directory')
   const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
   const root = resolve(candidate)
@@ -39,6 +39,33 @@ if (import.meta.main) {
     [resolve('../panda-lang/tools/ecosystem.py'), 'check', root, ...(local ? ['--local'] : [])],
     { stdio: 'inherit' },
   )
+  return { site, dry }
+}
+
+export function siteOptions(args) {
+  assert(args.length === 0 || (args.length === 1 && args[0] === '--dry-run'),
+    'Expected npm run deploy [-- --dry-run]')
+  return { dry: args.length === 1 }
+}
+
+async function website(args) {
+  const { dry } = siteOptions(args)
+  const site = packageSite()
+  if (!dry) {
+    const response = await fetch('https://dotpanda.dev/ecosystem.json', {
+      cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(30000),
+    })
+    assert(response.ok, 'Cannot confirm the deployed compiler')
+    checkProduction(JSON.parse(readFileSync(resolve(site, 'ecosystem.json'), 'utf8')), await response.json())
+  }
+  return { site, dry }
+}
+
+if (import.meta.main) {
+  const [first, ...args] = process.argv.slice(2)
+  const { site, dry } = first && !first.startsWith('-')
+    ? verifiedCandidate(first, args)
+    : await website(process.argv.slice(2))
   execFileSync(
     'wrangler',
     ['deploy', '--config', 'wrangler.jsonc', '--assets', site, ...(dry ? ['--dry-run'] : [])],

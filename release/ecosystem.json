@@ -1,0 +1,79 @@
+{
+  "channel": "development",
+  "compilerVersion": "0.25.0",
+  "editors": {
+    "compiler": "0.25.0",
+    "files": 18,
+    "platform": "linux-x86_64",
+    "sha256": "ddf96d6eead0b05c5c4832a9baef6f6c0386df9fdad47cbe50d828749c6ce0a9",
+    "textMateSha256": "e7c1c616dd8a67071ac732966f0fa845266f82227065a21632cf5994fa9d3f30",
+    "version": "0.2.0",
+    "vsixSha256": "49556f5e9f14e23f6e5a10ef3c4c247b84936f748e220234b88d21638fa1967d"
+  },
+  "evidence": {
+    "files": 6,
+    "sha256": "afabf06199cc38d8f02ceaa5d9ee310a1d76f187acc1c95d964aed2742bbba7d"
+  },
+  "format": 1,
+  "kits": {
+    "linux-x86_64": {
+      "compilerSha256": "8a851a03b8142a64e5d13dd134e42c076dcdbebe642755370f7a65b6e3cb3441",
+      "file": "panda-0.25.0-linux-x86_64.zip",
+      "sha256": "ebdc6112f87e22d5693e46d52723da0469c4ddb91dfe1b26c3954d9e7389c6d0",
+      "toolchain": {
+        "node": "v22.24.0",
+        "python": "3.13.18",
+        "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+      }
+    },
+    "macos-arm64": {
+      "compilerSha256": "affc9054e5816fc46f43b6be483f4d480bdd5a72917a39fbba847444afa4754f",
+      "file": "panda-0.25.0-macos-arm64.zip",
+      "sha256": "9bdbcaae01d1f93457900d8a2012fc5b7ba53555ad78b4dcf2e0264569280e73",
+      "toolchain": {
+        "node": "v22.24.0",
+        "python": "3.13.17",
+        "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+      }
+    },
+    "windows-x86_64": {
+      "compilerSha256": "555f375df44639e56c17fc9faa2d5c66ccebb86294042b6f10904f24250c46f0",
+      "file": "panda-0.25.0-windows-x86_64.zip",
+      "sha256": "ccae3bbadad51554877b26011001df824ae3766c0cdd7f8ba5d004779d363751",
+      "toolchain": {
+        "node": "v22.24.0",
+        "python": "3.13.17",
+        "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+      }
+    }
+  },
+  "portable": {
+    "hostRuns": 381,
+    "libraries": 4,
+    "wasm": 37
+  },
+  "sourceRevisions": {
+    "compiler": "da995a6aec2b5ec7330f9e51e534354b74e2c2a2",
+    "tooling": "5371257d7042713d0ec545cb49c671812a969652",
+    "website": "aa457914162b57ac4cf31dcba534a4b8129a2768"
+  },
+  "verificationScope": "cross-platform",
+  "website": {
+    "base": "/v/0.25.0/",
+    "editions": {
+      "0.24.0": "6ff24f39a1a2356a8212a21327082bf1e22a62d7ff64373a1764a859e28ed1c0",
+      "0.25.0": "7ad2190cae39a39535c11336a5d86d8790a1a640e8791baa94fdf0a4881cec00"
+    },
+    "entrypointSha256": {
+      "capabilities.json": "5a774062cabcc542edf4a3bc020c54dda92c7a66e2811058aa37202e7aa869cd",
+      "llms-full.txt": "08da266b86ee1501285e10219c4ce9de3a588c60aea7b3004d0a97ada858452b",
+      "llms.txt": "f664338c881b32353491b7684f82230ac8e7e3d8b6bb464a73dce38f6ffb49c5",
+      "std/examples.json": "279d1ef0acdc7650c75b0678204d73f7bf13d355e784f98a006221c73bd5ce94",
+      "versions.json": "2ab86a2b02a24a5b0e6a8365da2743ad5edc7ab270991cba3ee052e2bf9ea841"
+    },
+    "examples": 150,
+    "files": 548,
+    "sha256": "71be2a672713732007d1a0e591aff869eb19fadb65aeefb8b625dba71021dd42",
+    "symbols": 192
+  }
+}

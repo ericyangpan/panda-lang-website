@@ -1,0 +1,108 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import {
+  copyFileSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, relative, resolve } from 'node:path'
+import { preserveArchives } from './archives.js'
+import { evidence } from './verification.js'
+
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
+const json = (path) => JSON.parse(readFileSync(path, 'utf8'))
+const hash = (path) => createHash('sha256').update(readFileSync(path)).digest('hex')
+const sha = /^[a-f0-9]{40}$/
+const npm = (cwd, ...args) =>
+  execFileSync(process.execPath, [process.env.npm_execpath, ...args], { cwd, stdio: 'inherit' })
+
+export function checkBaseline(release, archives, verified, current, files) {
+  assert.equal(release.format, 1)
+  assert.equal(release.verificationScope, 'cross-platform')
+  assert.equal(release.compilerVersion, current.compiler, 'Compiler version changed')
+  assert.deepEqual(current, verified, 'Compiler inputs changed. Use a verified compiler candidate.')
+  for (const name of ['capabilities.json', 'std/examples.json']) {
+    assert.equal(files[name], release.website.entrypointSha256[name], 'Changed ' + name)
+  }
+  const { editions } = release.website
+  assert(Object.hasOwn(editions, current.compiler))
+  const previous = Object.keys(editions).filter((v) => v !== current.compiler)
+  assert.deepEqual(Object.keys(archives).sort(), previous.sort(), 'Archive set differs from release')
+  for (const revision of Object.values(archives)) assert.match(revision, sha)
+}
+
+export function checkProduction(baseline, live) {
+  assert.deepEqual(live, baseline, 'The deployed compiler changed. Refresh the release baseline.')
+}
+
+// Rebuild only reviewed historical snapshots. The importer checks the actual
+// tree and page list, then the pinned release digest binds them to production.
+function addArchive(version, revision, digest) {
+  const dir = mkdtempSync(join(tmpdir(), 'panda-edition-'))
+  try {
+    git('worktree', 'add', '--detach', dir, revision)
+    try {
+      npm(dir, 'ci', '--ignore-scripts', '--prefer-offline', '--no-audit', '--no-fund')
+      npm(dir, 'run', 'build')
+      const source = join(dir, 'dist')
+      assert.deepEqual(json(join(source, 'archive-receipt.json')).trees, { [version]: digest },
+        'Archived documentation changed for ' + version)
+      preserveArchives('dist', [source])
+    } finally {
+      git('worktree', 'remove', '--force', dir)
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+export function inventory(root) {
+  const rows = []
+  for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
+    if (entry.isDirectory()) continue
+    assert(entry.isFile(), 'Unexpected site entry ' + entry.name)
+    const file = join(entry.parentPath, entry.name)
+    const name = relative(root, file).replaceAll('\\', '/')
+    if (name !== 'site.json') rows.push([name, hash(file)])
+  }
+  rows.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+  return {
+    files: rows.length,
+    sha256: createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
+  }
+}
+
+export function packageSite() {
+  const clean = () => {
+    assert.equal(git('status', '--porcelain', '--untracked-files=all'), '', 'Expected a clean website checkout')
+    return git('rev-parse', 'HEAD')
+  }
+  const revision = clean()
+  npm('.', 'test')
+  const release = json('release/ecosystem.json')
+  const archives = json('release/archives.json')
+  const source = release.sourceRevisions.website
+  assert.match(source, sha)
+  const verified = JSON.parse(git('show', source + ':verification.json'))
+  const entrypoints = ['capabilities.json', 'std/examples.json', 'llms.txt', 'llms-full.txt', 'versions.json']
+  const hashes = () => Object.fromEntries(entrypoints.map((name) => [name, hash(join('dist', name))]))
+  checkBaseline(release, archives, verified, evidence(), hashes())
+  for (const [version, commit] of Object.entries(archives))
+    addArchive(version, commit, release.website.editions[version])
+  copyFileSync('release/ecosystem.json', 'dist/ecosystem.json')
+  const record = {
+    format: 1,
+    website: revision,
+    compilerVersion: release.compilerVersion,
+    compilerRelease: { url: '/ecosystem.json', sha256: hash('dist/ecosystem.json') },
+    editions: json('dist/archive-receipt.json').trees,
+    entrypointSha256: hashes(),
+    ...inventory('dist'),
+  }
+  writeFileSync('dist/site.json', JSON.stringify(record, null, 2) + '\n', { flag: 'wx' })
+  assert.equal(clean(), revision, 'Checkout changed during build')
+  console.log('Website', revision, '·', record.files, 'files ·', record.sha256)
+  return resolve('dist')
+}
+
+if (import.meta.main) packageSite()
