@@ -295,6 +295,18 @@ test('only standalone Panda lettering includes the vermilion dot', () => {
   }
 })
 
+test('the About heading pairs the first and last letters of Panda with People and Agents', () => {
+  for (const path of ['/about/', '/zh/about/']) {
+    const heading = pages.get(path).match(/<h2 class="name-equation"[^>]*>(.*?)<\/h2>/)[1]
+    const text = heading.replace(/<[^>]+>/g, '')
+    assert.equal(text, 'Panda = People and Agents')
+    assert(read(path + 'index.md').includes('## ' + text))
+    for (const [role, letter, word] of [['people', 'P', 'People'], ['agents', 'a', 'Agents']]) {
+      for (const part of [letter, word]) assert(heading.includes(`<span class="${role}">${part}</span>`))
+    }
+  }
+})
+
 test('the header links to the source and the footer leads to About and theme settings', () => {
   for (const [path, html] of pages) {
     const home = path.startsWith('/zh/') ? '/zh/' : '/'
