@@ -11,8 +11,8 @@ export function aboutPage(base, zh, version) {
     chinese.intro,
   )
   const name = local(
-    'Take the P from People and the A from Agents. Keep the word “and” between them and you get Panda.',
-    '取 People（人）的 P 和 Agents（智能体）的 A，保留中间的 and，就拼成了 Panda。',
+    'The P in Panda stands for People, the final a stands for Agents, and the word “and” connects them.',
+    'P 取自 People（人），末尾的 a 取自 Agents（智能体），中间的 and 原样保留。',
   )
   const detail = local(
     'Readers can see from a function’s signature what it returns, how it can fail and which capabilities it needs. Agents use that signature to write calls. The compiler checks each call against the signature.',
@@ -33,7 +33,7 @@ export function aboutPage(base, zh, version) {
       </div>
     </div>
     <div class="about-detail">
-      <h2>People and Agents</h2>
+      <h2 class="name-equation" lang="en"><span class="people">P</span>and<span class="agents">a</span> = <span class="people">People</span> and <span class="agents">Agents</span></h2>
       <p>${name}</p>
       <p>${detail}</p>
     </div>
@@ -45,7 +45,7 @@ export function aboutPage(base, zh, version) {
     </section>
   </main>`
   const md = [
-    '# ' + title, description, '## People and Agents', name, detail, '## Panda Prime',
+    '# ' + title, description, '## Panda = People and Agents', name, detail, '## Panda Prime',
     ...links.map(([href, label]) => `- [${label}](${href.startsWith('/') ? base + href : href})`),
     `[MIT](${base}/LICENSE.txt)`,
   ].join('\n\n') + '\n'

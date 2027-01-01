@@ -37,7 +37,23 @@
 .about-detail p + p {
   margin-top: 1rem;
 }
-.about h2 {
+.name-equation {
+  margin-bottom: 1rem;
+  font: 600 clamp(1rem, 5.4vw, 2rem)/1.3 Inter, var(--sans);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.name-equation .people {
+  color: var(--vermilion);
+}
+.dark .name-equation .people {
+  color: var(--rust);
+}
+.name-equation .agents {
+  color: var(--green);
+}
+.about section h2 {
   font: 500 0.95rem var(--mono);
   color: var(--rust);
   letter-spacing: normal;
@@ -58,7 +74,7 @@
   font-size: 1.18rem;
   font-weight: 600;
 }
-.about span {
+.about section span {
   color: var(--muted);
   font-size: 0.97rem;
 }
