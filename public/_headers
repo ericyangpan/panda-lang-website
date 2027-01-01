@@ -27,3 +27,9 @@
 
 /zh/design/*.md
   Content-Type: text/markdown; charset=utf-8
+
+/about/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/zh/about/*.md
+  Content-Type: text/markdown; charset=utf-8

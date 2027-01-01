@@ -112,7 +112,7 @@ h2 small, .downloads a {
 .downloads a:hover {
   color: var(--ink);
 }
-.guidance, .tokens p, .specimen span, footer div {
+.guidance, .tokens p, .specimen span, .notice {
   color: var(--muted);
 }
 .guidance {
@@ -209,8 +209,7 @@ h2 small, .downloads a {
 }
 .sample .type, .sample .function { color: var(--bamboo); }
 .sample .keyword { color: inherit; font-weight: bold; }
-footer div { font-size: 0.88rem; }
-footer div a { display: inline; text-decoration: underline; }
+.notice { font-size: 0.88rem; margin-bottom: 2rem; }
 
 @media (max-width: 48rem) {
   .swatches { grid-template-columns: repeat(2, 1fr); }

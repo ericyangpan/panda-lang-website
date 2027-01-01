@@ -2,11 +2,11 @@ import { brand, buildBrandAssets, icons, wordmark } from './brand.js'
 import { writeArchiveReceipt } from './archives.js'
 import { catalog, program } from './examples.js'
 import { copyFileSync, cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
-import { english, chinese, github } from './content.js'
+import { english, chinese } from './content.js'
 import { highlight } from './highlight.js'
 import { buildDocs } from './docs.js'
 import { buildEditions } from './editions.js'
-import { languageSwitch, versionChooser } from './docs-template.js'
+import { languageSwitch, repositoryLink, siteFooter, versionChooser } from './docs-template.js'
 import { icon } from './icons.js'
 
 const base = 'https://dotpanda.dev'
@@ -42,11 +42,11 @@ ${icons}
 <header>
   <div class="wrap bar">
     ${brand('#overview')}
-    <nav id="navigation">${sections.slice(1).map((id, i) => `<a href="#${id}">${t.nav[i + 1]}</a>`).join('')}<a href="${link}docs/">${zh ? '开发文档' : 'Docs'}</a><a href="${link}std/">${zh ? '标准库' : 'Standard library'}</a><a href="${link}design/">${zh ? '设计系统' : 'Design'}</a></nav>
+    <nav id="navigation">${sections.slice(1).map((id, i) => `<a href="#${id}">${t.nav[i + 1]}</a>`).join('')}<a href="${link}docs/">${zh ? '开发文档' : 'Docs'}</a><a href="${link}std/">${zh ? '标准库' : 'Standard library'}</a></nav>
     <div class="tools">
       ${versionChooser(catalog.compiler, link, zh)}
       ${languageSwitch(zh)}
-      <button disabled id="theme" aria-label="${t.theme}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>
+      ${repositoryLink}
       <button disabled id="menu" aria-label="${zh ? '菜单' : 'Menu'}" aria-controls="navigation" aria-expanded="false">${icon('menu')}</button>
     </div>
   </div>
@@ -112,15 +112,7 @@ ${icons}
     <div>${t.faq.map(([q, a]) => `<details><summary>${q}${icon('plus')}</summary><p>${a}</p></details>`).join('')}</div>
   </section>
 </main>
-<footer class="wrap">
-  ${brand('#overview')}
-  <div class="project-links">
-    <a href="${link}design/">${zh ? '设计系统' : 'Design system'}</a>
-    <a href="${github}">GitHub</a>
-    <a href="/LICENSE.txt" rel="license">${zh ? 'MIT 许可证' : 'MIT License'}</a>
-  </div>
-  <a href="#overview">${t.top} ${icon('arrow')}</a>
-</footer>
+${siteFooter(zh, true)}
 </body>
 </html>`
 }

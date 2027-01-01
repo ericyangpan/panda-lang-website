@@ -1,6 +1,24 @@
 import { brand, icons } from './brand.js'
 import { icon } from './icons.js'
-import { chinese, english } from './content.js'
+import { chinese, english, github } from './content.js'
+
+export const repositoryLink = `<a class="github-link" href="${github}" aria-label="GitHub" title="GitHub · panda-prime/panda"><span aria-hidden="true"></span></a>`
+
+export function siteFooter(zh, isHome = false) {
+  const home = zh ? '/zh/' : '/'
+  const t = zh ? chinese : english
+  return `<footer class="wrap">
+    ${brand(isHome ? '#overview' : home)}
+    <div class="project-links">
+      <a href="${home}about/">${zh ? '关于' : 'About'}</a>
+      <a href="/LICENSE.txt" rel="license">${zh ? 'MIT 许可证' : 'MIT License'}</a>
+    </div>
+    <div class="footer-actions">
+      <a href="#overview">${t.top} ${icon('arrow')}</a>
+      <button type="button" disabled id="theme" aria-label="${t.theme}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>
+    </div>
+  </footer>`
+}
 
 export function languageSwitch(zh, path = '') {
   const label = (zh ? chinese : english).switch
@@ -74,7 +92,7 @@ ${icons}
 <link rel="stylesheet" href="/docs.css">
 <script type="module" src="/docs.js"></script>
 </head>
-<body class="documentation" data-root="${home}docs/" data-failed="${t.failed}" data-copied="${t.copied}">
+<body id="overview" class="documentation" data-root="${home}docs/" data-failed="${t.failed}" data-copied="${t.copied}">
 <a class="skip" href="#content">${local('Skip to content', '跳到正文')}</a>
 <header>
   <div class="docs-bar">
@@ -84,7 +102,7 @@ ${icons}
     <div class="tools">
       ${versionChooser(version, page.url, zh)}
       ${languageSwitch(zh, page.path)}
-      <button disabled id="theme" aria-label="${t.theme}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>
+      ${repositoryLink}
     </div>
   </div>
 </header>
@@ -100,7 +118,6 @@ ${icons}
     <details class="mobile-toc"><summary>${toc}${icon('plus')}</summary>${chapters}</details>
     <div class="prose">${renderPage(page, t)}</div>
     <div class="doc-resources">
-      <a href="${home}design/">${local('Design system', '设计系统')}</a>
       <a href="${page.url}index.md">${icon('file')}Markdown</a>
       <a href="/llms.txt">llms.txt</a>
       <a href="/LICENSE.txt" rel="license">MIT</a>
@@ -112,10 +129,10 @@ ${icons}
     <div class="outline">${chapters}</div>
     <a href="${page.url}index.md">${icon('file')}${local('View Markdown', '查看 Markdown')}</a>
     <a href="/llms.txt">${icon('code')}llms.txt</a>
-    <a href="${home}design/">${icon('file')}${local('Design system', '设计系统')}</a>
     <small>v${version} · ${t.status} · <a href="/LICENSE.txt" rel="license">MIT</a></small>
   </aside>
 </div>
+${siteFooter(zh)}
 <dialog aria-label="${search}" closedby="any">
   <form method="dialog">
     ${icon('search')}<input type="text" role="searchbox" inputmode="search" autofocus autocomplete="off" aria-label="${search}" placeholder="${search}">

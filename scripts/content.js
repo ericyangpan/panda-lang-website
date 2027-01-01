@@ -1,8 +1,8 @@
 import { catalog, program } from './examples.js'
 
 export const github = 'https://github.com/panda-prime/panda'
-const tooling = 'https://github.com/panda-prime/tooling'
-const website = 'https://github.com/panda-prime/website'
+export const tooling = 'https://github.com/panda-prime/tooling'
+export const website = 'https://github.com/panda-prime/website'
 
 // Keep the three introductory fragments tied to a tested source file.
 const square = program('demos', 'square').split('\n')
