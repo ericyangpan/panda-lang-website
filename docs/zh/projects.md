@@ -29,6 +29,8 @@
 
 ## 管理包 {#package}
 
+要离线添加 CSV 支持，在项目根目录运行 `panda pkg add csv --sdk`，再用 `use csv` 导入。将 `vendor/csv` 与 `Panda.toml`、`Panda.lock` 一同提交。`--sdk` 支持编译器随附的四个包，即 `base64`、`csv`、`hex` 和 `url`。
+
 `panda init garden_lib --lib` 创建一个没有应用入口的库。在使用方的包内，通过 `panda pkg add garden_lib --path ../garden_lib` 添加同级目录依赖。Git 依赖需要 `--git` 和通过 `--rev` 指定的提交。
 
 用 `panda pkg fetch --locked` 按锁文件恢复依赖，用 `panda pkg lock` 更新锁文件。`panda doc --json` 列出包的公开 API。

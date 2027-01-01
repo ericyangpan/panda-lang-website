@@ -29,6 +29,8 @@ To check the standard library, save the [`math.midpoint` example](/std/math/#api
 
 ## Manage packages {#package}
 
+To add CSV support offline, run `panda pkg add csv --sdk` in the project root and add `use csv` to your source. Commit `vendor/csv` with `Panda.toml` and `Panda.lock`. The bundled packages available through `--sdk` are `base64`, `csv`, `hex` and `url`.
+
 `panda init garden_lib --lib` creates a library without an application entry. In a consuming package, `panda pkg add garden_lib --path ../garden_lib` adds a sibling dependency. Git dependencies require `--git` and an explicit commit via `--rev`.
 
 Use `panda pkg fetch --locked` to restore dependencies from the lockfile. `panda pkg lock` updates the lockfile. `panda doc --json` lists the package’s public API.

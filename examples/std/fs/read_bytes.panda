@@ -1,0 +1,9 @@
+use std.fs
+
+fn main()
+  fails fs.FileError
+  uses Console, FileSystem.Read
+
+  let packet = try do fs.read_bytes("packet.bin")
+  for byte in packet
+    do print(byte)

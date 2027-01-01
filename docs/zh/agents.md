@@ -12,6 +12,8 @@
 
 ## 查找契约 {#lookup}
 
+只知道函数短名时，运行 `panda capabilities --find join`。比较 [path.join](/zh/std/text/#api-std.path.join) 和 [text.join](/zh/std/text/#api-std.text.join) 的参数类型与标签，再决定导入哪个模块。
+
 {{commands:lookup}}
 
 `Array.get` 是查询键。接收者为 `Array[T]`，调用写作 `items.get(index)`。返回类型 `Option[T]` 要求处理缺失情况。`additionalForms` 给出了特化接收者和其他参数形式。
@@ -27,6 +29,8 @@
 {{commands:inspect}}
 
 对于 `inspect` 和 `diff`，`ok: true` 与 `checked: false` 同时出现表示分析不完整。确认改动前还需要完整检查。扩大公开的 `uses` 或 `fails` 之前应复查调用方。
+
+要保护名为 `eligible?` 的规则，运行 `panda review BASELINE --project DIR --protect 'eligible?'`。`BASELINE` 是单独保存的可信基线，`DIR` 是待检查的项目目录。两者的根包名称须一致，且各自的锁文件须与依赖匹配。命令会重放基线测试。即使测试全部通过，规则本身或其依赖的定义发生变化也会要求复核。
 
 ## 读取纯文本文档 {#markdown}
 

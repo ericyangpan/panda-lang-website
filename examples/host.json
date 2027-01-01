@@ -5,6 +5,7 @@
   "std.env.value": { "region": "east" },
   "std.fs.create": { "create": "note.txt", "contents": "Panda" },
   "std.fs.read": { "read": "note.txt", "contents": "Panda" },
+  "std.fs.read_bytes": { "read": "packet.bin", "contents": [0, 255, 65] },
   "std.fs.size": { "read": "icon.txt", "contents": "🐼" },
   "std.fs.list": { "list": "data", "files": ["b.txt", "a.txt"] },
   "std.net.request": { "mock": "shipped" },

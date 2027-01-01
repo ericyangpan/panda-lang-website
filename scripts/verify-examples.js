@@ -65,7 +65,12 @@ async function run(name, example, cwd) {
     execFileSync(panda, [action, 'example.panda'], options)
   if (input.http) return serve(example, input.http, cwd)
   if (input.region) options.env = { ...process.env, REGION: input.region }
-  if (input.read) writeFileSync(join(cwd, input.read), input.contents)
+  if (input.read) {
+    const data = Array.isArray(input.contents)
+      ? Buffer.from(input.contents)
+      : input.contents
+    writeFileSync(join(cwd, input.read), data)
+  }
   if (input.list) {
     mkdirSync(join(cwd, input.list))
     for (const file of input.files)

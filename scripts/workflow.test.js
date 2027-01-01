@@ -52,6 +52,19 @@ test('example file setup cannot escape the working directory', () => {
     assert.throws(() => invocation(config))
 })
 
+test('binary example setup preserves NUL and non-UTF-8 bytes', () => {
+  const read = 'packet.bin'
+  const { flags, command } = invocation({ read, contents: [0, 255, 65] })
+  assert.deepEqual(flags, ['--allow-read', read])
+  assert.equal(
+    command,
+    "(set -C && printf '\\000\\377\\101' > packet.bin) &&\n" +
+      'panda run example.panda --allow-read packet.bin',
+  )
+  for (const byte of [-1, 256, 0.5, '1'])
+    assert.throws(() => invocation({ read, contents: [byte] }))
+})
+
 test('both editions publish only registered Panda programs and shell commands', () => {
   const examples = Object.values(loadExamples())
   const names = ['broken', 'negative_input', 'settings']

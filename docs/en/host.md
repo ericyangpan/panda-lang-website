@@ -7,6 +7,7 @@ Declare capabilities in source. Pass grants to the host when launching a trusted
 | Call | Capability | CLI grant |
 | --- | --- | --- |
 | `fs.read("a.txt")` | `FileSystem.Read` | `--allow-read a.txt` |
+| `fs.read_bytes("packet.bin")` | `FileSystem.Read` | `--allow-read packet.bin` |
 | `fs.list("data")` | `FileSystem.Read` | `--allow-list data` |
 | `fs.create("out", data: bytes)` | `FileSystem.Write` | `--allow-create out` |
 | `env.value("REGION")` | `Environment` | `--allow-env REGION` |
@@ -22,7 +23,7 @@ The whole-stream reader and the line reader share a cursor.
 
 ## Files and environment {#files}
 
-Use separate grants for reading, listing and creating files.
+Use separate grants for reading, listing and creating files. For UTF-8 text use `fs.read`. For binary data use `fs.read_bytes`, which returns a `Buffer[Byte]`. Both readers require the same exact path grant and accept files up to 16 MiB.
 
 {{api:Arguments,Environment,FileSystem,std.env,std.fs}}
 

@@ -471,6 +471,10 @@
     "en": "Read an authorized file as UTF-8 text.",
     "zh": "将授权文件读取为 UTF-8 文本。"
   },
+  "std.fs.read_bytes": {
+    "en": "Read the exact bytes of an authorized file, including zero bytes and invalid UTF-8.",
+    "zh": "读取授权文件的原始字节，保留零字节和无效的 UTF-8 序列。"
+  },
   "std.fs.size": {
     "en": "Read a file’s size in bytes.",
     "zh": "读取文件字节数。"

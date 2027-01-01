@@ -66,8 +66,13 @@ export function invocation(input = {}) {
   const flags = []
   let setup = ''
   if (read) {
-    setup =
-      "(set -C && printf '%s' " + quote(contents) + ' > ' + read + ') &&\n'
+    const binary = Array.isArray(contents)
+    if (binary)
+      assert(contents.every((b) => Number.isInteger(b) && b >= 0 && b <= 255))
+    const data = binary
+      ? quote(contents.map((b) => '\\' + b.toString(8).padStart(3, '0')).join(''))
+      : "'%s' " + quote(contents)
+    setup = '(set -C && printf ' + data + ' > ' + read + ') &&\n'
     flags.push('--allow-read', read)
   }
   if (create) flags.push('--allow-create', create)

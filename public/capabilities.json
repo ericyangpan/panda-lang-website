@@ -1496,6 +1496,19 @@
       ],
       "forbids": [],
       "kind": "function",
+      "name": "std.fs.read_bytes",
+      "signature": "read_bytes(_ path: String) -> Buffer[Byte]",
+      "uses": [
+        "FileSystem.Read"
+      ]
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.fs.FileError"
+      ],
+      "forbids": [],
+      "kind": "function",
       "name": "std.fs.size",
       "signature": "size(_ arg1: String) -> Int",
       "uses": [

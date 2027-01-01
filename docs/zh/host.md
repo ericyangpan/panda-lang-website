@@ -7,6 +7,7 @@
 | 调用 | 能力 | 命令行授权 |
 | --- | --- | --- |
 | `fs.read("a.txt")` | `FileSystem.Read` | `--allow-read a.txt` |
+| `fs.read_bytes("packet.bin")` | `FileSystem.Read` | `--allow-read packet.bin` |
 | `fs.list("data")` | `FileSystem.Read` | `--allow-list data` |
 | `fs.create("out", data: bytes)` | `FileSystem.Write` | `--allow-create out` |
 | `env.value("REGION")` | `Environment` | `--allow-env REGION` |
@@ -22,7 +23,7 @@
 
 ## 文件与环境 {#files}
 
-读取、列举目录和创建文件需要分别授权。
+读取、列举目录和创建文件需要分别授权。用 `fs.read` 读取 UTF-8 文本，用 `fs.read_bytes` 读取二进制数据并得到 `Buffer[Byte]`。两者都需要与路径精确匹配的读取授权，文件大小上限均为 16 MiB。
 
 {{api:Arguments,Environment,FileSystem,std.env,std.fs}}
 

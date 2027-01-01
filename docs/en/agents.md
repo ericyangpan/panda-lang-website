@@ -12,6 +12,8 @@ If a local query is unavailable, report which capabilities remain unverified. Ne
 
 ## Look up a contract {#lookup}
 
+If you only know a call’s short name, run `panda capabilities --find join`. Compare the argument types and labels of [path.join](/std/text/#api-std.path.join) and [text.join](/std/text/#api-std.text.join) before choosing an import.
+
 {{commands:lookup}}
 
 `Array.get` is a query key. The receiver is `Array[T]` and the call is `items.get(index)`. The return type `Option[T]` requires handling absence. Read `additionalForms` for specialized receivers and alternate argument lists.
@@ -27,6 +29,8 @@ Run these commands inside [garden](/docs/projects/#init). Use `--refs` for refer
 {{commands:inspect}}
 
 For `inspect` and `diff`, `ok: true` together with `checked: false` signals partial analysis. Require a full check before treating a change as verified. Avoid expanding a public `uses` or `fails` clause without reviewing its callers.
+
+To protect a rule named `eligible?`, run `panda review BASELINE --project DIR --protect 'eligible?'`. Keep the trusted `BASELINE` separate from the candidate directory `DIR`. Both projects must have the same root package name and a lockfile matching their own dependencies. The command replays the baseline tests and flags changes to the rule or its dependencies even when all tests pass.
 
 ## Read the site as text {#markdown}
 
