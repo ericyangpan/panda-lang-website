@@ -34,9 +34,6 @@
   font-size: 1.1rem;
   font-weight: 400;
 }
-.about-detail p + p {
-  margin-top: 1rem;
-}
 .name-equation {
   margin-bottom: 1rem;
   font: 600 clamp(1rem, 5.4vw, 2rem)/1.3 Inter, var(--sans);

@@ -295,6 +295,15 @@ test('only standalone Panda lettering includes the vermilion dot', () => {
   }
 })
 
+test('home and About share the same introduction in each language', () => {
+  for (const home of ['/', '/zh/']) {
+    const intro = pages.get(home).match(/<meta name="description" content="([^"]+)"/)[1]
+    const about = home + 'about/'
+    for (const path of [home, about]) assert(pages.get(path).includes(`<p>${intro}</p>`))
+    assert(read(about + 'index.md').includes(intro))
+  }
+})
+
 test('the About heading pairs the first and last letters of Panda with People and Agents', () => {
   for (const path of ['/about/', '/zh/about/']) {
     const heading = pages.get(path).match(/<h2 class="name-equation"[^>]*>(.*?)<\/h2>/)[1]
