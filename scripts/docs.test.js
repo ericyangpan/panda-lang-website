@@ -230,3 +230,30 @@ test('every callable has matching source and output in HTML, Markdown and JSON',
     }
   }
 })
+
+test('Panda and Bamboo share downloadable marks, colors and versioned design pages', () => {
+  const palette = JSON.parse(read('/assets/brand/palette.json'))
+  const preview = JSON.parse(read('/versions.json')).versions[0]
+  for (const home of ['/', '/zh/']) {
+    const path = home + 'design/'
+    const page = pages.get(path)
+    assert(preview.pages.includes(path))
+    for (const root of [home, home + 'docs/', home + 'std/']) {
+      const html = pages.get(root)
+      assert(html.includes('href="' + path + '"'))
+      assert(html.includes('href="/assets/brand/panda.svg"'))
+      assert(!html.includes('🐼'))
+    }
+    for (const file of ['panda.svg', 'bamboo.svg', 'dotpanda-ink.svg', 'dotpanda-paper.svg',
+      'bamboo-ink.svg', 'bamboo-paper.svg', 'panda.css', 'palette.json']) {
+      const asset = '/assets/brand/' + file
+      assert(page.includes('href="' + asset + '" download'))
+      assert(read(path + 'index.md').includes(base + asset))
+    }
+    for (const hex of Object.values(palette)) {
+      assert(page.includes(hex))
+      assert(read('/assets/brand/panda.css').includes(hex))
+      assert(read('/style.css').includes(hex))
+    }
+  }
+})

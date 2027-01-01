@@ -13,7 +13,7 @@ export function versionChoices(index, { pathname, search, hash }) {
     (v) => v.version === index.preview && v.status === 'preview',
   )
   const page = pathname.replace(/^\/(?:next|v\/\d+\.\d+\.\d+)\//, '/')
-  if (!preview || !/^\/(zh\/)?((docs|std)\/([\w-]+\/)*)?$/.test(page)) return []
+  if (!preview || !/^\/(zh\/)?((docs|std|design)\/([\w-]+\/)*)?$/.test(page)) return []
   const alias = index.default ? '/v/' + index.default + '/' : '/next/'
   const current =
     pathname === page ? alias : pathname.slice(0, -page.length) + '/'

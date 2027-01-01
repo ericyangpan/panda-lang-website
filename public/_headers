@@ -21,3 +21,9 @@
 
 /zh/std/*.md
   Content-Type: text/markdown; charset=utf-8
+
+/design/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/zh/design/*.md
+  Content-Type: text/markdown; charset=utf-8

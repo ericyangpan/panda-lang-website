@@ -1,3 +1,4 @@
+import { brand, icons } from './brand.js'
 import { icon } from './icons.js'
 import { chinese, english } from './content.js'
 
@@ -66,7 +67,7 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
 <link rel="alternate" hreflang="en" href="${base}/${page.path}">
 <link rel="alternate" hreflang="zh-Hans" href="${base}/zh/${page.path}">
 <link rel="alternate" type="text/markdown" href="${page.url}index.md">
-<link rel="icon" type="image/svg+xml" href="/assets/panda-emoji.svg">
+${icons}
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/style.css">
@@ -77,7 +78,7 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
 <a class="skip" href="#content">${local('Skip to content', '跳到正文')}</a>
 <header>
   <div class="docs-bar">
-    <a class="brand" href="${home}"><span class="brand-mark" aria-hidden="true">🐼</span>Panda</a>
+    ${brand(home)}
     <div class="docs-home">${links}</div>
     <button class="find-docs" aria-label="${search}" aria-haspopup="dialog">${icon('search')}<span>${search}</span><kbd>⌘ K</kbd></button>
     <div class="tools">
@@ -99,6 +100,7 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
     <details class="mobile-toc"><summary>${toc}${icon('plus')}</summary>${chapters}</details>
     <div class="prose">${renderPage(page, t)}</div>
     <div class="doc-resources">
+      <a href="${home}design/">${local('Design system', '设计系统')}</a>
       <a href="${page.url}index.md">${icon('file')}Markdown</a>
       <a href="/llms.txt">llms.txt</a>
       <a href="/LICENSE.txt" rel="license">MIT</a>
@@ -110,6 +112,7 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
     <div class="outline">${chapters}</div>
     <a href="${page.url}index.md">${icon('file')}${local('View Markdown', '查看 Markdown')}</a>
     <a href="/llms.txt">${icon('code')}llms.txt</a>
+    <a href="${home}design/">${icon('file')}${local('Design system', '设计系统')}</a>
     <small>v${version} · ${t.status} · <a href="/LICENSE.txt" rel="license">MIT</a></small>
   </aside>
 </div>
