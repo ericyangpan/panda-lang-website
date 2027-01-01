@@ -1,10 +1,7 @@
 import { readFileSync } from 'node:fs'
-import { brand, icons } from './brand.js'
-import { languageSwitch, versionChooser } from './docs-template.js'
-import { chinese, english } from './content.js'
+import { projectPage } from './project.js'
 import { program } from './examples.js'
 import { highlight } from './highlight.js'
-import { icon } from './icons.js'
 
 const assets = '/assets/brand/'
 const palette = JSON.parse(readFileSync('public' + assets + 'palette.json', 'utf8'))
@@ -16,10 +13,7 @@ const colors = [
 ]
 
 export function designPage(base, zh, version) {
-  const t = zh ? chinese : english
   const local = (en, cn) => zh ? cn : en
-  const home = zh ? '/zh/' : '/'
-  const url = home + 'design/'
   const title = local('Design system', '设计系统')
   const motto = local('Written by agents. Read by people.', '墨以成文，朱以助读。')
   const family = local('Marks and wordmarks', '图标与字标')
@@ -49,34 +43,7 @@ export function designPage(base, zh, version) {
       ${download(mark + '-paper.svg', local('Paper wordmark', '纸白字标'))}</div>
   </div>`
   const code = program('demos', 'square').split('\n').slice(0, 4).map(highlight).join('\n')
-  const html = `<!doctype html>
-<html lang="${local('en', 'zh-Hans')}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} · Panda</title>
-<meta name="description" content="${local('Panda and Bamboo logos, color palette and typography.', 'Panda 和 Bamboo 的图标、字标、色彩与字体。')}">
-<link rel="canonical" href="${base}${url}">
-<link rel="alternate" hreflang="en" href="${base}/design/">
-<link rel="alternate" hreflang="zh-Hans" href="${base}/zh/design/">
-${icons}
-<script src="/theme.js"></script>
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/design.css">
-<script type="module" src="/design.js"></script>
-</head>
-<body>
-<header>
-  <div class="wrap bar">
-    ${brand(home)}
-    <div class="tools">
-      ${versionChooser(version, url, zh)}
-      ${languageSwitch(zh, 'design/')}
-      <button disabled id="theme" aria-label="${t.theme}" aria-pressed="false">${icon('moon')}${icon('sun')}</button>
-    </div>
-  </div>
-</header>
-<main id="design">
+  const main = `<main id="design">
   <div class="cover">
     <div class="wrap">
       <div class="caption"><h1>${title}</h1><span>Panda Prime</span></div>
@@ -122,14 +89,8 @@ ${icons}
     <p class="guidance">${local('The wordmarks are custom drawings. Text uses available system fonts, with Inter and JetBrains Mono as web fallbacks.',
       '字标为独立绘制的矢量图形。正文优先使用系统字体，西文与代码的备用字体为 Inter 和 JetBrains Mono。')}</p>
   </section>
-</main>
-<footer class="wrap">
-  ${brand(home)}
-  <div><a href="/LICENSE.txt" rel="license">MIT</a> · ${notice}</div>
-  <a href="#design">${t.top} ${icon('arrow')}</a>
-</footer>
-</body>
-</html>`
+  <p class="wrap notice">${notice}</p>
+</main>`
   const md = [
     '# ' + title, motto, '## ' + family,
     ...products.map(([name, mark, role]) =>
@@ -142,5 +103,6 @@ ${icons}
     '## ' + type, 'Songti SC · Helvetica Neue · Hiragino Sans GB · Menlo',
     `[MIT](${base}/LICENSE.txt) · ${notice}`,
   ].join('\n\n') + '\n'
-  return { url, title, html, md }
+  const description = local('Panda and Bamboo logos, color palette and typography.', 'Panda 和 Bamboo 的图标、字标、色彩与字体。')
+  return projectPage({ base, zh, version, section: 'design', title, description, main, md })
 }

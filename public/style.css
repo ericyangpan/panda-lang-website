@@ -150,6 +150,7 @@ nav a:hover,
 .tools a:hover,
 .tools button:hover,
 footer a:hover,
+#theme:hover,
 summary:hover {
   color: var(--rust);
 }
@@ -157,12 +158,19 @@ summary:hover {
   gap: 1.15rem;
   font-size: 0.93rem;
 }
+.github-link,
 .locale {
   position: relative;
   justify-content: center;
   min-width: 2.2rem;
   min-height: 2.7rem;
   font-size: 1.08rem;
+}
+.github-link span {
+  width: 1.38em;
+  height: 1.38em;
+  background: currentColor;
+  mask: url(/assets/mark-github.svg) center / contain no-repeat;
 }
 .locale:after {
   content: '';
@@ -718,6 +726,21 @@ footer a {
   gap: 0.5rem;
   font-size: 0.94rem;
 }
+.footer-actions, #theme {
+  display: flex;
+  align-items: center;
+}
+.footer-actions {
+  gap: 1.2rem;
+}
+#theme {
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 1rem;
+}
 footer .arrow {
   transform: rotate(-90deg);
 }
@@ -972,6 +995,9 @@ footer .brand {
   }
 }
 @media (max-width: 32rem) {
+  .footer-actions {
+    gap: 0.65rem;
+  }
   .project-links {
     order: 1;
     width: 100%;

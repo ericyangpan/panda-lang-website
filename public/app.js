@@ -106,7 +106,7 @@ setupNavigation({
   anchors: 'main section[id]',
   swap(next) {
     // Keep the editor mounted, including its active file, input and last run.
-    for (const selector of ['nav', '.intro', '#guide', 'footer']) {
+    for (const selector of ['nav', '.intro', '#guide']) {
       find(selector).replaceWith(next.querySelector(selector))
     }
     for (const selector of ['#menu', '#examples', '.files', '#copy', '.mesh']) {

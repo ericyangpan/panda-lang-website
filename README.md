@@ -96,4 +96,4 @@ A Cloudflare Single Redirect on the `yangpan.com` zone sends HTTP and HTTPS requ
 
 ## License
 
-The website code, documentation and examples are available under the [MIT License](LICENSE). The published license is available as [plain text](https://dotpanda.dev/LICENSE.txt). The website artwork and branding are separate from this grant. The [Inter](public/assets/inter-LICENSE.txt) and [JetBrains Mono](public/assets/jetbrains-mono-LICENSE.txt) fonts retain their own licenses.
+The website code, documentation and examples are available under the [MIT License](LICENSE). The published license is available as [plain text](https://dotpanda.dev/LICENSE.txt). The website artwork and branding are separate from this grant. The GitHub mark comes from [Octicons](https://github.com/primer/octicons) under its [MIT license](public/assets/octicons-LICENSE.txt). The [Inter](public/assets/inter-LICENSE.txt) and [JetBrains Mono](public/assets/jetbrains-mono-LICENSE.txt) fonts retain their own licenses.

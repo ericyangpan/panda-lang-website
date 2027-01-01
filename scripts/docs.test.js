@@ -238,9 +238,11 @@ test('Panda and Bamboo share downloadable marks, colors and versioned design pag
     const path = home + 'design/'
     const page = pages.get(path)
     assert(preview.pages.includes(path))
+    assert(preview.pages.includes(home + 'about/'))
+    assert(pages.get(home + 'about/').includes('href="' + path + '"'))
     for (const root of [home, home + 'docs/', home + 'std/']) {
       const html = pages.get(root)
-      assert(html.includes('href="' + path + '"'))
+      assert(!html.includes('href="' + path + '"'))
       assert(html.includes('href="/assets/brand/panda.svg"'))
       assert(!html.includes('🐼'))
     }
@@ -290,5 +292,18 @@ test('only standalone Panda lettering includes the vermilion dot', () => {
   for (const tone of ['ink', 'paper']) {
     assert(!read('/assets/brand/panda-' + tone + '.svg').includes('<circle '))
     assert(read('/assets/brand/dotpanda-' + tone + '.svg').includes('<circle '))
+  }
+})
+
+test('the header links to the source and the footer leads to About and theme settings', () => {
+  for (const [path, html] of pages) {
+    const home = path.startsWith('/zh/') ? '/zh/' : '/'
+    const header = html.split('<header>')[1].split('</header>')[0]
+    const footer = html.split('<footer class="wrap">')[1].split('</footer>')[0]
+    assert(header.includes('class="github-link" href="' + repositories[0] + '" aria-label="GitHub"'), path)
+    assert(!header.includes('id="theme"'), path)
+    assert(footer.includes('id="theme"'), path)
+    assert(footer.includes('href="' + home + 'about/"'), path)
+    assert.equal(html.includes('href="' + home + 'design/"'), path === home + 'about/', path)
   }
 })

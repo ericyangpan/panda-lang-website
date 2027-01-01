@@ -1,3 +1,4 @@
+import { aboutPage } from './about.js'
 import { designPage } from './design.js'
 import {
   catalog,
@@ -360,14 +361,16 @@ export function buildDocs(base) {
     }
     writeFileSync('dist' + root + 'search.json', JSON.stringify(search))
 
-    const design = designPage(base, zh, catalog.compiler)
-    const folder = 'dist' + design.url
-    mkdirSync(folder, { recursive: true })
-    writeFileSync(folder + 'index.html', design.html)
-    writeFileSync(folder + 'index.md', design.md)
-    links.push(base + design.url)
-    index.push('- [' + design.title + '](' + base + design.url + 'index.md)')
-    full.push(design.md)
+    for (const render of [aboutPage, designPage]) {
+      const page = render(base, zh, catalog.compiler)
+      const folder = 'dist' + page.url
+      mkdirSync(folder, { recursive: true })
+      writeFileSync(folder + 'index.html', page.html)
+      writeFileSync(folder + 'index.md', page.md)
+      links.push(base + page.url)
+      index.push('- [' + page.title + '](' + base + page.url + 'index.md)')
+      full.push(page.md)
+    }
   }
   writeFileSync(
     'dist/std/examples.json',

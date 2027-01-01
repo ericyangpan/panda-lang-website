@@ -82,8 +82,12 @@ export function setupNavigation({ accepts, anchors, swap, after }) {
     locale.hreflang = translated.hreflang
     locale.ariaLabel = translated.ariaLabel
     locale.title = translated.title
-    document.querySelector('#theme').ariaLabel =
-      next.querySelector('#theme').ariaLabel
+    // Keep the live button and its theme state across translated footers.
+    const theme = document.querySelector('#theme')
+    const placeholder = next.querySelector('#theme')
+    theme.ariaLabel = placeholder.ariaLabel
+    placeholder.replaceWith(theme)
+    document.querySelector('footer').replaceWith(next.querySelector('footer'))
     document.title = next.title
     const selector = metadata.join(',')
     document.head.querySelectorAll(selector).forEach((node) => node.remove())
