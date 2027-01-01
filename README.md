@@ -62,7 +62,24 @@ The compiler's candidate build reconstructs each selected historical edition fro
 
 ## Production
 
-Pushes run standalone CI without deploying. The [compiler workflow](https://github.com/panda-prime/panda/actions/workflows/ci.yml) pins the three repositories, verifies the operating systems and produces the candidate artifact.
+### Website updates
+
+A full clone of this repository, Node 24 and npm are sufficient for website builds. The website workflow tests every push and packages the site without publishing. Run these commands from a clean checkout of the reviewed website revision. Deployment uses the existing Cloudflare Worker and credentials.
+
+```sh
+npm ci
+npm run package:site
+npm run deploy -- --dry-run
+npm run deploy
+```
+
+Each packaging or deployment command rebuilds the website and runs its tests. The build checks the API catalog, grammar, examples, browser runtime, Wasm files and verification scripts against the website revision in `release/ecosystem.json`. The generated API catalog and standard library examples must match the release digests. Each archived edition is rebuilt from a commit in `release/archives.json` and checked against its published tree digest. A production deployment also checks that the live compiler release still matches the baseline.
+
+`/ecosystem.json` is the unmodified compiler release record. Its website revision and hashes describe the original compiler candidate. `/site.json` identifies an independent website deployment, its entry points and archived editions. The site digest covers sorted pairs of relative paths and file digests, excluding `site.json` itself. To roll back a website change, deploy the earlier website commit against the same compiler baseline.
+
+### Compiler releases
+
+Changes to compiler-facing inputs require a new verified candidate from the [compiler workflow](https://github.com/panda-prime/panda/actions/workflows/ci.yml). The candidate path keeps its separate cross-platform checks.
 
 Use the matching clean compiler and website checkouts, with `panda-lang` next to this repository. Download the trusted candidate from the successful compiler run and extract the whole artifact. Its root contains `evidence/`, `editors/`, `kits/` and `site/`. Verify it locally before deploying.
 
@@ -72,6 +89,8 @@ npm run deploy -- /path/to/candidate
 ```
 
 The deployment checks the compiler and site commits, all kit digests and the staged files. Only the verified `site/` directory is sent to the existing `panda-lang-website` Worker at `dotpanda.dev`. The command never rebuilds the site. A single-host rehearsal requires both `--local` and `--dry-run`. For rollback use the previous verified artifact and its matching checkouts.
+
+After publishing a compiler candidate, copy the verified `site/ecosystem.json` to `release/ecosystem.json`. Update `release/archives.json` with each historical version and its website commit from the compiler's matching `.github/ecosystem.json`. Commit the baseline together and run the website packaging check before the next standalone deployment.
 
 A Cloudflare Single Redirect on the `yangpan.com` zone sends HTTP and HTTPS requests for `panda.yangpan.com` to `https://dotpanda.dev` with status 308, preserving the path and query string. The old hostname uses a proxied DNS record and has no Worker binding.
 

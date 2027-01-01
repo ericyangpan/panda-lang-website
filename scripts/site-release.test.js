@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { checkBaseline, checkProduction, inventory } from './site-release.js'
+import { siteOptions } from './deploy.js'
+
+const inputs = {
+  compiler: '1.2.0',
+  sha256: { catalog: 'A', programs: 'B', browser: 'C', grammar: 'D', verifier: 'E' },
+}
+const files = { 'capabilities.json': 'catalog', 'std/examples.json': 'examples' }
+const release = {
+  format: 1,
+  compilerVersion: inputs.compiler,
+  verificationScope: 'cross-platform',
+  website: { editions: { '1.2.0': 'current', '1.1.0': 'previous' }, entrypointSha256: files },
+}
+const archives = { '1.1.0': 'a'.repeat(40) }
+
+test('standalone publishing only accepts the site or a dry run', () => {
+  assert.deepEqual(siteOptions([]), { dry: false })
+  assert.deepEqual(siteOptions(['--dry-run']), { dry: true })
+  for (const args of [['--local'], ['--assets', 'dist'], ['--dry-run', '--dry-run']])
+    assert.throws(() => siteOptions(args))
+})
+
+test('site edits can ship without changing the verified compiler inputs', () => {
+  checkBaseline(release, archives, inputs, structuredClone(inputs), { ...files, 'llms.txt': 'updated' })
+  for (const key of Object.keys(inputs.sha256)) {
+    const changed = structuredClone(inputs)
+    changed.sha256[key] = 'updated'
+    assert.throws(() => checkBaseline(release, archives, inputs, changed, files))
+  }
+  for (const file of Object.keys(files))
+    assert.throws(() => checkBaseline(release, archives, inputs, inputs, { ...files, [file]: 'new' }))
+  for (const change of [{ compilerVersion: '1.3.0' }, { verificationScope: 'local' }])
+    assert.throws(() => checkBaseline({ ...release, ...change }, archives, inputs, inputs, files))
+  for (const invalid of [{}, { '1.1.0': 'main' }, { ...archives, '1.0.0': 'b'.repeat(40) }])
+    assert.throws(() => checkBaseline(release, invalid, inputs, inputs, files))
+})
+
+test('stale website checkouts cannot replace a newer compiler release', () => {
+  checkProduction(release, structuredClone(release))
+  assert.throws(() => checkProduction(release, { ...release, compilerVersion: '1.3.0' }))
+  assert.throws(() => checkProduction(release, { ...release, website: {} }))
+})
+
+test('the site digest covers every asset except its own receipt', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'site-inventory-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  writeFileSync(join(root, 'index.html'), 'Panda')
+  const before = inventory(root)
+  assert.equal(before.files, 1)
+  writeFileSync(join(root, 'site.json'), JSON.stringify(before))
+  assert.deepEqual(inventory(root), before)
+  writeFileSync(join(root, 'index.html'), '.Panda')
+  assert.notEqual(inventory(root).sha256, before.sha256)
+})

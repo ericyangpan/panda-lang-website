@@ -14,12 +14,13 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: 24
       - run: npm ci
-      - run: npm test
+      - name: Test the website and verify its archived editions
+        run: npm run package:site
       - run: git diff --exit-code
-      - name: Identify the cross-repository check
-        run: |
-          echo 'This job checks this repository only. The [compiler workflow](https://github.com/panda-prime/panda/actions/workflows/ci.yml) verifies the pinned combination before deployment.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Report website revision
+        run: cat dist/site.json >> "$GITHUB_STEP_SUMMARY"
