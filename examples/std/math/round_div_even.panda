@@ -1,0 +1,9 @@
+use std.math
+
+fn main()
+  fails DivisionByZero, Overflow
+  uses Console
+
+  do print(try math.round_div_even(5, 2))
+  do print(try math.round_div_even(7, 2))
+  do print(try math.round_div_even(-7, 2))

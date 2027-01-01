@@ -1,12 +1,12 @@
 {
   "compiler": "0.25.3",
-  "symbols": 193,
-  "examples": 151,
+  "symbols": 214,
+  "examples": 172,
   "sha256": {
-    "catalog": "84555bcfe4a6bff753a047e9f1a3ba7a18f35a5a2215a39429647c5dd4a0fd3e",
+    "catalog": "62a6ed4f2be23c166a2e4a46429e28e93d51502a09e28bb76a31df497c6d2a43",
     "grammar": "a7c9abf8b7e53ce3a1bc609e1a6717ce10cf43ab02a80e3a94ecd88efa32c524",
-    "programs": "137ecbd593c4ba976b4296f986bde7d9d92a3c4f4e9bcfcddd8da69c233c9a11",
-    "browser": "90611e176fcfa00bc2ac6a576d7733b76a5fb3e03194cdfab0b062bdf4675c11",
+    "programs": "09c71fbd472529da6072b757a8a2636ab7ef89270675403fd4cdc3a92e4ba104",
+    "browser": "a789049d5df4d5bfdf681d93db1133e4b9f6cd2d6f2a547e6a2d37eb39f1f4c4",
     "verifier": "beebd784ea6658df4ee4bf868a4c587596c8ffece685a9cd4b44e1b496ecb22a"
   }
 }

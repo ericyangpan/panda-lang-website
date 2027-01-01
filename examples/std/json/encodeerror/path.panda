@@ -1,0 +1,16 @@
+use std.json
+
+type Secret = String
+
+extend Secret as json.Encodable
+  fn encode() -> String
+    fails json.EncodeError
+
+    fail json.EncodeError
+
+fn main()
+  uses Console
+
+  match json.encode([Secret("sample")])
+    Ok(text) -> do print(text)
+    Err(problem) -> do print(problem.path())

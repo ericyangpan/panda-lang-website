@@ -20,10 +20,16 @@ These methods are available directly on string values without an import.
 
 Use `std.text` for Unicode whitespace, literal matching, splitting, joining and number formatting. Both `parse_int_radix` and `from_int_radix` take a `base:` argument. Parsing accepts an optional sign. Formatting uses lowercase letters.
 
+Choose `parse_decimal` for exact quantities such as prices and `parse_float` for measurements that allow rounding. Both accept ASCII digits, an optional sign and an optional exponent such as `e-2`. A decimal point needs digits on both sides. Surrounding spaces, numeric suffixes, `NaN` and `Infinity` fail with `text.TextError`.
+
 {{api:std.text}}
 
 ## std.path {#path}
 
 `path.stem("photos/panda.jpg")` returns `"panda"`. These operations work on path strings. They do not open a file.
+
+Both slashes and backslashes separate path components on every host. Only `normalize` resolves `.` and `..`. It preserves unresolved parents in relative paths and stops at a root, including the share in a UNC path. When no relative components remain, the result is `.` or the original drive prefix.
+
+Normalization cannot resolve symlinks or grant file access. The [file grant](/std/host/#grants) must match the exact path passed to the host.
 
 {{api:std.path}}

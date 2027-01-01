@@ -10,6 +10,8 @@ Import `std.math` for operations such as greatest common divisors, powers and re
 
 Array reductions process elements in order. Intermediate results must also fit.
 
+For integer quotients, `//` rounds down and `math.ceil_div` rounds up. Use `math.round_div_even` for the nearest integer, with ties going to the even neighbor. For −5 divided by 2, these give −3, −2 and −2 respectively. Both functions accept signed integers without converting them to floating point.
+
 {{api:std.math}}
 
 ## Built-in values {#types}

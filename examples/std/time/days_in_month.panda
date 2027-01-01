@@ -1,0 +1,8 @@
+use std.time
+
+fn main()
+  fails Bounds
+  uses Console
+
+  do print(try time.days_in_month(year: 2023, month: 2))
+  do print(try time.days_in_month(year: 2024, month: 2))

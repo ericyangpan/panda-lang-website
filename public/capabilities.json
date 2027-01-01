@@ -1300,6 +1300,35 @@
       "fails": [],
       "forbids": [],
       "kind": "function",
+      "name": "std.collections.max_index",
+      "signature": "max_index[T: Ordered](_ items: Array[T]) -> Option[Int]",
+      "uses": []
+    },
+    {
+      "constraints": [
+        "both inputs sorted by T.before?"
+      ],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.merge_sorted",
+      "signature": "merge_sorted[T: Ordered](_ left: Array[T], _ right: Array[T]) -> Array[T]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.collections.min_index",
+      "signature": "min_index[T: Ordered](_ items: Array[T]) -> Option[Int]",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
       "name": "std.collections.sorted",
       "signature": "sorted[T: Ordered](_ items: Array[T]) -> Array[T]",
       "uses": []
@@ -1569,6 +1598,16 @@
       "constraints": [],
       "fails": [],
       "forbids": [],
+      "kind": "function",
+      "name": "std.json.DecodeError.path",
+      "receiver": "std.json.DecodeError",
+      "signature": "path() -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
       "kind": "type",
       "name": "std.json.Encodable",
       "signature": "interface Encodable",
@@ -1581,6 +1620,16 @@
       "kind": "type",
       "name": "std.json.EncodeError",
       "signature": "EncodeError",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.json.EncodeError.path",
+      "receiver": "std.json.EncodeError",
+      "signature": "path() -> String",
       "uses": []
     },
     {
@@ -1608,6 +1657,17 @@
     {
       "constraints": [],
       "fails": [
+        "std.json.DecodeError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.json.validate",
+      "signature": "validate(_ text: String) -> Unit",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
         "Overflow"
       ],
       "forbids": [
@@ -1616,6 +1676,20 @@
       "kind": "function",
       "name": "std.math.abs",
       "signature": "abs(_ value: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "DivisionByZero",
+        "Overflow"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.ceil_div",
+      "signature": "ceil_div(_ dividend: Int, _ divisor: Int) -> Int",
       "uses": []
     },
     {
@@ -1764,6 +1838,20 @@
     },
     {
       "constraints": [],
+      "fails": [
+        "DivisionByZero",
+        "Overflow"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.math.round_div_even",
+      "signature": "round_div_even(_ dividend: Int, _ divisor: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
       "fails": [],
       "forbids": [
         "HeapAlloc"
@@ -1835,6 +1923,17 @@
     {
       "constraints": [],
       "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.path.absolute?",
+      "signature": "absolute?(_ arg1: String) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
       "forbids": [],
       "kind": "function",
       "name": "std.path.extension",
@@ -1859,6 +1958,17 @@
       "kind": "function",
       "name": "std.path.name",
       "signature": "name(_ arg1: String) -> String",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.path.PathError"
+      ],
+      "forbids": [],
+      "kind": "function",
+      "name": "std.path.normalize",
+      "signature": "normalize(_ arg1: String) -> String",
       "uses": []
     },
     {
@@ -2111,6 +2221,32 @@
         "HeapAlloc"
       ],
       "kind": "function",
+      "name": "std.text.parse_decimal",
+      "signature": "parse_decimal(_ arg1: String) -> Decimal",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.text.parse_float",
+      "signature": "parse_float(_ arg1: String) -> Float",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "std.text.TextError"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
       "name": "std.text.parse_int",
       "signature": "parse_int(_ arg1: String) -> Int",
       "uses": []
@@ -2260,6 +2396,104 @@
     {
       "constraints": [],
       "fails": [
+        "Overflow"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.time.add_days",
+      "signature": "add_days(_ millis: Int, _ days: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.time.day",
+      "signature": "day(_ millis: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "Bounds"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.time.days_in_month",
+      "signature": "days_in_month(year: Int, month: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "Bounds",
+        "Overflow"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.time.from_date",
+      "signature": "from_date(year: Int, month: Int, day: Int, millis_of_day: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
+        "Bounds",
+        "Overflow"
+      ],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.time.from_unix_days",
+      "signature": "from_unix_days(_ days: Int, millis_of_day: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.time.leap_year?",
+      "signature": "leap_year?(_ year: Int) -> Bool",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.time.millis_of_day",
+      "signature": "millis_of_day(_ millis: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.time.month",
+      "signature": "month(_ millis: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [
         "std.time.ClockError"
       ],
       "forbids": [
@@ -2314,6 +2548,17 @@
       "kind": "function",
       "name": "std.time.weekday",
       "signature": "weekday(_ millis: Int) -> Int",
+      "uses": []
+    },
+    {
+      "constraints": [],
+      "fails": [],
+      "forbids": [
+        "HeapAlloc"
+      ],
+      "kind": "function",
+      "name": "std.time.year",
+      "signature": "year(_ millis: Int) -> Int",
       "uses": []
     }
   ],

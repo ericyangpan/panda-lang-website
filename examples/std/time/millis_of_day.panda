@@ -1,0 +1,7 @@
+use std.time
+
+fn main()
+  uses Console
+
+  do print(time.millis_of_day(-1))
+  do print(time.millis_of_day(0))

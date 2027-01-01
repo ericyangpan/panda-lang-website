@@ -1,0 +1,17 @@
+use std.collections
+
+type Event
+  minute: Int
+  name: String
+
+extend type Event as collections.Ordered
+  fn before?(_ left: Event, _ right: Event)
+    left.minute < right.minute
+
+fn main()
+  uses Console
+
+  let local = [Event(minute: 2, name: "save"), Event(minute: 4, name: "close")]
+  let remote = [Event(minute: 1, name: "open"), Event(minute: 2, name: "sync")]
+  for event in collections.merge_sorted(local, remote)
+    do print(event.name)

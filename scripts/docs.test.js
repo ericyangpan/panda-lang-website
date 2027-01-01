@@ -157,12 +157,22 @@ test('code blocks identify the right files in both languages', () => {
 
 test('each catalog symbol and example is published in both languages', () => {
   const catalog = JSON.parse(read('/capabilities.json'))
+  const summaries = JSON.parse(readFileSync('docs/symbols.json', 'utf8'))
+  const names = catalog.symbols.map((symbol) => symbol.name).sort()
   for (const root of ['/docs/', '/zh/docs/']) {
     const local = paths.filter((path) => inEdition(path, root))
     const symbols = local.flatMap((path) =>
       [...read(path + 'index.md').matchAll(/^### (.+)$/gm)].map((m) => m[1]),
     )
-    assert.deepEqual(symbols.sort(), catalog.symbols.map((s) => s.name).sort())
+    assert.deepEqual(symbols.sort(), names)
+    const locale = root === '/docs/' ? 'en' : 'zh'
+    const results = JSON.parse(read(root + 'search.json')).filter((entry) =>
+      entry.href.includes('#api-'),
+    )
+    // Include the full receiver name so the two JSON path methods stay distinct.
+    assert.deepEqual(results.map((entry) => entry.title).sort(), names)
+    for (const { title, text } of results)
+      assert.ok(text.includes(summaries[title][locale]), locale + ' ' + title)
     const programs = local.flatMap((path) =>
       [...pages.get(path).matchAll(/data-program="(\w+)"/g)].map((m) => m[1]),
     )

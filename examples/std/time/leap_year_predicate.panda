@@ -1,0 +1,7 @@
+use std.time
+
+fn main()
+  uses Console
+
+  do print(time.leap_year?(1900))
+  do print(time.leap_year?(2000))

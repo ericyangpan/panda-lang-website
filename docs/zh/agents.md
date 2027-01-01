@@ -16,6 +16,8 @@
 
 `Array.get` 是查询键。接收者为 `Array[T]`，调用写作 `items.get(index)`。返回类型 `Option[T]` 要求处理缺失情况。`additionalForms` 给出了特化接收者和其他参数形式。
 
+查询 `problem.path()` 时，接收者决定查询键。用 `std.json.DecodeError` 查找[解码错误路径](/zh/std/json/#api-std.json.DecodeError.path)，用 `std.json.EncodeError` 查找[编码错误路径](/zh/std/json/#api-std.json.EncodeError.path)。
+
 目录收录标准导入和部分内置符号。项目声明和运行时授权需要分别检查。
 
 ## 评估修改范围 {#inspect}

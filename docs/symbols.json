@@ -399,6 +399,18 @@
     "en": "Find the first possible insertion index before equal items in a sorted array.",
     "zh": "在已排序数组中查找插入位置。存在相等元素时，返回第一个相等元素的索引。"
   },
+  "std.collections.max_index": {
+    "en": "Return the first index of the greatest item, or None for an empty array.",
+    "zh": "返回最大元素首次出现的索引。空数组返回 None。"
+  },
+  "std.collections.merge_sorted": {
+    "en": "Merge two sorted arrays in order. Keep all ties, taking items from the left array first.",
+    "zh": "合并两个有序数组。并列项全部保留，左侧数组的排在前面。"
+  },
+  "std.collections.min_index": {
+    "en": "Return the first index of the least item, or None for an empty array.",
+    "zh": "返回最小元素首次出现的索引。空数组返回 None。"
+  },
   "std.collections.sorted": {
     "en": "Return an ordered copy.",
     "zh": "返回排序后的副本。"
@@ -495,6 +507,10 @@
     "en": "JSON is invalid or does not fit the requested type.",
     "zh": "JSON 无效或与目标类型不符。"
   },
+  "std.json.DecodeError.path": {
+    "en": "Return the path of the value that failed validation or decoding. The root is $.",
+    "zh": "返回校验或解码失败的值所在的路径。$ 表示根节点。"
+  },
   "std.json.Encodable": {
     "en": "Instance implementation for writing a value as JSON.",
     "zh": "把值写为 JSON 的实例实现。"
@@ -502,6 +518,10 @@
   "std.json.EncodeError": {
     "en": "A value could not be encoded as JSON.",
     "zh": "值无法编码为 JSON。"
+  },
+  "std.json.EncodeError.path": {
+    "en": "Return the path of the value that failed encoding, including any enclosing fields and array indices.",
+    "zh": "返回编码失败的值所在的路径，包括外层字段名和数组索引。"
   },
   "std.json.decode": {
     "en": "Parse one JSON value into the requested type.",
@@ -511,9 +531,17 @@
     "en": "Produce JSON text from an encodable value.",
     "zh": "将可编码的值转换为 JSON 文本。"
   },
+  "std.json.validate": {
+    "en": "Check one JSON document without choosing a target type. A valid document returns Unit.",
+    "zh": "检查一份 JSON 文档，无需指定目标类型。文档有效时返回 Unit。"
+  },
   "std.math.abs": {
     "en": "Compute the magnitude. Int.min causes overflow.",
     "zh": "取绝对值，Int.min 会溢出。"
+  },
+  "std.math.ceil_div": {
+    "en": "Round a signed quotient toward positive infinity, counting a partial page as a full page.",
+    "zh": "将有符号整数的商向上取整。计算页数时，未满一页也算一页。"
   },
   "std.math.clamp": {
     "en": "Limit a value to an inclusive interval. Reversed bounds fail with Bounds.",
@@ -563,6 +591,10 @@
     "en": "Multiply in order, starting at one.",
     "zh": "从一开始按顺序相乘。"
   },
+  "std.math.round_div_even": {
+    "en": "Round a signed quotient to the nearest integer, choosing the even integer on a tie.",
+    "zh": "把有符号整数的商舍入到最近的整数，恰好居中时取偶数。"
+  },
   "std.math.sign": {
     "en": "Return −1, 0 or 1 according to the sign.",
     "zh": "按正负和零返回 −1、0 或 1。"
@@ -587,6 +619,10 @@
     "en": "A path operation failed.",
     "zh": "路径操作失败。"
   },
+  "std.path.absolute?": {
+    "en": "Check for a leading separator or a drive letter followed by a colon and a separator. This only checks the prefix.",
+    "zh": "判断路径是否以分隔符或盘符、冒号和分隔符开头。只检查前缀。"
+  },
   "std.path.extension": {
     "en": "Return the part after the last extension separator.",
     "zh": "返回末尾扩展名分隔符之后的部分。"
@@ -598,6 +634,10 @@
   "std.path.name": {
     "en": "Read the last path component.",
     "zh": "读取最后一个路径分量。"
+  },
+  "std.path.normalize": {
+    "en": "Use forward slashes, remove redundant separators and resolve dot components without consulting the filesystem.",
+    "zh": "统一使用正斜杠，合并多余的分隔符并化简点路径分量。整个过程不访问文件系统。"
   },
   "std.path.parent": {
     "en": "Read the parent prefix.",
@@ -691,6 +731,14 @@
     "en": "Convert ASCII letters to lowercase.",
     "zh": "把 ASCII 字母转为小写。"
   },
+  "std.text.parse_decimal": {
+    "en": "Parse an exact Decimal. Overflow and loss of precision both fail.",
+    "zh": "精确解析 Decimal。数值溢出或精度损失都会导致解析失败。"
+  },
+  "std.text.parse_float": {
+    "en": "Parse a finite binary64 Float. Round to the nearest value, breaking ties toward even.",
+    "zh": "解析为有限的双精度浮点数。舍入到最近值，恰好居中时取尾数为偶数的值。"
+  },
   "std.text.parse_int": {
     "en": "Read decimal digits with an optional sign and no spaces.",
     "zh": "解析可带正负号、无空格的十进制数字。"
@@ -751,6 +799,38 @@
     "en": "The clock is unavailable or the timestamp is invalid.",
     "zh": "时钟不可用或时间戳无效。"
   },
+  "std.time.add_days": {
+    "en": "Shift a Unix millisecond timestamp by a signed number of UTC days, keeping the time of day.",
+    "zh": "将 Unix 毫秒时间戳向前或向后移动指定的 UTC 天数，保留当天的时刻。"
+  },
+  "std.time.day": {
+    "en": "Read the day of the month in UTC, from 1 to 31.",
+    "zh": "读取 UTC 日期是当月的第几天，范围为 1 到 31。"
+  },
+  "std.time.days_in_month": {
+    "en": "Count the days in a Gregorian month. Months outside 1 through 12 fail with Bounds.",
+    "zh": "返回公历中指定年月的天数。月份超出 1 到 12 的范围会引发 Bounds。"
+  },
+  "std.time.from_date": {
+    "en": "Convert a UTC date and milliseconds since midnight to Unix milliseconds. Invalid dates and offsets fail with Bounds.",
+    "zh": "将 UTC 日期和从当天零点起算的毫秒数转换为 Unix 毫秒时间戳。日期或偏移量无效会引发 Bounds。"
+  },
+  "std.time.from_unix_days": {
+    "en": "Convert a UTC day number and milliseconds since midnight to Unix milliseconds. Day zero is 1970-01-01.",
+    "zh": "将 UTC 天数和从当天零点起算的毫秒数转换为 Unix 毫秒时间戳。第 0 天是 1970 年 1 月 1 日。"
+  },
+  "std.time.leap_year?": {
+    "en": "Check whether a Gregorian year includes February 29.",
+    "zh": "判断指定公历年份是否有 2 月 29 日。"
+  },
+  "std.time.millis_of_day": {
+    "en": "Read the milliseconds since midnight UTC, from 0 through 86,399,999.",
+    "zh": "读取从当天 UTC 零点起算的毫秒数，范围为 0 到 86,399,999。"
+  },
+  "std.time.month": {
+    "en": "Read the month in UTC, from 1 for January through 12 for December.",
+    "zh": "读取 UTC 月份，从 1 月到 12 月。"
+  },
   "std.time.parse_utc": {
     "en": "Parse a UTC timestamp in the exact format emitted by utc.",
     "zh": "按 utc 输出的精确格式解析 UTC 时间戳。"
@@ -770,5 +850,9 @@
   "std.time.weekday": {
     "en": "Get the ISO weekday of a UTC date from Unix milliseconds. Monday is 1 and Sunday is 7.",
     "zh": "根据 Unix 毫秒数得到 UTC 日期对应的 ISO 星期序号。星期一为 1，星期日为 7。"
+  },
+  "std.time.year": {
+    "en": "Read the signed Gregorian year in UTC from Unix milliseconds.",
+    "zh": "根据 Unix 毫秒时间戳读取 UTC 日期的公历年份。年份可为负。"
   }
 }

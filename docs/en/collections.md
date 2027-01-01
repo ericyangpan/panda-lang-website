@@ -46,4 +46,6 @@ A view retains read access to its source through the last use.
 
 Use `unique?` to check for repeated keys and `duplicates` to list them in order of first appearance. For an array sorted by `T.before?`, `lower_bound` and `upper_bound` delimit the range of equal items. Neither search checks that the input is sorted.
 
+Use `min_index` or `max_index` to find a position in one pass, even in an unsorted array. Both follow `T.before?` and count from zero. If you already have two sorted arrays, `merge_sorted` combines them in one pass without checking the order. A tie keeps the original order within each array and puts the left array’s items first.
+
 {{api:std.collections}}

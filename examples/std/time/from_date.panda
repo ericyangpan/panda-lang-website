@@ -1,0 +1,8 @@
+use std.time
+
+fn main()
+  fails Bounds, Overflow, time.ClockError
+  uses Console
+
+  let noon = try time.from_date(year: 2024, month: 2, day: 29, millis_of_day: 43200000)
+  do print(try time.utc(noon))

@@ -16,6 +16,8 @@ If a local query is unavailable, report which capabilities remain unverified. Ne
 
 `Array.get` is a query key. The receiver is `Array[T]` and the call is `items.get(index)`. The return type `Option[T]` requires handling absence. Read `additionalForms` for specialized receivers and alternate argument lists.
 
+For `problem.path()`, the receiver determines the query key. Look up [the decoding method](/std/json/#api-std.json.DecodeError.path) on `std.json.DecodeError` and [the encoding method](/std/json/#api-std.json.EncodeError.path) on `std.json.EncodeError`.
+
 The catalog covers standard imports and selected built-ins. Check project declarations and runtime permissions separately.
 
 ## Trace an edit {#inspect}

@@ -59,6 +59,7 @@ const constraints = {
   'positive distances rotate left, negative distances rotate right':
     '正数向左轮换，负数向右轮换',
   'items sorted by T.before?': 'items 须按 T.before? 指定的顺序排列',
+  'both inputs sorted by T.before?': '两个输入数组都须按 T.before? 指定的顺序排列',
   '0 <= index <= length()': '0 <= index <= length()',
   '0 <= index < length()': '0 <= index < length()',
   '0 <= length <= length()': '0 <= length <= length()',

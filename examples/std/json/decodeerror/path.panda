@@ -1,0 +1,8 @@
+use std.json
+
+fn main()
+  uses Console
+
+  match json.decode[Array[Int]]("[9, null, 4]")
+    Ok(values) -> do print(values.length())
+    Err(problem) -> do print(problem.path())

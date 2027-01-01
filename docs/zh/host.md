@@ -30,6 +30,8 @@
 
 格式化、解析和日历计算都使用传入的时间戳。只有 `unix_millis` 读取当前时钟。`unix_days` 和 `weekday` 均按 UTC 计算。
 
+用 `unix_days` 和 `millis_of_day` 拆分时间戳，再用 `from_unix_days` 还原。Unix 纪元前一毫秒属于第 −1 天，当天偏移量为 86,399,999 毫秒。已知年月日时可直接调用 `from_date`。两种构造方式都接受 0 到 86,399,999 的毫秒偏移量，结果超出 `Int` 范围时报告 `Overflow`。
+
 {{api:Clock,std.time}}
 
 ## HTTP 与网络 {#network}

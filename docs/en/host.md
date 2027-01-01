@@ -30,6 +30,8 @@ Use separate grants for reading, listing and creating files.
 
 Formatting, parsing and calendar calculations use the timestamp you provide. Only `unix_millis` reads the clock. `unix_days` and `weekday` both use UTC.
 
+Split a timestamp with `unix_days` and `millis_of_day`, then use `from_unix_days` to recover it. One millisecond before the epoch belongs to day −1 at offset 86,399,999. To start from a calendar date instead, use `from_date`. Both constructors take an offset from 0 through 86,399,999 and report `Overflow` if the result falls outside `Int`.
+
 {{api:Clock,std.time}}
 
 ## HTTP and networking {#network}

@@ -1,0 +1,9 @@
+use std.text
+
+fn main()
+  fails text.TextError
+  uses Console
+
+  let seconds = try text.parse_float("1.5e-2")
+  do print(seconds)
+  do print(text.parse_float("NaN").err?())

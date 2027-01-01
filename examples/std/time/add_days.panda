@@ -1,0 +1,9 @@
+use std.time
+
+fn main()
+  fails Overflow, time.ClockError
+  uses Console
+
+  let start = try time.parse_utc("2024-03-01T09:30:00.000Z")
+  let previous = try time.add_days(start, -1)
+  do print(try time.utc(previous))

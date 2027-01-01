@@ -1,0 +1,8 @@
+use std.time
+
+fn main()
+  fails time.ClockError
+  uses Console
+
+  let deadline = try time.parse_utc("2024-02-29T23:59:59.999Z")
+  do print(time.day(deadline))

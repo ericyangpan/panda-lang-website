@@ -1,0 +1,9 @@
+use std.collections
+
+fn main()
+  uses Console
+
+  let scores = [86, 93, 93, 91]
+  match collections.max_index(scores)
+    Some(index) -> do print(index)
+    None -> do print("No scores")

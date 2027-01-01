@@ -1,0 +1,10 @@
+use std.math
+
+fn main()
+  fails DivisionByZero, Overflow
+  uses Console
+
+  let rows = 101
+  let page_size = 25
+  do print(try math.ceil_div(rows, page_size))
+  do print(try math.ceil_div(-5, 2))

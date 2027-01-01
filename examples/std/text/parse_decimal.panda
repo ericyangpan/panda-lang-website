@@ -1,0 +1,9 @@
+use std.text
+
+fn main()
+  fails text.TextError
+  uses Console
+
+  let price = try text.parse_decimal("+0019.9500")
+  do print(price)
+  do print(text.parse_decimal("1e-35").err?())

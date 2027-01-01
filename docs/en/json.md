@@ -6,6 +6,10 @@ Import `std.json`. The type argument to `json.decode` selects the expected shape
 
 `try json.decode[Array[Int]]("[2,3]")` yields the array `[2, 3]`. Include `json.DecodeError` in the caller’s `fails` clause. A bad element keeps its path, so a failure at `$[1]` points to the second item.
 
+If you only need to check a document, use `json.validate`. It rejects duplicate keys and invalid Unicode escapes. A number such as `1e400` can pass validation even though it exceeds the range of a finite `Float`. When you need a typed result, call `json.decode` directly. It already checks the document.
+
+In an `Err(problem)` arm, `problem.path()` identifies the failing part of the value. Use `std.json.DecodeError.path` and `std.json.EncodeError.path` as separate [catalog queries](/docs/agents/#lookup).
+
 ## Derive a record codec {#derive}
 
 Save this program as `src/main.panda` in a fresh package. Decoding fills in the missing port. The program prints `8080` and then the encoded settings.

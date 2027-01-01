@@ -1,0 +1,7 @@
+use std.json
+
+fn main()
+  uses Console
+
+  do print(json.validate("{\"size\":1e400}").ok?())
+  do print(json.validate("{\"id\":1,\"id\":2}").ok?())

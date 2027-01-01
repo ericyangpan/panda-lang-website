@@ -1,7 +1,9 @@
 {
   "lookup": [
     "panda capabilities Array.get --json",
-    "panda capabilities std.text.split --json"
+    "panda capabilities std.text.split --json",
+    "panda capabilities std.json.DecodeError.path --json",
+    "panda capabilities std.json.EncodeError.path --json"
   ],
   "inspect": [
     "panda inspect square --refs --json",

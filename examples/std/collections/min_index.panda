@@ -1,0 +1,14 @@
+use std.collections
+
+fn fastest(_ times: Array[Int])
+  uses Console
+
+  match collections.min_index(times)
+    Some(index) -> do print(index)
+    None -> do print("No times")
+
+fn main()
+  uses Console
+
+  do fastest([43, 39, 41, 39])
+  do fastest([])
