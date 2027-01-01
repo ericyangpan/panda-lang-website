@@ -7,12 +7,16 @@ export function aboutPage(base, zh, version) {
   const title = local('About Panda', '关于 Panda')
   const home = zh ? '/zh/' : '/'
   const description = local(
-    'Panda is a statically typed programming language designed for agents to write and people to read.',
-    'Panda 是一门静态类型编程语言，旨在让人更容易读懂智能体写的代码。',
+    'Panda is a statically typed programming language designed to make code easier for people to read and easier for agents to write correctly.',
+    'Panda 是一门静态类型编程语言，旨在让人更容易读懂代码，也让智能体更容易写对代码。',
+  )
+  const name = local(
+    'Take the P from People and the A from Agents. Keep the word “and” between them and you get Panda.',
+    '取 People（人）的 P 和 Agents（智能体）的 A，保留中间的 and，就拼成了 Panda。',
   )
   const detail = local(
-    'A function signature tells you what a function returns, how it can fail and which capabilities it uses. The compiler checks those declarations against the code.',
-    '读一个函数的签名，就能知道它返回什么、可能遇到哪些错误、需要哪些能力。编译器会检查这些声明是否与代码一致。',
+    'A function signature tells you what the function returns, how it can fail and which capabilities it needs. If an agent writes a call that leaves an error unhandled, the compiler points it out so the agent can fix it.',
+    '只看函数签名，读者就能知道函数返回什么、可能遇到哪些错误、需要哪些能力。如果调用代码漏掉了错误处理，智能体可以根据编译器的提示补上。',
   )
   const links = [
     [github, local('Language and compiler', '语言与编译器'), 'panda-prime/panda'],
@@ -28,7 +32,11 @@ export function aboutPage(base, zh, version) {
         <p>${description}</p>
       </div>
     </div>
-    <p class="about-detail">${detail}</p>
+    <div class="about-detail">
+      <h2>People and Agents</h2>
+      <p>${name}</p>
+      <p>${detail}</p>
+    </div>
     <section id="project">
       <h2>Panda Prime</h2>
       ${links.map(([href, label, note]) => `<a href="${href}">
@@ -37,7 +45,7 @@ export function aboutPage(base, zh, version) {
     </section>
   </main>`
   const md = [
-    '# ' + title, description, detail, '## Panda Prime',
+    '# ' + title, description, '## People and Agents', name, detail, '## Panda Prime',
     ...links.map(([href, label]) => `- [${label}](${href.startsWith('/') ? base + href : href})`),
     `[MIT](${base}/LICENSE.txt)`,
   ].join('\n\n') + '\n'
