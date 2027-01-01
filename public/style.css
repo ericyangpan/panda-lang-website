@@ -313,12 +313,26 @@ summary:hover {
 }
 .art.mesh {
   aspect-ratio: 3 / 2;
-  background: url(/assets/panda-mesh.webp) center / contain no-repeat;
   width: min(61%, 44rem);
   right: -4%;
   transform: translateY(-50%);
 }
-.dark .art.mesh {
+.art.mesh::before,
+.art.mesh::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.art.mesh::before {
+  background: url(/assets/bamboo-mesh.webp) 97% 60% / auto 90% no-repeat;
+}
+.art.mesh::after {
+  background: url(/assets/panda-mesh.webp) center / contain no-repeat;
+}
+.dark .art.mesh::before {
+  filter: brightness(0.78);
+}
+.dark .art.mesh::after {
   background-image: url(/assets/panda-mesh-night.webp);
 }
 .hero h1 svg {
@@ -892,6 +906,8 @@ footer .brand {
     order: -1;
   }
   .art.mesh {
+    position: relative;
+    inset: auto;
     width: min(96%, 24rem);
     transform: none;
   }
