@@ -329,12 +329,12 @@ th {
 }
 .snippet {
   display: block;
-  --rust: #ff9371;
-  --green: #b6df98;
+  --rust: #ff8d7c;
+  --green: var(--bamboo);
   --line: #ffffff24;
-  background: #20221f;
+  background: var(--ink-black);
   border-radius: 0.85rem;
-  color: #f7f6f0;
+  color: var(--paper-white);
   margin: 1.3rem 0;
   font-size: 0.9rem;
   letter-spacing: 0;
@@ -346,7 +346,7 @@ th {
   border-bottom: 1px solid var(--line);
 }
 .code-head > .icon {
-  color: #ff8051;
+  color: #ff8d7c;
 }
 .copy-code {
   padding: 0.5rem;
@@ -358,16 +358,15 @@ th {
   background: #ffffff15;
 }
 .code-head .run {
-  background: #d43e10;
+  background: var(--vermilion);
+  color: var(--ink-black);
   border-radius: 0.42rem;
   padding: 0.47rem 0.95rem;
-  font:
-    620 0.9rem Inter,
-    sans-serif;
+  font: 700 0.9rem var(--sans);
   gap: 0.36rem;
 }
 .run:hover {
-  background: #bd370e;
+  background: #fa6955;
 }
 .snippet pre {
   font-size: 0.95rem;

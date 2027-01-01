@@ -691,6 +691,7 @@ details p {
 }
 .project-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.4rem;
   color: var(--muted);
 }
