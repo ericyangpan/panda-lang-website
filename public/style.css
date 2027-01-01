@@ -11,26 +11,31 @@
   font-display: swap;
 }
 :root {
-  --paper: #fbf8ee;
-  --ink: #1c1d19;
+  --vermilion: #E74732;
+  --bamboo: #95CA42;
+  --ink-black: #141511;
+  --paper-white: #FFF9EB;
+  --paper: var(--paper-white);
+  --ink: var(--ink-black);
   --body: #40413b;
   --muted: #686960;
   --line: #dfded4;
-  --accent: #eb5326;
-  --mono: Jet, monospace;
-  --rust: #b73913;
-  --green: #557345;
+  --accent: var(--vermilion);
+  --mono: Menlo, Jet, monospace;
+  --serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  --sans: "Helvetica Neue", Inter, "Hiragino Sans GB", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --rust: #ae2b1b;
+  --green: #476a16;
 }
 :root.dark {
   color-scheme: dark;
-  --paper: #1e211d;
-  --ink: #fff9eb;
+  --paper: var(--ink-black);
+  --ink: var(--paper-white);
   --body: #deddd4;
   --muted: #bfbdaf;
   --line: #44463e;
-  --accent: #ff7746;
-  --rust: #ff956c;
-  --green: #acd697;
+  --rust: #ff8d7c;
+  --green: var(--bamboo);
 }
 * {
   box-sizing: border-box;
@@ -39,10 +44,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font:
-    500 1rem/1.5 Inter,
-    'PingFang SC',
-    sans-serif;
+  font: 500 1rem/1.5 var(--sans);
   letter-spacing: -0.018em;
 }
 a,
@@ -63,7 +65,7 @@ button:disabled {
   opacity: 0.65;
 }
 :focus-visible {
-  outline: 3px solid #e48224;
+  outline: 3px solid var(--rust);
   outline-offset: 3px;
 }
 [hidden] {
@@ -109,18 +111,24 @@ summary {
   gap: 1rem;
 }
 .brand {
-  font-weight: 780;
-  font-size: 1.65rem;
-  letter-spacing: -0.055em;
-  gap: 0.55rem;
+  font-size: 1.55rem;
+  gap: 0.45rem;
+  color: var(--ink);
+  flex: none;
 }
 .brand-mark {
-  flex: none;
-  font: 1.4em/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  letter-spacing: normal;
+  width: 1.45em;
+  height: auto;
+}
+.brand svg {
+  width: 4em;
+  height: auto;
+}
+.brand:hover {
+  color: var(--ink);
 }
 nav {
-  gap: clamp(0.9rem, 5vw - 2.5rem, 2.5rem);
+  gap: clamp(0.9rem, 4vw - 2.25rem, 2rem);
   font-size: 0.95rem;
   font-weight: 550;
 }
@@ -245,7 +253,7 @@ summary:hover {
 #version-list [aria-current] {
   color: var(--rust);
   font-weight: 650;
-  background: var(--active, #eb532616);
+  background: var(--active, #e7473216);
   border-inline-start-color: currentColor;
 }
 @media (forced-colors: active) {
@@ -283,20 +291,16 @@ summary:hover {
 .art {
   position: absolute;
   display: block;
-  width: 60%;
+  width: min(43%, 31rem);
   height: auto;
-  right: -5.5%;
-  top: 0;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 14%,
-    #000 94%,
-    transparent
-  );
+  right: 3%;
+  top: 50%;
+  transform: translateY(-54%);
 }
-.dark .art {
-  content: url(/assets/night.webp);
+.hero h1 svg {
+  display: block;
+  width: min(94%, 28rem);
+  height: auto;
 }
 h1,
 h2,
@@ -346,15 +350,13 @@ h1 span {
 }
 .primary,
 button#run {
-  background: #d43e10;
-  color: white;
-  box-shadow:
-    inset 0 0 0 1px #86381319,
-    0 2px 3px #74311012;
+  background: var(--vermilion);
+  color: var(--ink-black);
+  font-weight: 700;
 }
 .primary:hover,
 button#run:hover {
-  background: #c2370a;
+  background: #fa6955;
 }
 .primary .icon {
   stroke-width: 2.3;
@@ -380,7 +382,7 @@ button#run:hover {
   content: '';
   width: 0.52rem;
   height: 0.52rem;
-  background: #6a9454;
+  background: var(--bamboo);
   border-radius: 50%;
   box-shadow: 0 0 0 4px #809e5618;
   margin-inline-start: 0.24rem;
@@ -401,16 +403,16 @@ section#examples {
   container: example / inline-size;
 }
 .editor {
-  background: #20221f;
-  color: #f6f4eb;
+  background: var(--ink-black);
+  color: var(--paper-white);
   border: 1px solid #ffffff12;
   border-radius: 1rem;
   box-shadow:
     0 16px 36px -14px #27241638,
     0 4px 8px #30271009;
   --line: #ffffff19;
-  --green: #b0d994;
-  --rust: #ff9271;
+  --green: var(--bamboo);
+  --rust: #ff8d7c;
 }
 .toolbar {
   padding-inline: 1.55rem 1.1rem;
@@ -427,13 +429,13 @@ section#examples {
   width: 0.73rem;
   height: 0.73rem;
   border-radius: 50%;
-  background: #ff765f;
+  background: var(--vermilion);
 }
 .lights i:nth-child(2) {
-  background: #efbd54;
+  background: var(--paper-white);
 }
 .lights i:nth-child(3) {
-  background: #82bc78;
+  background: var(--bamboo);
 }
 .files {
   align-self: stretch;
@@ -455,7 +457,7 @@ section#examples {
   position: absolute;
   inset: auto 0 -1px;
   height: 2px;
-  background: #ff7240;
+  background: var(--vermilion);
 }
 .files button:hover,
 #copy:hover {
@@ -463,7 +465,7 @@ section#examples {
   background: #ffffff0c;
 }
 .files button[aria-pressed='true'] .icon {
-  color: #ff814e;
+  color: #ff8d7c;
 }
 .files button .icon {
   width: 1.1rem;
@@ -728,10 +730,6 @@ footer .brand {
   .intro {
     width: 48%;
   }
-  .art {
-    right: -4%;
-    width: 57%;
-  }
   .actions a {
     font-size: 0.95rem;
     padding-inline: 1rem;
@@ -781,14 +779,6 @@ footer .brand {
   #faq {
     grid-template-columns: 1fr;
   }
-  .art {
-    top: 50%;
-    transform: translateY(-50%);
-    mask-image:
-      linear-gradient(to right, transparent, #000 14%, #000 94%, transparent),
-      linear-gradient(transparent, #000 7%);
-    mask-composite: intersect;
-  }
   .tools {
     gap: 0.75rem;
   }
@@ -833,7 +823,7 @@ footer .brand {
   .hero {
     display: flex;
     flex-direction: column;
-    padding-block: 2.6rem 1.75rem;
+    padding-block: 1.25rem 2rem;
     gap: 1.75rem;
   }
   .intro {
@@ -858,7 +848,12 @@ footer .brand {
   .art {
     position: static;
     transform: none;
-    width: min(100%, 30rem);
+    width: min(53%, 14rem);
+    order: -1;
+  }
+  .hero h1 svg {
+    width: min(80%, 21rem);
+    margin: auto;
   }
   #guide,
   #faq {

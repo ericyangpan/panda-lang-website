@@ -1,16 +1,14 @@
 .documentation {
-  --paper: #fdfbf5;
-  --tint: #f2efe6;
-  --active: #fce9de;
+  --tint: #f5efdf;
+  --active: #f9e3d7;
   --bar: 4.5rem;
   --gutter: clamp(1rem, 4vw, 5rem);
   --aside: 15.5rem;
   --space: clamp(2rem, 4vw, 4rem);
 }
 .dark .documentation {
-  --paper: #1e211d;
-  --tint: #2b2e28;
-  --active: #452c20;
+  --tint: #22231e;
+  --active: #452720;
 }
 .skip {
   position: fixed;

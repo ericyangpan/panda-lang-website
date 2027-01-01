@@ -1,3 +1,4 @@
+import { brand, icons, illustration, wordmark } from './brand.js'
 import { writeArchiveReceipt } from './archives.js'
 import { catalog, program } from './examples.js'
 import { copyFileSync, cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -11,8 +12,6 @@ import { icon } from './icons.js'
 const base = 'https://dotpanda.dev'
 const sections = ['overview', 'examples', 'guide', 'faq']
 const programs = ['hello', 'square', 'loop']
-
-const brand = `<a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">🐼</span>Panda</a>`
 
 function render(t, zh) {
   const lang = zh ? 'zh-Hans' : 'en'
@@ -29,9 +28,9 @@ function render(t, zh) {
 <link rel="alternate" hreflang="zh-Hans" href="${base}/zh/">
 <meta property="og:title" content="${t.title}">
 <meta property="og:description" content="${t.intro}">
-<meta property="og:image" content="${base}/assets/panda.webp">
+<meta property="og:image" content="${base}/assets/brand/panda-1024.png">
 <meta property="og:url" content="${base}${link}">
-<link rel="icon" type="image/svg+xml" href="/assets/panda-emoji.svg">
+${icons}
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/app.js">
 <link rel="modulepreload" href="/runtime.js">
@@ -42,7 +41,7 @@ function render(t, zh) {
 <body id="overview">
 <header>
   <div class="wrap bar">
-    ${brand}
+    ${brand('#overview')}
     <nav id="navigation">${sections.map((id, i) => `<a href="#${id}">${t.nav[i]}</a>`).join('')}<a href="${link}docs/">${zh ? '开发文档' : 'Docs'}</a><a href="${link}std/">${zh ? '标准库' : 'Standard library'}</a></nav>
     <div class="tools">
       ${versionChooser(catalog.compiler, link, zh)}
@@ -55,7 +54,7 @@ function render(t, zh) {
 <main>
   <section class="hero wrap">
     <div class="intro">
-      <h1>Panda<span>.</span></h1>
+      <h1 aria-label="Panda">${wordmark}</h1>
       <p>${t.intro}</p>
       <div class="actions">
         <a class="primary" href="#examples">${t.try} ${icon('arrow')}</a>
@@ -63,7 +62,7 @@ function render(t, zh) {
       </div>
       <div class="version"><span>v${catalog.compiler}</span> ${t.status}</div>
     </div>
-    <img class="art" width="1536" height="1024" src="/assets/panda.webp" fetchpriority="high" alt="">
+    ${illustration}
   </section>
 
   <section id="examples" class="wrap" aria-label="${t.nav[1]}">
@@ -114,7 +113,7 @@ function render(t, zh) {
   </section>
 </main>
 <footer class="wrap">
-  ${brand}
+  ${brand('#overview')}
   <div class="project-links">
     <a href="${github}">GitHub</a>
     <a href="/LICENSE.txt" rel="license">${zh ? 'MIT 许可证' : 'MIT License'}</a>

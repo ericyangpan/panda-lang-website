@@ -1,0 +1,9 @@
+:root {
+  --vermilion: #E74732;
+  --bamboo: #95CA42;
+  --ink: #141511;
+  --paper: #FFF9EB;
+  --panda-display-zh: "Songti SC", "Noto Serif CJK SC", serif;
+  --panda-sans: "Helvetica Neue", Helvetica, Arial, "Hiragino Sans GB", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --panda-mono: Menlo, "SFMono-Regular", Consolas, monospace;
+}
