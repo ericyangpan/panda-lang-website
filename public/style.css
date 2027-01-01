@@ -11,7 +11,9 @@
   font-display: swap;
 }
 :root {
-  --vermilion: #E74732;
+  --vermilion: #CA3623;
+  --action: var(--vermilion);
+  --action-hover: #BA3020;
   --bamboo: #95CA42;
   --ink-black: #141511;
   --paper-white: #FFF9EB;
@@ -112,7 +114,7 @@ summary {
 }
 .brand {
   font-size: 1.55rem;
-  gap: 0.45rem;
+  gap: 0.4em;
   color: var(--ink);
   flex: none;
 }
@@ -121,7 +123,7 @@ summary {
   height: auto;
 }
 .brand svg {
-  width: 4em;
+  width: 3.68em;
   height: auto;
 }
 .brand:hover {
@@ -253,7 +255,7 @@ summary:hover {
 #version-list [aria-current] {
   color: var(--rust);
   font-weight: 650;
-  background: var(--active, #e7473216);
+  background: var(--active, color-mix(in srgb, var(--vermilion) 9%, transparent));
   border-inline-start-color: currentColor;
 }
 @media (forced-colors: active) {
@@ -296,6 +298,16 @@ summary:hover {
   right: 3%;
   top: 50%;
   transform: translateY(-54%);
+}
+.art.mesh {
+  aspect-ratio: 3 / 2;
+  background: url(/assets/panda-mesh.webp) center / contain no-repeat;
+  width: min(61%, 44rem);
+  right: -4%;
+  transform: translateY(-50%);
+}
+.dark .art.mesh {
+  background-image: url(/assets/panda-mesh-night.webp);
 }
 .hero h1 svg {
   display: block;
@@ -350,13 +362,13 @@ h1 span {
 }
 .primary,
 button#run {
-  background: var(--vermilion);
-  color: var(--ink-black);
+  background: var(--action);
+  color: var(--paper-white);
   font-weight: 700;
 }
 .primary:hover,
 button#run:hover {
-  background: #fa6955;
+  background: var(--action-hover);
 }
 .primary .icon {
   stroke-width: 2.3;
@@ -851,6 +863,10 @@ footer .brand {
     transform: none;
     width: min(53%, 14rem);
     order: -1;
+  }
+  .art.mesh {
+    width: min(96%, 24rem);
+    transform: none;
   }
   .hero h1 svg {
     width: min(80%, 21rem);

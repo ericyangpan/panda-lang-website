@@ -244,7 +244,8 @@ test('Panda and Bamboo share downloadable marks, colors and versioned design pag
       assert(html.includes('href="/assets/brand/panda.svg"'))
       assert(!html.includes('🐼'))
     }
-    for (const file of ['panda.svg', 'bamboo.svg', 'dotpanda-ink.svg', 'dotpanda-paper.svg',
+    for (const file of ['panda.svg', 'bamboo.svg', 'panda-ink.svg', 'panda-paper.svg',
+      'dotpanda-ink.svg', 'dotpanda-paper.svg',
       'bamboo-ink.svg', 'bamboo-paper.svg', 'panda.css', 'palette.json']) {
       const asset = '/assets/brand/' + file
       assert(page.includes('href="' + asset + '" download'))
@@ -255,5 +256,39 @@ test('Panda and Bamboo share downloadable marks, colors and versioned design pag
       assert(read('/assets/brand/panda.css').includes(hex))
       assert(read('/style.css').includes(hex))
     }
+  }
+})
+
+test('the icon, standalone lettering, and actions use the same vermilion', () => {
+  const { vermilion } = JSON.parse(read('/assets/brand/palette.json'))
+  assert.equal(vermilion, '#CA3623')
+  for (const name of ['panda', 'dotpanda-ink', 'dotpanda-paper']) {
+    const svg = read('/assets/brand/' + name + '.svg')
+    const dot = svg.match(/<circle [^>]*fill="([^"]+)"/)
+    assert.equal(dot?.[1], vermilion, name)
+  }
+  for (const file of ['/style.css', '/assets/brand/panda.css'])
+    assert(read(file).includes('--vermilion: ' + vermilion + ';'))
+  assert(read('/style.css').includes('--action: var(--vermilion);'))
+})
+
+test('only standalone Panda lettering includes the vermilion dot', () => {
+  assert.equal(read('/assets/brand/panda.svg').match(/<circle /g)?.length, 1)
+  for (const [path, html] of pages) {
+    const brands = [...html.matchAll(/<a class="brand"[^>]*>(.*?)<\/a>/g)]
+    assert(brands.length, path)
+    for (const [, pair] of brands) {
+      assert(pair.includes('class="brand-mark"'), path)
+      assert(pair.includes('viewBox="32 0 368 99"'), path)
+      assert(!pair.includes('<circle '), path)
+    }
+  }
+  for (const home of ['/', '/zh/']) {
+    assert.match(pages.get(home), /<h1 [^>]*><svg [^>]*><title>\.Panda<\/title><circle /)
+    assert(pages.get(home + 'design/').includes('src="/assets/brand/panda-ink.svg"'))
+  }
+  for (const tone of ['ink', 'paper']) {
+    assert(!read('/assets/brand/panda-' + tone + '.svg').includes('<circle '))
+    assert(read('/assets/brand/dotpanda-' + tone + '.svg').includes('<circle '))
   }
 })

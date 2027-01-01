@@ -358,15 +358,15 @@ th {
   background: #ffffff15;
 }
 .code-head .run {
-  background: var(--vermilion);
-  color: var(--ink-black);
+  background: var(--action);
+  color: var(--paper-white);
   border-radius: 0.42rem;
   padding: 0.47rem 0.95rem;
   font: 700 0.9rem var(--sans);
   gap: 0.36rem;
 }
 .run:hover {
-  background: #fa6955;
+  background: var(--action-hover);
 }
 .snippet pre {
   font-size: 0.95rem;
