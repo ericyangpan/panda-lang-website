@@ -1,4 +1,4 @@
-import { brand, icons, illustration, wordmark } from './brand.js'
+import { brand, icons, wordmark } from './brand.js'
 import { writeArchiveReceipt } from './archives.js'
 import { catalog, program } from './examples.js'
 import { copyFileSync, cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -62,7 +62,7 @@ ${icons}
       </div>
       <div class="version"><span>v${catalog.compiler}</span> ${t.status}</div>
     </div>
-    ${illustration}
+    <div class="art mesh" role="img" aria-label="${zh ? '一只在笔记本上写代码的熊猫，右半身由毛发渐变为多边形切面和三维线框。' : 'A panda coding on a laptop, its fur giving way to facets and a 3D wireframe on the right.'}"></div>
   </section>
 
   <section id="examples" class="wrap" aria-label="${t.nav[1]}">

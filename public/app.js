@@ -109,7 +109,7 @@ setupNavigation({
     for (const selector of ['nav', '.intro', '#guide', 'footer']) {
       find(selector).replaceWith(next.querySelector(selector))
     }
-    for (const selector of ['#menu', '#examples', '.files', '#copy']) {
+    for (const selector of ['#menu', '#examples', '.files', '#copy', '.mesh']) {
       find(selector).ariaLabel = next.querySelector(selector).ariaLabel
     }
     const translated = next.querySelector('#copy')
