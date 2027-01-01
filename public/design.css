@@ -141,7 +141,10 @@ h2 small, .downloads a {
 .swatches div {
   padding: clamp(1rem, 2.8vw, 2.5rem);
 }
-.color-vermilion { background: var(--vermilion); }
+.color-vermilion {
+  background: var(--vermilion);
+  color: var(--paper-white);
+}
 .color-bamboo { background: var(--bamboo); }
 .color-ink {
   background: var(--ink-black);

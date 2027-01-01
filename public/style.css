@@ -11,8 +11,8 @@
   font-display: swap;
 }
 :root {
-  --vermilion: #E74732;
-  --action: #CA3623;
+  --vermilion: #CA3623;
+  --action: var(--vermilion);
   --action-hover: #BA3020;
   --bamboo: #95CA42;
   --ink-black: #141511;
@@ -255,7 +255,7 @@ summary:hover {
 #version-list [aria-current] {
   color: var(--rust);
   font-weight: 650;
-  background: var(--active, #e7473216);
+  background: var(--active, color-mix(in srgb, var(--vermilion) 9%, transparent));
   border-inline-start-color: currentColor;
 }
 @media (forced-colors: active) {

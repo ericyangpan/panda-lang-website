@@ -259,6 +259,19 @@ test('Panda and Bamboo share downloadable marks, colors and versioned design pag
   }
 })
 
+test('the icon, standalone lettering, and actions use the same vermilion', () => {
+  const { vermilion } = JSON.parse(read('/assets/brand/palette.json'))
+  assert.equal(vermilion, '#CA3623')
+  for (const name of ['panda', 'dotpanda-ink', 'dotpanda-paper']) {
+    const svg = read('/assets/brand/' + name + '.svg')
+    const dot = svg.match(/<circle [^>]*fill="([^"]+)"/)
+    assert.equal(dot?.[1], vermilion, name)
+  }
+  for (const file of ['/style.css', '/assets/brand/panda.css'])
+    assert(read(file).includes('--vermilion: ' + vermilion + ';'))
+  assert(read('/style.css').includes('--action: var(--vermilion);'))
+})
+
 test('only standalone Panda lettering includes the vermilion dot', () => {
   assert.equal(read('/assets/brand/panda.svg').match(/<circle /g)?.length, 1)
   for (const [path, html] of pages) {
