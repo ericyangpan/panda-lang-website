@@ -24,14 +24,9 @@ test('the download, checksum and terminal installer pin the same signed package'
   assert.ok(!script.includes('/downloads/'))
 })
 
-test('legacy package and digest URLs always redirect to their original release', () => {
-  const rules = read('_redirects').trim().split('\n')
-  for (const suffix of ['', '.sha256']) {
-    const file = 'Panda-0.25.3-macOS-arm64.pkg' + suffix
-    const from = '/downloads/0.25.3/' + file
-    assert.deepEqual(rules.filter(line => line.startsWith(from + ' ')),
-      [`${from} ${releases}/download/v0.25.3/${file} 308`])
-  }
+test('the site leaves retired installer URLs unserved', () => {
+  assert.doesNotMatch(read('_redirects'), /^\/downloads\//m)
+  assert.ok(!readdirSync('dist').includes('downloads'))
 })
 
 test('the English and Chinese pages offer the same macOS installer outside archived editions', () => {

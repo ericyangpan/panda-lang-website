@@ -110,7 +110,7 @@ The installation script verifies the SHA-256 digest, Developer ID Installer team
 curl -fsSL https://dotpanda.dev/install.sh | sh -s -- --verify-only
 ```
 
-[Panda Releases](https://github.com/panda-prime/panda/releases) hosts the package and its SHA-256 file. The homepage version links to the release notes. The download button and script use the same versioned asset. After publishing a release, verify the asset and record its version, byte count, signing team and digest in `release/macos/release.json`. Website builds use that manifest and the installer template without downloading or bundling the package. The original 0.25.3 URLs permanently redirect to their corresponding release assets.
+[Panda Releases](https://github.com/panda-prime/panda/releases) hosts the package and its SHA-256 file. The homepage version links to the release notes. The download button and script use the same versioned asset. After publishing a release, verify the asset and record its version, byte count, signing team and digest in `release/macos/release.json`. Website builds use that manifest and the installer template without downloading or bundling the package.
 
 ### Compiler releases
 

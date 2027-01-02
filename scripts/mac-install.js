@@ -8,10 +8,6 @@ const read = (file) => readFileSync(source(file), 'utf8')
 const command = 'curl -fsSL https://dotpanda.dev/install.sh | sh'
 
 const releases = 'https://github.com/panda-prime/panda/releases'
-const asset = (v) => `${releases}/download/v${v}/Panda-${v}-macOS-arm64.pkg`
-
-// Keep original URLs pinned even when the advertised version changes.
-const legacy = '/downloads/0.25.3/Panda-0.25.3-macOS-arm64.pkg'
 
 export function macInstaller(root) {
   const { version, team, sha256, bytes } = JSON.parse(read('release.json'))
@@ -19,11 +15,8 @@ export function macInstaller(root) {
   assert.match(team, /^[A-Z0-9]{10}$/)
   assert.match(sha256, /^[a-f0-9]{64}$/)
   assert.ok(Number.isSafeInteger(bytes) && bytes > 0)
-  const path = asset(version)
+  const path = `${releases}/download/v${version}/Panda-${version}-macOS-arm64.pkg`
   const release = `${releases}/tag/v${version}`
-  for (const suffix of ['', '.sha256']) {
-    appendFileSync(join(root, '_redirects'), `${legacy}${suffix} ${asset('0.25.3')}${suffix} 308\n`)
-  }
   const script = read('install.sh.in')
     .replaceAll('@VERSION@', version)
     .replaceAll('@TEAM@', team)

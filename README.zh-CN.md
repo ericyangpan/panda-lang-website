@@ -114,7 +114,7 @@ curl -fsSL https://dotpanda.dev/install.sh | sh
 curl -fsSL https://dotpanda.dev/install.sh | sh -s -- --verify-only
 ```
 
-发布新版本后，核对 GitHub 上的安装包和 SHA-256 文件，在 `release/macos/release.json` 中记录版本号、字节数、签名团队和摘要。官网根据清单与脚本模板生成安装入口，构建时无需下载安装包。原有的 0.25.3 下载地址永久跳转到对应的发布附件。
+发布新版本后，核对 GitHub 上的安装包和 SHA-256 文件，在 `release/macos/release.json` 中记录版本号、字节数、签名团队和摘要。官网根据清单与脚本模板生成安装入口，构建时无需下载安装包。
 
 ### 发布编译器
 
