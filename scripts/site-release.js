@@ -6,8 +6,8 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, relative, resolve } from 'node:path'
-import { preserveArchives } from './archives.js'
-import { sourceDigest } from './edition-upgrade.js'
+import { earlierEdition, preserveArchives } from './archives.js'
+import { publishedDigest, sourceDigest } from './edition-upgrade.js'
 import { checkBundle } from './bundle.js'
 import { evidence } from './verification.js'
 import { checkCompatibility } from './installer-compatibility.js'
@@ -19,7 +19,7 @@ const sha = /^[a-f0-9]{40}$/
 const npm = (cwd, ...args) =>
   execFileSync(process.execPath, [process.env.npm_execpath, ...args], { cwd, stdio: 'inherit' })
 
-export function checkBaseline(release, archives, verified, current, files) {
+export function checkBaseline(release, verified, current, files) {
   assert.equal(release.format, 1)
   assert.equal(release.verificationScope, 'cross-platform')
   assert.equal(release.compilerVersion, current.compiler, 'Compiler version changed')
@@ -27,11 +27,29 @@ export function checkBaseline(release, archives, verified, current, files) {
   for (const name of ['capabilities.json', 'std/examples.json']) {
     assert.equal(files[name], release.website.entrypointSha256[name], 'Changed ' + name)
   }
+}
+
+// A published preview may be newer than the last joint candidate. Pin the
+// final tree of every retired edition, including independent previews.
+export function checkArchives(release, archives, preview) {
+  const current = release.compilerVersion
   const { editions } = release.website
-  assert(Object.hasOwn(editions, current.compiler))
-  const previous = Object.keys(editions).filter((v) => v !== current.compiler)
-  assert.deepEqual(Object.keys(archives).sort(), previous.sort(), 'Archive set differs from release')
-  for (const revision of Object.values(archives)) assert.match(revision, sha)
+  assert(Object.hasOwn(editions, current), 'Missing release edition')
+  if (current !== preview)
+    assert(Object.hasOwn(archives, current), 'Missing last published release edition')
+  for (const [version, digest] of Object.entries(editions)) {
+    if (version !== current)
+      assert.equal(archives[version]?.sha256, publishedDigest(version, digest), 'Changed release archive ' + version)
+  }
+  for (const [version, pin] of Object.entries(archives)) {
+    assert(earlierEdition(version, preview), 'Invalid archive version ' + version)
+    assert(Object.hasOwn(editions, version) || earlierEdition(current, version),
+      'Unexpected pre-release archive ' + version)
+    assert.deepEqual(Object.keys(pin).sort(), ['sha256', 'website'])
+    assert.match(pin.website, sha)
+    assert.match(pin.sha256, /^[a-f0-9]{64}$/)
+    assert.equal(publishedDigest(version, pin.sha256), pin.sha256, 'Expected published digest for ' + version)
+  }
 }
 
 export function checkProduction(baseline, live) {
@@ -76,6 +94,8 @@ function addArchive(version, revision, digest, validate) {
         'Archived documentation changed for ' + version)
       validate?.(source)
       preserveArchives('dist', [source])
+      assert.equal(json('dist/archive-receipt.json').trees[version], digest,
+        'Published documentation changed for ' + version)
     } finally {
       git('worktree', 'remove', '--force', dir)
     }
@@ -105,7 +125,7 @@ function clean() {
   return git('rev-parse', 'HEAD')
 }
 
-export function updatedPreview(report, revision, current, files, releaseEdition) {
+export function updatedPreview(report, revision, current, files) {
   assert.equal(report.strict, true)
   assert.deepEqual(report.verification, current)
   assert.equal(report.website.revision, revision, 'Run strict verification at this website commit')
@@ -114,9 +134,7 @@ export function updatedPreview(report, revision, current, files, releaseEdition)
     assert.equal(report[key].dirty, false)
     sourceRevisions[key] = report[key].revision
   }
-  assert.match(releaseEdition.website, sha)
-  assert.match(releaseEdition.sha256, /^[a-f0-9]{64}$/)
-  const preview = { compilerVersion: current.compiler, sourceRevisions, entrypointSha256: files, releaseEdition }
+  const preview = { compilerVersion: current.compiler, sourceRevisions, entrypointSha256: files }
   checkPreview(preview, report.verification, current, files)
   return preview
 }
@@ -126,11 +144,13 @@ function pinPreview(path) {
   const report = json(path)
   const current = evidence()
   assert.deepEqual(json('verification.json'), current)
-  assert.notEqual(json('release/ecosystem.json').compilerVersion, current.compiler)
+  const release = json('release/ecosystem.json')
+  assert.notEqual(release.compilerVersion, current.compiler)
+  checkArchives(release, json('release/archives.json'), current.compiler)
   checkCompatibility()
   npm('.', 'run', 'build')
   const file = 'release/preview.json'
-  const preview = updatedPreview(report, revision, current, hashes('dist', catalogs), json(file).releaseEdition)
+  const preview = updatedPreview(report, revision, current, hashes('dist', catalogs))
   assert.equal(clean(), revision)
   writeFileSync(file, JSON.stringify(preview, null, 2) + '\n')
 }
@@ -145,24 +165,23 @@ export function packageSite() {
   assert.match(source, sha)
   const verified = JSON.parse(git('show', source + ':verification.json'))
   const current = evidence()
+  checkArchives(release, archives, current.compiler)
   let preview
   if (current.compiler === release.compilerVersion) {
-    checkBaseline(release, archives, verified, current, hashes('dist'))
+    checkBaseline(release, verified, current, hashes('dist'))
   } else {
-    // Preserve the last published release edition, including independent UI updates.
-    // The tagged preview has its own compiler evidence, never cross-platform status.
     preview = json('release/preview.json')
     const { website } = preview.sourceRevisions
     assert.match(website, sha)
     checkPreview(preview, JSON.parse(git('show', website + ':verification.json')), current, hashes('dist'))
-    const edition = preview.releaseEdition
-    addArchive(release.compilerVersion, edition.website, edition.sha256, dir => {
-      const previous = JSON.parse(git('show', edition.website + ':verification.json'))
-      checkBaseline(release, archives, verified, previous, hashes(dir, ['capabilities.json', 'std/examples.json']))
+  }
+  for (const [version, pin] of Object.entries(archives)) {
+    addArchive(version, pin.website, pin.sha256, dir => {
+      if (version !== release.compilerVersion) return
+      const previous = JSON.parse(git('show', pin.website + ':verification.json'))
+      checkBaseline(release, verified, previous, hashes(dir, ['capabilities.json', 'std/examples.json']))
     })
   }
-  for (const [version, commit] of Object.entries(archives))
-    addArchive(version, commit, release.website.editions[version])
   copyFileSync('release/ecosystem.json', 'dist/ecosystem.json')
   const record = writeSiteRecord('dist', revision, preview)
   assert.equal(clean(), revision, 'Checkout changed during build')

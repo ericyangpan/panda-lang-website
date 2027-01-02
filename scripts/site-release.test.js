@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import {
-  checkBaseline, checkPreview, checkProduction, inventory, previewIdentity, updatedPreview,
+  checkArchives, checkBaseline, checkPreview, checkProduction, inventory, previewIdentity, updatedPreview,
 } from './site-release.js'
 import { checkCompatibility } from './installer-compatibility.js'
 import { siteOptions } from './deploy.js'
@@ -18,9 +18,9 @@ const release = {
   format: 1,
   compilerVersion: inputs.compiler,
   verificationScope: 'cross-platform',
-  website: { editions: { '1.2.0': 'current', '1.1.0': 'previous' }, entrypointSha256: files },
+  website: { editions: { '1.2.0': 'current', '1.1.0': 'f'.repeat(64) }, entrypointSha256: files },
 }
-const archives = { '1.1.0': 'a'.repeat(40) }
+const archives = { '1.1.0': { website: 'a'.repeat(40), sha256: 'f'.repeat(64) } }
 
 test('standalone publishing only accepts the site or a dry run', () => {
   assert.deepEqual(siteOptions([]), { dry: false })
@@ -30,18 +30,29 @@ test('standalone publishing only accepts the site or a dry run', () => {
 })
 
 test('site edits can ship without changing the verified compiler inputs', () => {
-  checkBaseline(release, archives, inputs, structuredClone(inputs), { ...files, 'llms.txt': 'updated' })
+  checkBaseline(release, inputs, structuredClone(inputs), { ...files, 'llms.txt': 'updated' })
   for (const key of Object.keys(inputs.sha256)) {
     const changed = structuredClone(inputs)
     changed.sha256[key] = 'updated'
-    assert.throws(() => checkBaseline(release, archives, inputs, changed, files))
+    assert.throws(() => checkBaseline(release, inputs, changed, files))
   }
   for (const file of Object.keys(files))
-    assert.throws(() => checkBaseline(release, archives, inputs, inputs, { ...files, [file]: 'new' }))
+    assert.throws(() => checkBaseline(release, inputs, inputs, { ...files, [file]: 'new' }))
   for (const change of [{ compilerVersion: '1.3.0' }, { verificationScope: 'local' }])
-    assert.throws(() => checkBaseline({ ...release, ...change }, archives, inputs, inputs, files))
-  for (const invalid of [{}, { '1.1.0': 'main' }, { ...archives, '1.0.0': 'b'.repeat(40) }])
-    assert.throws(() => checkBaseline(release, invalid, inputs, inputs, files))
+    assert.throws(() => checkBaseline({ ...release, ...change }, inputs, inputs, files))
+})
+
+test('release archives and former independent previews keep their final published trees', () => {
+  checkArchives(release, archives, '1.2.0')
+  const last = { website: 'b'.repeat(40), sha256: 'd'.repeat(64) }
+  const history = { ...archives, '1.2.0': last, '1.2.1': { ...last, website: 'c'.repeat(40) } }
+  checkArchives(release, history, '1.3.0')
+  for (const invalid of [
+    archives, { '1.2.0': last }, { ...history, '1.1.0': last },
+    { ...history, '1.3.0': last }, { ...history, '1.0.0': last },
+    { ...history, '1.2.1': { ...last, website: 'main' } },
+    { ...history, '1.2.1': { ...last, sha256: 'unverified' } },
+  ]) assert.throws(() => checkArchives(release, invalid, '1.3.0'))
 })
 
 test('stale website checkouts cannot replace a newer compiler release', () => {
@@ -104,12 +115,11 @@ test('a preview binds a clean strict receipt to the current content commit', () 
   const report = { strict: true, verification: inputs }
   for (const [name, revision] of Object.entries(sourceRevisions))
     report[name] = { revision, dirty: false }
-  const baseline = { website: 'd'.repeat(40), sha256: 'e'.repeat(64) }
   const entrypointSha256 = { ...files, 'cookbook/examples.json': 'tasks' }
-  const pins = updatedPreview(report, sourceRevisions.website, inputs, entrypointSha256, baseline)
-  assert.deepEqual(pins, { compilerVersion: inputs.compiler, sourceRevisions, entrypointSha256, releaseEdition: baseline })
+  const pins = updatedPreview(report, sourceRevisions.website, inputs, entrypointSha256)
+  assert.deepEqual(pins, { compilerVersion: inputs.compiler, sourceRevisions, entrypointSha256 })
   for (const edit of [
     { strict: false }, { verification: {} }, { website: report.tooling },
     { compiler: { ...report.compiler, dirty: true } }, { tooling: { revision: 'main', dirty: false } },
-  ]) assert.throws(() => updatedPreview({ ...report, ...edit }, sourceRevisions.website, inputs, entrypointSha256, baseline))
+  ]) assert.throws(() => updatedPreview({ ...report, ...edit }, sourceRevisions.website, inputs, entrypointSha256))
 })

@@ -113,7 +113,9 @@ npm run deploy -- --dry-run
 npm run deploy
 ```
 
-The website rebuilds the current preview and verifies compiler inputs against the reviewed source revision. If the preview is ahead of `release/ecosystem.json`, `release/preview.json` pins the strictly verified website, compiler and tooling revisions, the three catalog digests and the last published edition of the cross-platform release. For an existing preview, run `npm run package:site -- --pin-preview /path/to/docs-verification.json` in the clean website checkout used for strict verification. This refreshes the three source revisions and catalog digests while retaining the published edition receipt. Review and commit `release/preview.json` separately. The receipt refers to the content commit that preceded the metadata update. Previous editions in `release/archives.json` must match the released digests.
+Each entry in `release/archives.json` pins the final published website commit and tree digest of one archived edition. Retain previous independent previews as well as joint releases. Before advancing the preview, copy the retiring edition's `website` and matching `editions` digest from the deployed `/site.json` and verify the rebuilt tree. Earlier archive digests must agree with the published compiler manifest.
+
+For an independent preview, run `npm run package:site -- --pin-preview /path/to/docs-verification.json` in the clean website checkout used for strict verification. Review and commit `release/preview.json` separately. It records the three tested source revisions and catalog digests. Its website revision identifies the content commit that preceded the metadata update.
 
 `/ecosystem.json` retains the original cross-platform record. `/site.json` identifies the deployed website, documentation preview, installer, Cookbook and archived editions. Both deployment paths stage a complete Worker version. Before upload and activation they check the main revision, production baseline, deployment ID and archive digests. Use `npm run deploy` for all website changes, including dashboard updates. To revert a change, commit its reversal to main and deploy the resulting site.
 

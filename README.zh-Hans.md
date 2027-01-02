@@ -117,7 +117,9 @@ npm run deploy -- --dry-run
 npm run deploy
 ```
 
-打包时会重新构建当前文档预览版，核对已验证的编译器输入。预览版领先于 `release/ecosystem.json` 时，`release/preview.json` 固定官网、编译器和工具仓库的提交、三份目录数据的摘要，以及跨平台版本最后一次上线的文档快照。更新这些记录时，使用对应的严格验证报告和线上归档摘要。`release/archives.json` 中的历史版本必须匹配已发布的摘要。
+`release/archives.json` 为每一版历史文档记录最终上线的官网提交和目录摘要。独立预览版和联合发布版都需要保留。推进预览版本前，从线上 `/site.json` 读取即将归档版本的 `website` 与对应的 `editions` 摘要，并核对重建结果。已迁移的历史版本同时校验 `release/edition-upgrades.json` 中的原始目录摘要和上线目录摘要。
+
+独立预览版需要在通过严格验证的干净官网工作区中运行 `npm run package:site -- --pin-preview /path/to/docs-verification.json`。单独审核并提交 `release/preview.json`。其中记录了经过验证的三个源码提交和三份目录摘要，官网提交指向更新元数据之前的内容。
 
 `/ecosystem.json` 保留跨平台验证记录。`/site.json` 记录当前官网提交、文档预览版、安装包、编程实例和历史版本。官网和编译器两种发布方式都先上传完整的 Worker 版本。上传前和切换流量前会核对主分支提交、线上基准、部署标识和历史文档摘要。包括开发进展页在内的所有官网更新均使用 `npm run deploy`。回滚时，请将撤销改动的提交合入主分支，再部署完整网站。
 

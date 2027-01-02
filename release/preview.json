@@ -9,9 +9,5 @@
     "capabilities.json": "32709bdd6a3ce493deca2c529aceb7c29c5f00eade55402e593f9e0876b4b703",
     "std/examples.json": "3ff3a5b3a727d38678488f887030dfadc2a62bfd5ae6282539d34641ca076794",
     "cookbook/examples.json": "a4f2723d2fb18cc6663852039802d517ca3dba881252377af636a8e3a47794a3"
-  },
-  "releaseEdition": {
-    "website": "5666ac9958d829dd57e7328436c92e75d14708f2",
-    "sha256": "30b5ea8da37cfdb155c073520551591f390265c17482e7c59ef565f266350bb8"
   }
 }

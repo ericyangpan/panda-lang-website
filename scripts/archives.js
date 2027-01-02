@@ -42,6 +42,11 @@ function newestFirst(a, b) {
   return i - x || j - y || k - z
 }
 
+export function earlierEdition(version, preview) {
+  return validVersion(version) && validVersion(preview) &&
+    newestFirst({ version }, { version: preview }) > 0
+}
+
 function treeHash(root, { version, pages }) {
   directory(root)
   const hash = createHash('sha256')
