@@ -1,0 +1,9 @@
+fn main()
+  uses Console
+
+  let rows: Array[Array[Int]] = [[1, 2], [], [3, 4]]
+  mut flat: Array[Int] = []
+  for row in rows
+    flat.append_all!(row)
+  for item in flat
+    do print(item)

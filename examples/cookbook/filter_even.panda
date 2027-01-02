@@ -1,0 +1,11 @@
+use std.math
+
+fn main()
+  uses Console
+
+  mut result: Array[Int] = []
+  for n in [-2, -1, 0, 3, 4]
+    if math.even?(n)
+      result.append!(n)
+  for value in result
+    do print(value)

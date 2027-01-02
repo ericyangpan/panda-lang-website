@@ -1,0 +1,9 @@
+fn main()
+  fails Overflow
+  uses Console
+
+  mut previous: Option[Int] = None
+  for value in [10, 13, 11, 11]
+    if previous.some?()
+      do print(try (value - previous.value_or(0)))
+    previous = Some(value)

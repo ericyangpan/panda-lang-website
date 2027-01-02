@@ -1,0 +1,9 @@
+use std.time
+
+fn main()
+  fails time.ClockError
+  uses Console
+
+  for date in ["2024-03-01T00:00:00.000Z", "2024-03-02T00:00:00.000Z"]
+    let instant = try time.parse_utc(date)
+    do print(time.weekday(instant) >= 6)

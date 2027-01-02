@@ -42,7 +42,7 @@ ${icons}
 <header>
   <div class="wrap bar">
     ${brand('#overview')}
-    <nav id="navigation">${sections.slice(1).map((id, i) => `<a href="#${id}">${t.nav[i + 1]}</a>`).join('')}<a href="${link}docs/">${zh ? '开发文档' : 'Docs'}</a><a href="${link}std/">${zh ? '标准库' : 'Standard library'}</a></nav>
+    <nav id="navigation">${sections.slice(1).map((id, i) => `<a href="#${id}">${t.nav[i + 1]}</a>`).join('')}<a href="${link}docs/">${zh ? '开发文档' : 'Docs'}</a><a href="${link}std/">${zh ? '标准库' : 'Standard library'}</a><a href="${link}cookbook/">${zh ? '编程实例' : 'Cookbook'}</a></nav>
     <div class="tools">
       ${versionChooser(catalog.compiler, link, zh)}
       ${languageSwitch(zh)}

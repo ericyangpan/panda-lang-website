@@ -1,0 +1,12 @@
+use std.math
+use std.text
+
+fn main()
+  fails Overflow, text.TextError
+  uses Console
+
+  for number in [42, 1234567]
+    let digits = text.from_int(number)
+    let count = math.max(0, try (6 - digits.bytes().length()))
+    let zeros = try text.repeat("0", times: count)
+    do print(try text.concat(zeros, digits))

@@ -1,0 +1,13 @@
+use std.text
+
+fn main()
+  uses Console
+
+  for raw in ["8080", "65536", "tcp"]
+    match text.parse_int(raw)
+      Err(_) -> do print("invalid")
+      Ok(port) ->
+        if port >= 1 and port <= 65535
+          do print(port)
+        else
+          do print("out of range")

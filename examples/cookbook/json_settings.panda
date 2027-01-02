@@ -1,0 +1,9 @@
+use std.json
+
+fn main()
+  fails json.DecodeError
+  uses Console
+
+  let limits = try json.decode[Map[String, Int]]("{\"retries\":5}")
+  do print(limits.get("retries").value_or(3))
+  do print(limits.get("timeout").value_or(30))

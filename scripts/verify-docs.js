@@ -77,12 +77,14 @@ assert(
 site('scripts/demos.js', ...(sync ? ['--sync'] : []))
 site('scripts/build.js')
 site('scripts/verify-examples.js')
+site('scripts/verify-cookbook.js')
 site('scripts/verify-guides.js')
 site('scripts/verify-rejections.js')
 site(
   '--test',
   'scripts/archives.test.js',
   'scripts/changes.test.js',
+  'scripts/cookbook.test.js',
   'scripts/discovery.test.js',
   'scripts/editions.test.js',
   'scripts/demos.test.js',
@@ -100,6 +102,6 @@ assert.deepEqual(
   'Verification inputs changed. Run panda verify-docs --sync to record a successful check.',
 )
 console.log(
-  'Verified both languages, editor grammar, demos and API examples with Panda ' +
+  'Verified both languages, editor grammar, demos, API examples and Cookbook with Panda ' +
     actual.compiler,
 )

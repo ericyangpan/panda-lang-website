@@ -1,0 +1,10 @@
+use std.text
+
+fn main()
+  fails text.TextError
+  uses Console
+
+  mut parts: Array[String] = []
+  for part in "A👋🏽猫".graphemes()
+    parts.append!(part)
+  do print(try text.join(parts.reversed(), with: ""))

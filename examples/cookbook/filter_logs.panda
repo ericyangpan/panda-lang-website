@@ -1,0 +1,10 @@
+use std.text
+
+fn main()
+  fails InputError, text.TextError
+  uses Console
+
+  let log = try do read_stdin()
+  for line in try text.lines(log)
+    if text.starts_with?(line, "ERROR ")
+      do print(line)

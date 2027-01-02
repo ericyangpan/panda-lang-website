@@ -1,0 +1,11 @@
+use std.collections
+use std.text
+
+fn main()
+  fails text.TextError
+  uses Console
+
+  let counts = collections.frequencies(["A", "B", "A", "A", "B"])
+  for key in counts
+    let bar = try text.repeat("*", times: counts.get(key).value_or(0))
+    do print(try text.join([key, bar], with: " "))

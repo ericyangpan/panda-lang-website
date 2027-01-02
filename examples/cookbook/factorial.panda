@@ -1,0 +1,10 @@
+fn main()
+  fails Overflow
+  uses Console
+
+  mut product = 1
+  mut n = 1
+  while n <= 6
+    try product *= n
+    try n += 1
+  do print(product)

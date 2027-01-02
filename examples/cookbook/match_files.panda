@@ -1,0 +1,9 @@
+use std.path
+use std.text
+
+fn main()
+  uses Console
+
+  for name in ["events.JSON", "readme", "users.json", "backup.json.gz"]
+    if text.lower_ascii(path.extension(name)) == "json"
+      do print(name)

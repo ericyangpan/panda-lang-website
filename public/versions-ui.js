@@ -13,7 +13,7 @@ export function versionChoices(index, { pathname, search, hash }) {
     (v) => v.version === index.preview && v.status === 'preview',
   )
   const page = pathname.replace(/^\/(?:next|v\/\d+\.\d+\.\d+)\//, '/')
-  if (!preview || !/^\/(zh\/)?((docs|std|design|about)\/([\w-]+\/)*)?$/.test(page)) return []
+  if (!preview || !/^\/(zh\/)?((docs|std|cookbook|design|about)\/([\w-]+\/)*)?$/.test(page)) return []
   const alias = index.default ? '/v/' + index.default + '/' : '/next/'
   const current =
     pathname === page ? alias : pathname.slice(0, -page.length) + '/'
@@ -21,6 +21,8 @@ export function versionChoices(index, { pathname, search, hash }) {
   const home = zh ? '/zh/' : '/'
   const local = (en, cn) => (zh ? cn : en)
   const targets = [[page, '']]
+  if (page.startsWith(home + 'cookbook/'))
+    targets.push([home + 'cookbook/', local('Open the Cookbook', '查看编程实例')])
   if (page.startsWith(home + 'std/'))
     targets.push([home + 'std/', local('Open the library', '查看标准库')])
   targets.push(

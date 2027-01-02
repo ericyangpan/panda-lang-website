@@ -68,7 +68,7 @@ function scopedText(file, read, rewrite) {
     for (const item of records) item.href = rewrite(item.href)
     return JSON.stringify(records)
   }
-  if (file === 'std/examples.json') {
+  if (file === 'std/examples.json' || file === 'cookbook/examples.json') {
     const catalog = JSON.parse(read())
     catalog.licenseUrl = rewrite(catalog.licenseUrl)
     for (const item of Object.values(catalog.examples)) {

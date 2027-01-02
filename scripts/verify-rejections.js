@@ -46,6 +46,7 @@ try {
     'public/capabilities.json',
     'public/demos',
     'dist/std/examples.json',
+    'dist/cookbook/examples.json',
   ])
     cpSync(path, file(path), { recursive: true })
   const files = loadExamples()
@@ -86,6 +87,18 @@ try {
     )
   })
 
+  const cookbook = resolve('scripts/verify-cookbook.js')
+  const tasks = JSON.parse(readFileSync(file('dist/cookbook/examples.json')))
+  const expected = 'examples/cookbook/factorial.stdout'
+  tasks.examples.factorial.output = '721'
+  replace('dist/cookbook/examples.json', JSON.stringify(tasks), () =>
+    replace(expected, '721\n', () => rejects([cookbook], /factorial output/)),
+  )
+  const duplicate = readFileSync(file('examples/std/array/length.panda'))
+  replace('examples/cookbook/factorial.panda', duplicate, () =>
+    rejects([cookbook], /must reference Array.length/),
+  )
+
   const published = JSON.parse(readFileSync(file('dist/std/examples.json')))
   const wrong = files['Array.length'].output + ' (wrong)'
   published.examples['Array.length'].output = wrong
@@ -104,7 +117,7 @@ try {
     /example\.panda:\d+:\d+: error: unknown method 'Option\[String\]\.missing_value_or'/,
   )
   console.log(
-    'Rejected a wrong API, missing source, stale Wasm, changed signature, missing contract, unknown method and wrong runtime expectation',
+    'Rejected duplicate Cookbook source, a wrong Cookbook result, a wrong API, missing source, stale Wasm, changed signature, missing contract, unknown method and wrong runtime expectation',
   )
 } finally {
   rmSync(cwd, { recursive: true, force: true })

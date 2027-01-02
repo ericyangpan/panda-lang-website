@@ -1,0 +1,10 @@
+use std.path
+use std.text
+
+fn main()
+  fails path.PathError, text.TextError
+  uses Console
+
+  let original = "images/park.png"
+  let stem = try text.concat(path.stem(original), ".small")
+  do print(try path.with_stem(original, stem))

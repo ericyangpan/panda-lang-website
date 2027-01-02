@@ -1,0 +1,7 @@
+fn main()
+  fails Overflow, PrecisionLoss
+  uses Console
+
+  let tea = try (2.50d * 3d)
+  let milk = try (0.75d * 1d)
+  do print(try (tea + milk))

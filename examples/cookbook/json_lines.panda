@@ -1,0 +1,14 @@
+use std.io
+use std.json
+
+fn main()
+  fails InputError
+  uses Console
+
+  loop
+    match try do io.read_line()
+      None -> break
+      Some(line) ->
+        match json.decode[Array[Int]](line)
+          Ok(values) -> do print(values.length())
+          Err(_) -> do print("invalid")

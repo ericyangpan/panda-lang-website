@@ -40,6 +40,16 @@ Use `{{version}}`, `{{guide:name}}` and `{{commands:name}}` for compiler details
 
 For `Array.get`, edit `examples/std/array/get.panda` and `get.stdout`. For `std.text.split`, use `text/split` under the same root. Global functions use `prelude/`. A final `!` becomes `_mut` and `?` becomes `_predicate`. Expected stdout includes the final newline. HTTP bodies are exact. All ordinary programs use `panda run example.panda`. Host commands and their test inputs come from the same fixtures. Outbound requests use a mock response.
 
+## Cookbook
+
+The [task index](examples/cookbook/index.json) owns category order, stable task IDs, titles and summaries in both languages. The site generates `/cookbook/`, `/zh/cookbook/`, an HTML and Markdown page for each task, and `/cookbook/examples.json` for agents. The same content is available in each new documentation edition.
+
+- For a standard library example, set `api` to the exact catalog symbol. The task inherits the program, host input, invocation and expected output from the existing fixture. Change those files only at their original location.
+- For a new program, use a lowercase hyphenated task ID, a related API or guide slug in `see`, and optional host settings in `input`. Use underscores in filenames. For example, `word-count` owns `examples/cookbook/word_count.panda` and `word_count.stdout`. HTTP tasks use an exact `.body` fixture. Write expected results independently.
+- Run `PANDA=/absolute/path/to/panda npm run verify:cookbook` with the matching compiler. Each task runs in a fresh directory. The runner checks types, lint, output and any declared file creation or HTTP response. HTTP examples bind to loopback on ephemeral ports.
+
+Both `npm run verify:docs` and `npm run sync:compiler` run this suite. The standalone `npm test` checks published content and recorded inputs. Use the full compiler check to refresh the record after changing a fixture.
+
 ## Verifying with a compiler
 
 Use trusted sibling checkouts named `panda-lang`, `panda-lang-tooling` and `panda-lang-website`. Install Node.js 24, npm, Python 3, Rust and a C compiler. These checks require a development compiler that exports language metadata and resolved standard calls.

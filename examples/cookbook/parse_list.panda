@@ -1,0 +1,14 @@
+use std.text
+
+fn main()
+  fails Overflow, text.TextError
+  uses Console
+
+  mut total = 0
+  mut skipped = 0
+  for field in try text.split("8, -2, , N/A, 5", by: ",")
+    match text.parse_int(text.trim(field))
+      Ok(value) -> try total += value
+      Err(_) -> try skipped += 1
+  do print(total)
+  do print(skipped)

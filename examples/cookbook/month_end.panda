@@ -1,0 +1,11 @@
+use std.time
+
+fn main()
+  fails Bounds, Overflow, time.ClockError
+  uses Console
+
+  let year = 2024
+  let month = 2
+  let day = try time.days_in_month(year: year, month: month)
+  let last = try time.from_date(year: year, month: month, day: day, millis_of_day: 0)
+  do print(try time.utc(last))

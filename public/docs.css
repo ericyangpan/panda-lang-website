@@ -637,9 +637,10 @@ dialog p {
     padding: 0.75rem 1rem;
   }
 }
-@media (max-width: 40rem) {
+@media (max-width: 43rem) {
   .mobile-sections {
     display: flex;
+    flex-wrap: wrap;
     padding: 0.5rem 0.82rem 1.1rem;
     gap: 1.5rem;
     font-weight: 600;
@@ -656,4 +657,65 @@ dialog p {
 
 .prose .linked-section {
   color: var(--rust);
+}
+
+/* The task index already lists every recipe, so leave its sidebar for the
+   individual pages. Keep the mobile section menu available. */
+@media (min-width: 53.01rem) {
+  .doc-layout:has(.recipe-index) {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+  }
+  .doc-layout:has(.recipe-index) .directory {
+    display: none;
+  }
+  .recipe-index .prose {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space);
+  }
+  .recipe-index .prose > p {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 53.01rem) and (max-width: 72rem) {
+  .doc-layout:has(.recipe-index) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .find-docs {
+    margin-right: 0;
+    min-width: 0;
+  }
+}
+.recipe-index {
+  counter-reset: recipe;
+}
+.recipe-index .chapter ol {
+  list-style: none;
+  padding: 0;
+}
+.recipe-index .chapter li {
+  counter-increment: recipe;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.recipe-index .chapter li a {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.58rem 0;
+  color: var(--ink);
+  line-height: 1.45;
+  text-decoration: none;
+}
+.recipe-index .chapter li a::before {
+  content: counter(recipe, decimal-leading-zero);
+  font: 500 0.78rem var(--mono);
+  color: var(--muted);
+  min-width: 2em;
+}
+.recipe-index .chapter li a:hover,
+.recipe-index .chapter li a:focus-visible {
+  color: var(--rust);
+  text-decoration: underline;
 }

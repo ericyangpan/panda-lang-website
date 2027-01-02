@@ -1,0 +1,10 @@
+use std.collections
+use std.math
+
+fn main()
+  fails Bounds
+  uses Console
+
+  let values = collections.sorted([25, 2, 31, 18, 7])
+  let middle = math.midpoint(0, values.length())
+  do print(try values.get(middle).require(Bounds))

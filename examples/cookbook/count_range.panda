@@ -1,0 +1,10 @@
+use std.collections
+
+fn main()
+  fails Overflow
+  uses Console
+
+  let values = [1, 2, 2, 3, 4, 4, 5]
+  let start = collections.lower_bound(values, 2)
+  let end = collections.upper_bound(values, 4)
+  do print(try (end - start))

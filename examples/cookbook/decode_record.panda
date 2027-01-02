@@ -1,0 +1,17 @@
+use std.json
+
+type User
+  pub init
+  pub name: String
+  pub id: Int
+
+extend type User as json.Decodable
+  derive
+
+fn main()
+  fails json.DecodeError
+  uses Console
+
+  let user = try json.decode[User]("{\"name\":\"Lin\",\"id\":7}")
+  do print(user.name)
+  do print(user.id)

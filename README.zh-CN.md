@@ -42,6 +42,16 @@ npm run preview
 
 标准输出的预期结果包含末尾的换行符。HTTP 响应体须逐字节匹配。普通程序统一用 `panda run example.panda` 运行。宿主命令和对应的测试输入共用同一套测试数据。对外请求使用模拟响应。
 
+## Cookbook 编程实例
+
+[任务目录](examples/cookbook/index.json)维护分类顺序、稳定的任务标识、中英文标题和说明。构建时生成 `/cookbook/`、`/zh/cookbook/`、每个任务的 HTML 和 Markdown，以及供智能体读取的 `/cookbook/examples.json`。各新版本的文档都包含这些内容。
+
+- 复用标准库示例时，只填对应的 `api` 符号。程序、宿主输入、命令和预期结果全部引用原有示例，只在原位置修改。
+- 新任务的标识用小写字母和连字符，`see` 指向相关 API 或指南短名，宿主参数按需填入 `input`。文件名使用下划线。例如 `word-count` 使用 `examples/cookbook/word_count.panda` 和 `word_count.stdout`。HTTP 任务的 `.body` 保存精确响应正文。预期结果由作者独立编写。
+- 用匹配的编译器运行 `PANDA=/编译器绝对路径/panda npm run verify:cookbook`。每个任务在独立目录内完成类型检查、静态分析、运行和输出比对。涉及文件创建和 HTTP 响应时，同时核对相应结果。HTTP 服务使用本机回环地址和临时端口。
+
+`npm run verify:docs` 和 `npm run sync:compiler` 都会执行全部任务。独立的 `npm test` 校验生成内容和已记录的输入。修改示例后，通过完整的编译器同步检查更新验证记录。
+
 ## 使用编译器验证
 
 将可信的本地仓库放在同一父目录下，目录名分别为 `panda-lang`、`panda-lang-tooling` 和 `panda-lang-website`。安装 Node.js 24、npm、Python 3、Rust 和 C 编译器。验证所用的开发版编译器需要能导出语言元数据和解析后的标准库调用信息。

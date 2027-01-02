@@ -1,0 +1,14 @@
+use std.text
+
+fn main()
+  uses Console
+
+  for raw in ["YES", "No", "maybe"]
+    let flag = text.lower_ascii(raw)
+    if flag == "yes"
+      do print(true)
+    else
+      if flag == "no"
+        do print(false)
+      else
+        do print("unknown")

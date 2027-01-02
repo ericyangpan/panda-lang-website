@@ -83,6 +83,7 @@ test('both agent entry points identify the workspace query and pinned lookups', 
     for (const file of [
       'capabilities.json',
       'std/examples.json',
+      'cookbook/examples.json',
       'llms.txt',
       'llms-full.txt',
     ]) {

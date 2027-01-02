@@ -45,13 +45,17 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
   const home = local('/', '/zh/')
   const docs = local('Docs', '开发文档')
   const library = local('Standard library', '标准库')
-  const section = page.library ? library : docs
-  const links = `<a href="${home}docs/"${page.library ? '' : ' aria-current="true"'}>${docs}</a><a href="${home}std/"${page.library ? ' aria-current="true"' : ''}>${library}</a>`
+  const cookbook = local('Cookbook', '编程实例')
+  const section = page.cookbook ? cookbook : page.library ? library : docs
+  const links = [['docs', docs], ['std', library], ['cookbook', cookbook]]
+    .map(([slug, label]) =>
+      `<a href="${home}${slug}/"${section === label ? ' aria-current="true"' : ''}>${label}</a>`,
+    ).join('')
   const search = local('Search docs', '搜索文档')
   const toc = local('On this page', '本页内容')
   const close = local('Close', '关闭')
   const title =
-    page.title === section
+    page.path === 'cookbook/' ? page.title : page.title === section
       ? section + ' · Panda'
       : page.title + ' · Panda ' + section
   const chapters = page.sections
@@ -108,17 +112,18 @@ ${icons}
 </header>
 <div class="doc-layout">
   <details class="directory" open>
-    <summary>${icon('menu')}${page.library ? local('Browse library', '标准库目录') : local('Browse docs', '文档目录')}</summary>
+    <summary>${icon('menu')}${page.cookbook ? local('Browse recipes', '实例目录') : page.library ? local('Browse library', '标准库目录') : local('Browse docs', '文档目录')}</summary>
     <div class="mobile-sections">${links}</div>
     <div class="tree" role="navigation" aria-label="${section}">${side}</div>
   </details>
-  <main id="content">
+  <main id="content"${page.path === 'cookbook/' ? ' class="recipe-index"' : ''}>
     <div class="crumb">${icon('book')}${page.group}</div>
     <h1>${page.title}</h1>
     <details class="mobile-toc"><summary>${toc}${icon('plus')}</summary>${chapters}</details>
     <div class="prose">${renderPage(page, t)}</div>
     <div class="doc-resources">
       <a href="${page.url}index.md">${icon('file')}Markdown</a>
+      ${page.cookbook ? `<a href="/cookbook/examples.json">${local('All tasks · JSON', '所有任务 · JSON')}</a>` : ''}
       <a href="/llms.txt">llms.txt</a>
       <a href="/LICENSE.txt" rel="license">MIT</a>
     </div>
@@ -128,6 +133,7 @@ ${icons}
     <strong>${toc}</strong>
     <div class="outline">${chapters}</div>
     <a href="${page.url}index.md">${icon('file')}${local('View Markdown', '查看 Markdown')}</a>
+    ${page.cookbook ? `<a href="/cookbook/examples.json">${icon('code')}${local('All tasks · JSON', '所有任务 · JSON')}</a>` : ''}
     <a href="/llms.txt">${icon('code')}llms.txt</a>
     <small>v${version} · ${t.status} · <a href="/LICENSE.txt" rel="license">MIT</a></small>
   </aside>

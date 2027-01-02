@@ -1,0 +1,13 @@
+fn main()
+  fails Bounds
+  uses Console
+
+  mut ids = Map[String, Int]()
+  ids.set!("Lin", 17)
+  ids.set!("Bo", 23)
+  mut names = Map[Int, String]()
+  for name in ids
+    let id = try ids.get(name).require(Bounds)
+    names.set!(id, name)
+  for id in [23, 42]
+    do print(names.get(id).value_or("unknown"))

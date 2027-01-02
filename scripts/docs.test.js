@@ -106,9 +106,10 @@ test('every article has matching translations, Markdown and index entries', () =
   const index = read('/llms.txt')
   for (const locale of ['en', 'zh']) {
     const root = locale === 'en' ? '/docs/' : '/zh/docs/'
-    const local = paths.filter((p) => inEdition(p, root))
+    const original = paths.filter((p) => inEdition(p, root))
+    const local = original.concat(paths.filter((p) => p.startsWith(root.replace('/docs/', '/cookbook/'))))
     assert.equal(
-      local.length,
+      original.length,
       readdirSync('docs/' + locale).filter((f) => f.endsWith('.md')).length,
     )
     for (const path of local) {
@@ -122,7 +123,7 @@ test('every article has matching translations, Markdown and index entries', () =
     }
     const entries = JSON.parse(read(root + 'search.json'))
     for (const { href, text } of entries) {
-      assert.ok(inEdition(href, root))
+      assert.ok(local.includes(href.split('#')[0]), href)
       assert.ok(text)
       checkLink(href)
     }

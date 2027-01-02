@@ -1,0 +1,8 @@
+use std.text
+
+fn main()
+  fails text.TextError
+  uses Console
+
+  let title = text.lower_ascii("A Tour  of Panda")
+  do print(try text.join(title.words(), with: "-"))

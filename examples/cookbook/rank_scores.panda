@@ -1,0 +1,11 @@
+use std.collections
+
+fn main()
+  fails Overflow
+  uses Console
+
+  let scores = [80, 99, 80, 73]
+  let sorted = collections.sorted(scores)
+  for score in scores
+    let higher = try (scores.length() - collections.upper_bound(sorted, score))
+    do print(try (higher + 1))

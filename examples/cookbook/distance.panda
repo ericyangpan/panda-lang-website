@@ -1,0 +1,10 @@
+use std.math
+
+fn main()
+  fails NonFinite
+  uses Console
+
+  let dx = 4.0 - 1.0
+  let dy = 6.0 - 2.0
+  let squared = dx * dx + dy * dy
+  do print(try math.sqrt(squared))

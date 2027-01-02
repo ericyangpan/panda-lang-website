@@ -1,0 +1,13 @@
+use std.collections
+use std.text
+
+fn main()
+  uses Console
+
+  mut tags: Array[String] = []
+  for raw in [" Panda ", "", "WASM", "panda"]
+    let tag = text.lower_ascii(text.trim(raw))
+    if text.blank?(tag) == false
+      tags.append!(tag)
+  for tag in collections.unique(tags)
+    do print(tag)

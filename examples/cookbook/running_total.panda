@@ -1,0 +1,8 @@
+fn main()
+  fails Overflow
+  uses Console
+
+  mut balance = 0
+  for change in [100, -35, 5]
+    try balance += change
+    do print(balance)

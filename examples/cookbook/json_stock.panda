@@ -1,0 +1,10 @@
+use std.collections
+use std.json
+
+fn main()
+  fails InputError, json.DecodeError, json.EncodeError
+  uses Console
+
+  let scans = try json.decode[Array[String]](try do read_stdin())
+  let counts = collections.frequencies(scans)
+  do print(try json.encode(counts))

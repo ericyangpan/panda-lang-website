@@ -36,7 +36,7 @@ export function evidence() {
       browser: digest(['public/runtime.js', ...files('public/demos')]),
       verifier: digest(
         files('scripts').filter((path) =>
-          /\/(changes|demos|examples|standard-calls|verification|verify-.*)\.js$/.test(
+          /\/(changes|cookbook|cookbook-pages|demos|examples|standard-calls|verification|verify-.*)\.js$/.test(
             path,
           ),
         ),

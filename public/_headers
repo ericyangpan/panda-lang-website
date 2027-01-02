@@ -22,6 +22,12 @@
 /zh/std/*.md
   Content-Type: text/markdown; charset=utf-8
 
+/cookbook/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/zh/cookbook/*.md
+  Content-Type: text/markdown; charset=utf-8
+
 /design/*.md
   Content-Type: text/markdown; charset=utf-8
 

@@ -1,0 +1,9 @@
+use std.time
+
+fn main()
+  fails Overflow, time.ClockError
+  uses Console
+
+  let start = try time.parse_utc("2025-01-01T00:00:00.900Z")
+  let end = try time.parse_utc("2025-01-01T00:00:01.250Z")
+  do print(try (end - start))

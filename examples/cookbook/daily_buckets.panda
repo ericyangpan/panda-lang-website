@@ -1,0 +1,13 @@
+use std.collections
+use std.time
+
+fn main()
+  uses Console
+
+  mut days: Array[Int] = []
+  for timestamp in [-1, 0, 500, 86400000]
+    days.append!(time.unix_days(timestamp))
+  let counts = collections.frequencies(days)
+  for day in counts
+    do print(day)
+    do print(counts.get(day).value_or(0))

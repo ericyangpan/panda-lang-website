@@ -1,0 +1,15 @@
+fn main()
+  fails DivisionByZero, Overflow
+  uses Console
+
+  let cents = 1000
+  let people = 3
+  let share = try (cents // people)
+  let extra = try (cents % people)
+  mut i = 0
+  while i < people
+    if i < extra
+      do print(try (share + 1))
+    else
+      do print(share)
+    try i += 1

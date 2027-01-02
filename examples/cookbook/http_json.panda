@@ -1,0 +1,9 @@
+use std.http
+use std.json
+
+fn main()
+  fails http.HttpError, json.EncodeError
+  uses Http
+
+  let formats = try json.encode(["csv", "json"])
+  try do http.respond(status: 200, body: formats, content_type: "application/json")

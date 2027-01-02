@@ -1,0 +1,13 @@
+use std.collections
+
+fn main()
+  uses Console
+
+  mut letters: Array[String] = []
+  for letter in "猫👋🏽猫a".graphemes()
+    letters.append!(letter)
+  let counts = collections.frequencies(letters)
+  for letter in letters
+    if counts.get(letter).value_or(0) == 1
+      do print(letter)
+      break

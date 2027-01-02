@@ -1,0 +1,10 @@
+use std.collections
+use std.text
+
+fn main()
+  fails InputError, text.TextError
+  uses Console
+
+  let lines = try text.lines(try do read_stdin())
+  for line in collections.sorted(collections.unique(lines))
+    do print(line)

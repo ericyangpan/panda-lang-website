@@ -1,0 +1,11 @@
+use std.fs
+use std.json
+use std.math
+
+fn main()
+  fails Overflow, fs.FileError, json.DecodeError
+  uses Console, FileSystem.Read
+
+  let data = try do fs.read("counts.json")
+  let counts = try json.decode[Array[Int]](data)
+  do print(try math.sum(counts))

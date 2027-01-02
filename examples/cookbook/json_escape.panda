@@ -1,0 +1,8 @@
+use std.json
+
+fn main()
+  fails json.EncodeError
+  uses Console
+
+  let message = "say \"hi\"\nnext"
+  do print(try json.encode(message))

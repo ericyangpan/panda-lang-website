@@ -1,0 +1,13 @@
+use std.fs
+use std.text
+
+fn main()
+  fails Overflow, fs.FileError, text.TextError
+  uses Console, FileSystem.Read
+
+  let log = try do fs.read("app.log")
+  mut count = 0
+  for line in try text.lines(log)
+    if text.blank?(line) == false
+      try count += 1
+  do print(count)

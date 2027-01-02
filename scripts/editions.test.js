@@ -11,7 +11,7 @@ const sitemap = (root) =>
   [...read(root + '/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 const paths = sitemap('').map((href) => new URL(href).pathname)
 
-const agentFiles = ['capabilities.json', 'std/examples.json', 'llms.txt', 'llms-full.txt']
+const agentFiles = ['capabilities.json', 'std/examples.json', 'cookbook/examples.json', 'llms.txt', 'llms-full.txt']
 const pins = new Set(agentFiles.map((file) => base + '/v/' + compiler + '/' + file))
 
 function agentPin(page, href) {

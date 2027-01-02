@@ -1,0 +1,14 @@
+use std.collections
+
+fn main()
+  uses Console
+
+  let counts = collections.frequencies(["tea", "mint", "mint", "tea", "lime"])
+  mut best = 0
+  mut winner = ""
+  for name in counts
+    let n = counts.get(name).value_or(0)
+    if n > best
+      best = n
+      winner = name
+  do print(winner)

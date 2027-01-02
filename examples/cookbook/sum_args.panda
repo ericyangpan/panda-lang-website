@@ -1,0 +1,11 @@
+use std.env
+use std.text
+
+fn main()
+  fails Overflow, text.TextError
+  uses Arguments, Console
+
+  mut total = 0
+  for raw in do env.args()
+    try total += try text.parse_int(raw)
+  do print(total)

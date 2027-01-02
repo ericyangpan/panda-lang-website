@@ -1,0 +1,14 @@
+use std.io
+use std.text
+
+fn main()
+  fails InputError, Overflow, text.TextError
+  uses Console
+
+  mut number = 0
+  loop
+    match try do io.read_line()
+      None -> break
+      Some(line) ->
+        try number += 1
+        do print(try text.join([text.from_int(number), line], with: ":"))

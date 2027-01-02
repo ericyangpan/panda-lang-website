@@ -1,0 +1,11 @@
+use std.math
+
+fn main()
+  fails DivisionByZero, Overflow
+  uses Console
+
+  let width = 1920
+  let height = 1080
+  let divisor = try math.gcd(width, height)
+  do print(try (width // divisor))
+  do print(try (height // divisor))

@@ -1,0 +1,13 @@
+fn main()
+  fails Overflow
+  uses Console
+
+  mut a = 0
+  mut b = 1
+  mut remaining = 8
+  while remaining > 0
+    try remaining -= 1
+    do print(a)
+    let next = try (a + b)
+    a = b
+    b = next

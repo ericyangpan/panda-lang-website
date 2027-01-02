@@ -9,6 +9,7 @@
     "preview": "npm run build && wrangler dev",
     "package:site": "node scripts/site-release.js",
     "deploy": "node scripts/deploy.js",
+    "verify:cookbook": "npm run build && node scripts/verify-cookbook.js",
     "verify:examples": "npm run build && node scripts/verify-examples.js",
     "demos": "node scripts/demos.js --sync",
     "verify:docs": "node scripts/verify-docs.js",

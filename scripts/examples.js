@@ -104,30 +104,32 @@ export function invocation(input = {}) {
   }
 }
 
+export function loadProgram(group, path, input, files) {
+  const { command, request } = invocation(input)
+  const expected = path + (request ? '.body' : '.stdout')
+  assert(!files.has(expected), 'Ambiguous example path ' + path)
+  files.add(path + '.panda')
+  files.add(expected)
+  const source = program(group, path)
+  const raw = read('examples/' + group + '/' + expected)
+  assert(source.endsWith('\n'), path + ' needs a final newline')
+  if (!request)
+    assert(raw.endsWith('\n'), expected + ' needs a final newline')
+  return {
+    source,
+    output: request ? raw : raw.slice(0, -1),
+    command,
+    ...(request ? { request } : {}),
+  }
+}
+
 export function loadExamples(symbols = catalog.symbols) {
   const files = new Set()
   const examples = {}
   for (const { kind, name } of symbols) {
     if (kind !== 'function') continue
     const path = stem(name)
-    const input = hosts[name]
-    const { command, request } = invocation(input)
-    const expected = path + (request ? '.body' : '.stdout')
-    assert(!files.has(expected), 'Ambiguous example path ' + path)
-    files.add(path + '.panda')
-    files.add(expected)
-    const source = program('std', path)
-    const raw = read('examples/std/' + expected)
-    assert(source.endsWith('\n'), name + ' needs a final newline')
-    if (!request)
-      assert(raw.endsWith('\n'), expected + ' needs a final newline')
-    const output = request ? raw : raw.slice(0, -1)
-    examples[name] = {
-      source,
-      output,
-      command,
-      ...(request ? { request } : {}),
-    }
+    examples[name] = loadProgram('std', path, hosts[name], files)
   }
   for (const name of Object.keys(hosts))
     assert(Object.hasOwn(examples, name), 'Unused fixture ' + name)

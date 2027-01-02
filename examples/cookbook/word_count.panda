@@ -1,0 +1,11 @@
+use std.collections
+use std.text
+
+fn main()
+  uses Console
+
+  let words = text.lower_ascii("Tea milk tea").words()
+  let counts = collections.frequencies(words)
+  for word in counts
+    do print(word)
+    do print(counts.get(word).value_or(0))

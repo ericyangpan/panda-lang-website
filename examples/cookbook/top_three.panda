@@ -1,0 +1,10 @@
+use std.collections
+use std.math
+
+fn main()
+  fails Bounds
+  uses Console
+
+  let scores = collections.sorted([42, 84, 95, 66, 84]).reversed()
+  for score in try scores.view(0..math.min(3, scores.length()))
+    do print(score)

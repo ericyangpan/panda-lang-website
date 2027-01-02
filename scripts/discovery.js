@@ -17,7 +17,7 @@ export function writeDiscovery(dist, compiler) {
     .filter((file) => file.isFile() && file.name === 'index.html')
     .map((file) => relative(dist, file.parentPath).split(sep).join('/'))
     .map((dir) => (dir ? '/' + dir + '/' : '/'))
-    .filter((page) => /^\/(?:zh\/)?(?:(?:docs|std|design|about)\/.*)?$/.test(page))
+    .filter((page) => /^\/(?:zh\/)?(?:(?:docs|std|cookbook|design|about)\/.*)?$/.test(page))
     .filter((page) => !redirects.has(page))
     .sort()
   const preview = {
@@ -55,6 +55,7 @@ export function agentIntroduction(base, compiler, lookup) {
     '请核对编译器发布记录 `/ecosystem.json` 中的 `compilerVersion`。官网独立部署的提交记录见 `/site.json`。',
     '',
     `[API contracts](${pinned}capabilities.json) · [Standard library examples](${pinned}std/examples.json)`,
+    `[Cookbook tasks](${pinned}cookbook/examples.json)`,
     `[Page index](${pinned}llms.txt) · [All pages](${pinned}llms-full.txt)`,
   ].join('\n')
 }

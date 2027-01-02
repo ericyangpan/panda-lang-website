@@ -1,3 +1,5 @@
+import { loadCookbook } from './cookbook.js'
+import { cookbookPages } from './cookbook-pages.js'
 import { aboutPage } from './about.js'
 import { designPage } from './design.js'
 import {
@@ -43,6 +45,7 @@ const library = [
   ],
 ]
 const examples = loadExamples()
+const cookbook = loadCookbook(examples)
 const commands = JSON.parse(
   readFileSync('examples/guides/commands.json', 'utf8'),
 )
@@ -290,15 +293,17 @@ export function buildDocs(base) {
   const intro = agentIntroduction(base, catalog.compiler, commands.lookup[0])
   const index = [intro, '', '[MIT License](' + licenseUrl + ')']
   const published = {}
+  const recipes = {}
   const full = [intro + '\n']
   const redirects = []
   for (const zh of [false, true]) {
     const pages = readPages(zh)
+    pages.push(...cookbookPages(cookbook, zh, pages, catalog.compiler))
     const search = []
     const root = pages[0].url
     index.push('', '## ' + (zh ? '简体中文' : 'English'), '')
     for (const p of pages) {
-      const siblings = pages.filter((item) => item.library === p.library)
+      const siblings = pages.filter((item) => item.library === p.library && item.cookbook === p.cookbook)
       if (p.library && p !== siblings[0]) {
         const legacy = p.url.replace('/std/', '/docs/')
         for (const suffix of ['', 'index.md'])
@@ -316,6 +321,10 @@ export function buildDocs(base) {
             ...examples[label],
           }
         }
+      }
+      if (!zh && p.cookbook && p.path !== 'cookbook/') {
+        const id = p.path.split('/')[1]
+        recipes[id] = { url, zhUrl: base + '/zh' + p.url, ...cookbook.recipes[id] }
       }
       const dir = 'dist' + p.url
       mkdirSync(dir, { recursive: true })
@@ -380,6 +389,14 @@ export function buildDocs(base) {
       null,
       2,
     ) + '\n',
+  )
+  writeFileSync(
+    'dist/cookbook/examples.json',
+    JSON.stringify({
+      compiler: catalog.compiler, license: 'MIT', licenseUrl,
+      categories: Object.fromEntries(cookbook.groups.map(({ id, name }) => [id, name])),
+      examples: recipes,
+    }, null, 2) + '\n',
   )
   writeFileSync('dist/_redirects', redirects.join('\n') + '\n')
   writeFileSync('dist/llms.txt', index.join('\n') + '\n')

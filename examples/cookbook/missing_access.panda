@@ -1,0 +1,9 @@
+use std.collections
+
+fn main()
+  uses Console
+
+  let required = ["read", "write", "share"]
+  let granted = ["read", "list"]
+  for permission in collections.difference(required, granted)
+    do print(permission)

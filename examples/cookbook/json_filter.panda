@@ -1,0 +1,20 @@
+use std.json
+
+type Order
+  pub init
+  pub id: Int
+  pub status: String
+
+extend type Order as json.Decodable
+  derive
+
+fn main()
+  fails InputError, json.DecodeError, json.EncodeError
+  uses Console
+
+  let orders = try json.decode[Array[Order]](try do read_stdin())
+  mut selected: Array[Int] = []
+  for order in orders
+    if order.status == "shipped"
+      selected.append!(order.id)
+  do print(try json.encode(selected))
