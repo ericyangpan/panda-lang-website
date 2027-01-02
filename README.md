@@ -73,7 +73,7 @@ The compiler's candidate build reconstructs each selected historical edition fro
 
 ### Website updates
 
-A full clone of this repository, Node 24 and npm are sufficient for website builds. The website workflow tests every push and packages the site without publishing. Run these commands from a clean checkout of the reviewed website revision. Deployment uses the existing Cloudflare Worker and credentials.
+A full clone of this repository, Node 24 and npm are sufficient for website builds. The website workflow tests every push. When the preview and release compiler versions match, it also verifies the standalone package and archived editions. Select `package_site` in a manual workflow run to require this check for any revision. The workflow does not deploy. Run these commands from a clean checkout of the reviewed website revision. Deployment uses the existing Cloudflare Worker and credentials.
 
 ```sh
 npm ci

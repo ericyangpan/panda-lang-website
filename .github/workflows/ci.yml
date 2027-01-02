@@ -1,6 +1,14 @@
 name: Panda website standalone checks
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      package_site:
+        type: boolean
+        description: Require a standalone package compatible with the deployed compiler
+        default: false
 
 permissions:
   contents: read
@@ -19,8 +27,18 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - name: Test the website and verify its archived editions
-        run: npm run package:site
+      - name: Check the development preview or verify a standalone package
+        env:
+          REQUIRE_PACKAGE: ${{ inputs.package_site }}
+        run: |
+          preview=$(node -p "require('./verification.json').compiler")
+          release=$(node -p "require('./release/ecosystem.json').compilerVersion")
+          if [[ "$preview" == "$release" || "$REQUIRE_PACKAGE" == true ]]; then
+            npm run package:site
+            cat dist/site.json >> "$GITHUB_STEP_SUMMARY"
+          else
+            npm test
+            echo "Development preview $preview · standalone release $release" >> "$GITHUB_STEP_SUMMARY"
+            cat dist/archive-receipt.json >> "$GITHUB_STEP_SUMMARY"
+          fi
       - run: git diff --exit-code
-      - name: Report website revision
-        run: cat dist/site.json >> "$GITHUB_STEP_SUMMARY"
