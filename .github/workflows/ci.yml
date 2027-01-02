@@ -12,7 +12,9 @@ jobs:
   site:
     name: Bilingual pages, browser examples and verification inputs
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v6
         with:
@@ -26,4 +28,15 @@ jobs:
         run: |
           npm run package:site
           cat dist/site.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Install the browser engines
+        run: npx playwright install --with-deps --only-shell chromium webkit
+      - name: Verify responsive layouts, translations and browser interactions
+        run: npm run test:browser
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: browser-failures
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
       - run: git diff --exit-code
