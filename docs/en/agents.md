@@ -34,6 +34,6 @@ To protect a rule named `eligible?`, run `panda review BASELINE --project DIR --
 
 ## Read the site as text {#markdown}
 
-Under the same version path, read [llms.txt](/llms.txt) for the bilingual Markdown index or [llms-full.txt](/llms-full.txt) for all pages, program sources and API signatures.
+Start with [llms.txt](/llms.txt) for a short English guide to writing and verifying Panda code. Follow its Markdown links to individual topics or load [llms-full.txt](/llms-full.txt) for the complete English reference, including API signatures and Cookbook programs.
 
 Look up a symbol in the [API catalog](/capabilities.json) at `/v/{{version}}/capabilities.json` and the [example index](/std/examples.json) at `/v/{{version}}/std/examples.json`. Check both `compiler` fields against the workspace. Each example includes the source, command and expected output. HTTP examples also include a second terminal request and the expected response body.

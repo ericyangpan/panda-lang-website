@@ -11,6 +11,8 @@ const sitemap = (root) =>
   [...read(root + '/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 const paths = sitemap('').map((href) => new URL(href).pathname)
 
+const indexed = path => !path.startsWith('/zh/') && !/^\/cookbook\/[^/]+\//.test(path)
+
 const agentFiles = ['capabilities.json', 'std/examples.json', 'cookbook/examples.json', 'llms.txt', 'llms-full.txt']
 const pins = new Set(agentFiles.map((file) => base + '/v/' + compiler + '/' + file))
 
@@ -159,8 +161,6 @@ for (const root of ['/next', '/v/' + compiler]) {
     for (const path of paths) {
       if (path === '/' || path === '/zh/') continue
       const file = root + path + 'index.md'
-      assert.ok(index.includes(base + file), file)
-      assert.ok(full.includes(read(file)), file)
       checkMarkdown(read(file), file)
     }
     for (const file of ['/docs/search.json', '/zh/docs/search.json']) {
@@ -195,6 +195,30 @@ for (const root of ['/next', '/v/' + compiler]) {
       const bytes = readFileSync('dist' + root + file)
       assert.deepEqual(bytes, readFileSync('dist' + file))
       assert.equal(await execute(bytes, input), output, name)
+    }
+  })
+}
+
+for (const root of ['', '/next', '/v/' + compiler]) {
+  test((root || '/') + ' serves an English guide and the complete English reference', () => {
+    const guide = read(root + '/llms.txt')
+    const full = read(root + '/llms-full.txt')
+    const cookbook = read(root + '/cookbook/index.md')
+    for (const text of [guide, full]) {
+      assert.doesNotMatch(text, /\p{Script=Han}|\/zh\/|bilingual Markdown/u)
+      assert.ok(text.includes('panda verify --json'))
+    }
+    const articles = new Set(full.split('\n---\n\n').slice(1).map(article => article.trimEnd()))
+    const english = paths.filter(path => path !== '/' && !path.startsWith('/zh/'))
+    assert.equal(articles.size, english.length)
+    for (const path of english) {
+      const file = root + path + 'index.md'
+      assert.equal(guide.includes(base + file), indexed(path), file)
+      if (!indexed(path)) assert.ok(cookbook.includes(base + root + path + ')'), path)
+      const md = read(file)
+      const expected = md.replace(/^\p{Script=Han} · /gmu, '')
+        .replaceAll('熊猫', '☆★').replaceAll('猫', '★')
+      assert.ok(articles.has(expected.trimEnd()), file)
     }
   })
 }

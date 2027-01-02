@@ -106,9 +106,7 @@ test('all editions and machine-readable examples reference the project license',
   }
 })
 
-test('every article has matching translations, Markdown and index entries', () => {
-  const full = read('/llms-full.txt')
-  const index = read('/llms.txt')
+test('every article has matching translations, Markdown and local search entries', () => {
   for (const locale of ['en', 'zh']) {
     const root = locale === 'en' ? '/docs/' : '/zh/docs/'
     const original = paths.filter((p) => inEdition(p, root))
@@ -119,8 +117,7 @@ test('every article has matching translations, Markdown and index entries', () =
     )
     for (const path of local) {
       const text = read(path + 'index.md')
-      assert.ok(index.includes(base + path + 'index.md)'))
-      assert.ok(full.includes(text))
+      assert.ok(text.includes(base + path + ')'), path)
       assert.doesNotMatch(text, /\{\{(api|demo):|\{#[-\w]+\}/)
       assert.deepEqual(ids.get(path), ids.get(path.replace(/^\/zh\//, '/')))
       for (const [, href] of text.matchAll(/\]\((https:\/\/[^)]+)\)/g))

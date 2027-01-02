@@ -38,7 +38,7 @@ The developer guides live at `/docs/` and `/zh/docs/`. The standard library live
 | `examples/std/` | One program and one `.stdout` or HTTP `.body` file per callable, inserted with `{{api:prefix}}` |
 | `examples/host.json` | Extra arguments, permissions, test files, standard input and loopback requests for host examples |
 
-Use `{{version}}`, `{{guide:name}}` and `{{commands:name}}` for compiler details and code in prose. Reuse the registered program instead of duplicating it in translations. The build also emits `index.md` for every article, `llms.txt`, `llms-full.txt`, `sitemap.xml` and `/std/examples.json`.
+Use `{{version}}`, `{{guide:name}}` and `{{commands:name}}` for compiler details and code in prose. Reuse the registered program instead of duplicating it in translations. The build emits bilingual articles as `index.md`, plus `sitemap.xml` and `/std/examples.json`. For agents, `llms.txt` provides an English programming guide and topic index. `llms-full.txt` includes all English articles and Cookbook tasks.
 
 For `Array.get`, edit `examples/std/array/get.panda` and `get.stdout`. For `std.text.split`, use `text/split` under the same root. Global functions use `prelude/`. A final `!` becomes `_mut` and `?` becomes `_predicate`. Expected stdout includes the final newline. HTTP bodies are exact. All ordinary programs use `panda run example.panda`. Host commands and their test inputs come from the same fixtures. Outbound requests use a mock response.
 

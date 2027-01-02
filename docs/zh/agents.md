@@ -34,6 +34,6 @@
 
 ## 读取纯文本文档 {#markdown}
 
-在同一版本路径下读取 [llms.txt](/llms.txt) 获取双语 Markdown 索引，或读取 [llms-full.txt](/llms-full.txt) 获取全部文档、程序源码和 API 签名。
+同一版本下的 [llms.txt](/llms.txt) 是面向智能体的英文入门指南，介绍如何编写和验证 Panda 代码。可以按需打开其中的 Markdown 链接，也可以读取 [llms-full.txt](/llms-full.txt) 获取完整英文文档、API 签名和编程实例。
 
 用同一符号名查询 [API 目录](/capabilities.json) `/v/{{version}}/capabilities.json` 和[示例索引](/std/examples.json) `/v/{{version}}/std/examples.json`，核对两份文件的 `compiler` 是否与工作区一致。每个示例都提供源码、运行命令和预期输出。HTTP 示例还列出了在另一个终端发送请求的命令和预期响应正文。

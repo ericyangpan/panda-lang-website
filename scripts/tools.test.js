@@ -17,7 +17,7 @@ test('tools, editor builds and copyable workflows are available in both language
     assert.ok(versionChoices(index, new URL('https://dotpanda.dev' + path))
       .some(entry => entry.href === '/next' + path))
     const md = read(path + 'index.md')
-    assert.ok(read('/llms-full.txt').includes(md))
+    assert.equal(read('/llms-full.txt').includes(md), home === '/')
     const snippets = [...html.matchAll(/<pre [^>]+><code>([^<]+)<\/code>/g)].map(m => m[1])
     commands.push(snippets)
     for (const cmd of ['npm run vsix', 'npm run jetbrains', 'npm run neovim', 'npm run zed',

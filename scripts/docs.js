@@ -13,7 +13,7 @@ import {
 } from './examples.js'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { marked } from 'marked'
-import { agentIntroduction, writeDiscovery } from './discovery.js'
+import { writeAgentDocs, writeDiscovery } from './discovery.js'
 import { pageTemplate } from './docs-template.js'
 import { markdownLinks } from './editions.js'
 import { icon } from './icons.js'
@@ -319,18 +319,15 @@ function recipePages(zh, pages) {
 export function buildDocs(base) {
   const licenseUrl = base + '/LICENSE.txt'
   const links = [base + '/', base + '/zh/']
-  const intro = agentIntroduction(base, catalog.compiler, commands.lookup[0])
-  const index = [intro, '', '[MIT License](' + licenseUrl + ')']
+  const english = []
   const published = {}
   const recipes = {}
-  const full = [intro + '\n']
   const redirects = []
   for (const zh of [false, true]) {
     const pages = readPages(zh)
     pages.push(...recipePages(zh, pages))
     const search = []
     const root = pages[0].url
-    index.push('', '## ' + (zh ? '简体中文' : 'English'), '')
     for (const p of pages) {
       const siblings = pages.filter((item) => item.library === p.library && item.cookbook === p.cookbook)
       if (p.library && p !== siblings[0]) {
@@ -382,8 +379,7 @@ export function buildDocs(base) {
       })
       writeFileSync(dir + 'index.html', html)
       links.push(url)
-      index.push('- [' + p.title + '](' + url + 'index.md)')
-      full.push(md)
+      if (!zh) english.push({ title: p.title, group: p.group, cookbook: p.cookbook, url: p.url, md })
       const records = [{ body: p.intro }, ...p.sections]
       for (const { id, label, body } of records)
         search.push({
@@ -406,8 +402,7 @@ export function buildDocs(base) {
       writeFileSync(folder + 'index.html', page.html)
       writeFileSync(folder + 'index.md', page.md)
       links.push(base + page.url)
-      index.push('- [' + page.title + '](' + base + page.url + 'index.md)')
-      full.push(page.md)
+      if (!zh) english.push(page)
       if (render === toolsPage)
         search.push({ href: page.url, page: page.title, title: page.title, text: page.md.replace(/\s+/g, ' ') })
     }
@@ -430,8 +425,7 @@ export function buildDocs(base) {
     }, null, 2) + '\n',
   )
   writeFileSync('dist/_redirects', redirects.join('\n') + '\n')
-  writeFileSync('dist/llms.txt', index.join('\n') + '\n')
-  writeFileSync('dist/llms-full.txt', full.join('\n---\n\n'))
+  writeAgentDocs('dist', base, catalog.compiler, commands, examples['Array.get'], english)
   writeFileSync(
     'dist/sitemap.xml',
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

@@ -74,7 +74,7 @@ test('both agent entry points identify the workspace query and pinned lookups', 
   const { compiler } = json('dist/capabilities.json')
   const { lookup } = json('examples/guides/commands.json')
   for (const name of ['llms.txt', 'llms-full.txt']) {
-    const intro = read('dist/' + name).split(/\n(?:## |---\n)/)[0]
+    const intro = read('dist/' + name).split(/\n(?:## Getting started|---\n)/)[0]
     assert.ok(intro.startsWith('# Panda ' + compiler), name)
     assert.match(intro, /preview/)
     assert.match(intro, /workspace compiler/)
@@ -94,4 +94,20 @@ test('both agent entry points identify the workspace query and pinned lookups', 
       assert.ok(!intro.includes(`](${base}/${file})`), name + ' ' + file)
     }
   }
+})
+
+test('the programming guide uses the checked example and explains diagnosis and verification', () => {
+  const guide = read('dist/llms.txt')
+  const { examples } = json('dist/std/examples.json')
+  const sample = examples['Array.get']
+  const commands = json('examples/guides/commands.json')
+  assert.ok(guide.includes('```panda\n' + sample.source + '```'))
+  assert.ok(guide.includes(sample.command))
+  for (const line of sample.output.split('\n')) assert.ok(guide.includes('`' + line + '`'))
+  const diagnosis = json('examples/guides/broken.json')
+  for (const text of [diagnosis.code, diagnosis.kind, ...diagnosis.missingEffects,
+    commands.lookup[0], ...commands.inspect, commands.editor[1], 'previewSources.compiler',
+    'Panda.lock', 'stages', 'diagnostics'])
+    assert.ok(guide.includes(text), text)
+  assert.deepEqual([...guide.matchAll(/^## (\d+)\. /gm)].map(m => m[1]), ['1', '2', '3', '4', '5'])
 })

@@ -38,7 +38,7 @@ npm run preview
 | `examples/std/` | 每个可调用项对应一个程序和一份 `.stdout` 文件或 HTTP `.body` 文件，通过 `{{api:prefix}}` 插入文档 |
 | `examples/host.json` | 宿主示例所需的额外参数、权限、测试文件、标准输入和本机回环请求 |
 
-用 `{{version}}`、`{{guide:name}}` 和 `{{commands:name}}` 在正文中引用编译器版本、程序及命令。翻译时复用已登记的程序，避免复制代码。构建过程还会为每篇文章生成 `index.md`，并生成 `llms.txt`、`llms-full.txt`、`sitemap.xml` 和 `/std/examples.json`。
+用 `{{version}}`、`{{guide:name}}` 和 `{{commands:name}}` 在正文中引用编译器版本、程序及命令。翻译时复用已登记的程序，避免复制代码。构建过程会为中英文文章分别生成 `index.md`，并生成 `sitemap.xml` 和 `/std/examples.json`。面向智能体的 `llms.txt` 提供英文编程入门指南和主题索引，`llms-full.txt` 收录全部英文文章和编程实例。
 
 更新 `Array.get` 示例时，编辑 `examples/std/array/get.panda` 和同目录下的 `get.stdout`。更新 `std.text.split` 时，使用同一根目录下的 `text/split`。全局函数放在 `prelude/` 下。函数名末尾的 `!` 在文件名中写作 `_mut`，`?` 写作 `_predicate`。
 
