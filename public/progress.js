@@ -1,4 +1,5 @@
 import './toggle-theme.js'
+import { inventory, percent } from './progress-metrics.js'
 import { setupNavigation } from './navigation.js'
 import { changesZh } from './progress-zh.js'
 
@@ -51,6 +52,138 @@ function overview(d) {
       el('strong', '', value), total, el('small', check.state, state(check.state)))))
   }
   return el('div', 'summary', summary, metrics)
+}
+
+function unavailable(d) {
+  return el('small', '', d.status === 'pending' ? t('Measuring…', '统计中…') : t('No data for this revision', '此提交暂无数据'))
+}
+
+function meter(label, value) {
+  const bar = el('progress', '')
+  bar.max = value.total || 1
+  bar.value = value.hit
+  bar.setAttribute('aria-label', label)
+  bar.hidden = !value.total
+  const count = n => n.toLocaleString(document.documentElement.lang)
+  return el('div', 'measure', el('span', '', label), el('strong', '', percent(value)), bar,
+    el('small', '', count(value.hit) + ' / ' + count(value.total)))
+}
+
+function coverage(d) {
+  const box = panel('coverage', t('Code coverage', '代码覆盖率'))
+  for (const [id, title, folder] of [
+    ['rust', t('Rust compiler', 'Rust 编译器'), ''],
+    ['std', t('Panda standard library', 'Panda 标准库'), 'sdk/std/'],
+    ['packages', t('SDK packages', 'SDK 包'), 'sdk/'],
+  ]) {
+    const group = d.coverage?.[id]
+    if (!group) {
+      box.append(el('div', 'missing', title, unavailable(d)))
+      continue
+    }
+    const second = id === 'rust' ? 'functions' : 'branches'
+    const label = id === 'rust' ? t('Functions', '函数') : t('Branches', '分支')
+    const pair = row => [meter(t('Lines', '代码行'), row.lines), meter(label, row[second])]
+    const entries = Object.entries(group.rows).sort(([, a], [, b]) =>
+      (b.lines.total - b.lines.hit) - (a.lines.total - a.lines.hit))
+    const unit = id === 'packages' ? t(' packages', ' 个包') : t(' files', ' 个文件')
+    const list = el('div', 'scroll')
+    const details = el('details', 'measured', el('summary', '', title,
+      el('small', '', entries.length + unit), ...pair(group.totals)), list)
+    details.ontoggle = () => {
+      if (!details.open || list.childElementCount) return
+      for (const [name, row] of entries) {
+        const target = (id === 'packages' ? 'tree/' : 'blob/') + d.sha + '/' + folder + name
+        list.append(el('div', 'source-row', link(repo + target, name + ' ↗'), ...pair(row)))
+      }
+    }
+    box.append(details)
+  }
+  const std = d.coverage?.std
+  if (std) box.append(el('p', 'note', t(
+    'LLVM tracks src/ during Cargo tests. Wasm runs sdk/std with console fixtures and ' + std.cases + ' inputs per generator. SDK packages use their own tests.',
+    'LLVM 统计 Cargo 测试对 src/ 的覆盖率。sdk/std 在 Wasm 上运行控制台用例和每组 ' + std.cases + ' 个生成输入。SDK 包独立运行各自的测试。')))
+  return box
+}
+
+function library(d) {
+  const box = panel('library', t('Standard library & built-ins', '标准库与内置项'))
+  if (!d.catalog?.length) {
+    box.append(unavailable(d))
+    return box
+  }
+  const { modules, names, totals, global, entries } = inventory(d.catalog)
+  const labels = {
+    fn: t('Functions', '函数'), method: t('Methods', '方法'), type: t('Types', '类型'),
+    effect: t('Effects', '效应'), cost: t('Costs', '成本'),
+  }
+  const metric = (n, name) => el('div', '', el('strong', '', String(n)), name)
+  box.append(el('div', 'library-totals', metric(names.length, t('std.* modules', 'std.* 模块')),
+    metric(totals.fn + totals.method, t('Callables', '可调用项')), metric(totals.type, labels.type)))
+  const breakdown = [
+    [t('Module functions', '模块函数'), totals.fn - global],
+    [t('Methods', '方法'), totals.method],
+    [t('Global functions', '全局函数'), global],
+  ]
+  for (const [label, count] of breakdown) {
+    const bar = el('progress', '')
+    bar.max = totals.fn + totals.method || 1
+    bar.value = count
+    bar.setAttribute('aria-label', label)
+    box.append(el('div', 'split', label, bar, el('b', '', String(count))))
+  }
+  const builtin = t('Built-ins', '内置项')
+  const nameOf = name => name === 'builtin' ? builtin : name
+  const table = el('table', 'api-counts', el('thead', '', el('tr', '',
+    ...[t('Module', '模块'), labels.fn, labels.method, labels.type].map(text => el('th', '', text)))))
+  const body = el('tbody', '')
+  const builtins = modules.get('builtin') || { fn: 0, method: 0, type: 0 }
+  const subtotal = el('tr', 'std-total', el('th', '', t('std.* total', 'std.* 合计')),
+    ...['fn', 'method', 'type'].map(k => el('td', '', String(totals[k] - builtins[k]))))
+  const row = name => {
+    const { fn, method, type } = modules.get(name)
+    return el('tr', '', el('th', '', nameOf(name)), ...[fn, method, type].map(n => el('td', '', String(n))))
+  }
+  body.append(...names.map(row), subtotal)
+  if (modules.has('builtin')) body.append(row('builtin'))
+  table.append(body)
+  box.append(el('details', '', el('summary', '', t('Counts by module', '按模块查看数量'), el('small', '',
+    'std.* · ' + (totals.fn + totals.method - builtins.fn - builtins.method) + t(' callables', ' 个可调用项') +
+    ' · ' + (totals.type - builtins.type) + t(' types', ' 个类型'))), table))
+  const search = el('input', '')
+  search.type = 'search'
+  search.placeholder = t('Name or signature', '名称或签名')
+  search.setAttribute('aria-label', search.placeholder)
+  const group = select(t('All modules', '所有模块'), [...modules.keys()].map(n => [n, nameOf(n)]), render)
+  const kind = select(t('All kinds', '所有类别'), Object.entries(labels), render)
+  const list = el('div', 'scroll')
+  const count = el('small', '')
+  function render() {
+    const q = search.value.trim().toLowerCase()
+    const matches = entries.filter(r => (!kind.value || kind.value === r.kind) &&
+      (!group.value || group.value === r.module) &&
+      [r.name, r.receiver, ...r.signatures].join(' ').toLowerCase().includes(q))
+    count.textContent = matches.length + ' / ' + entries.length
+    list.replaceChildren()
+    for (const r of matches) {
+      const row = el('div', 'entry', r.name, el('small', '', labels[r.kind]))
+      if (r.kind === 'fn' || r.kind === 'method') {
+        for (const form of r.signatures) row.append(el('code', '', form))
+        for (const key of ['uses', 'fails'])
+          if (r[key].length) row.append(el('code', '', key + ' ' + r[key].join(', ')))
+      }
+      list.append(row)
+    }
+    if (!matches.length) list.append(t('No matches.', '没有匹配项。'))
+  }
+  search.oninput = render
+  const directory = el('details', 'api-directory', el('summary', '', t('API directory', 'API 目录'), count),
+    el('div', 'filters', group, kind, search), list)
+  directory.ontoggle = () => { if (directory.open && !list.childElementCount) render() }
+  box.append(directory, el('p', 'note', t(
+    'Each qualified name counts once, including alternate signatures. The catalog also lists ' + totals.effect + ' effects and ' + totals.cost + ' cost markers.',
+    '同一完整名称的多种签名只计一次。目录还收录了 ' + totals.effect + ' 个效应和 ' + totals.cost + ' 个成本标记。')))
+  return box
 }
 
 function contracts(d) {
@@ -257,7 +390,7 @@ let loading = false
 let error = false
 const root = () => document.querySelector('#dashboard')
 function display(data) {
-  root().replaceChildren(overview(data), el('div', 'panels', contracts(data), trend(data.history),
+  root().replaceChildren(overview(data), el('div', 'panels', coverage(data), library(data), contracts(data), trend(data.history),
     roadmap(data), changes(data), pins(data), ecosystem(data)), suites(data))
 }
 function message() {
