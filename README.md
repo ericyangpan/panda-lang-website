@@ -11,7 +11,7 @@
 
 This repository contains the source for the **Panda website**, available in [English](https://dotpanda.dev/) and [Simplified Chinese](https://dotpanda.dev/zh/).
 
-Node.js 24 and npm build static HTML, Markdown, CSS, JavaScript and search indexes for both languages. Browser examples run locally in WebAssembly. Static assets are served from `dist/`. The Inter and JetBrains Mono fonts include their SIL Open Font Licenses in `public/assets/`.
+Astro renders the site as static HTML using TypeScript and Tailwind CSS. The build runs on Node.js 24 and npm and generates Markdown and search indexes for both languages. Browser examples run locally in WebAssembly. Static assets are served from `dist/`. The Inter and JetBrains Mono fonts include their SIL Open Font Licenses in `public/assets/`.
 
 The [development dashboard](https://dotpanda.dev/progress/) follows the compiler’s `main` branch across documentation editions. The Worker serves `/api/progress` from the public `progress-data` branch of `panda-prime/panda`. Visible dashboards check for updates every minute. Upstream caching can delay results. The report identifies its commit and Linux workflow run. Release verification is recorded separately in `/ecosystem.json`.
 
@@ -25,7 +25,28 @@ npm test
 npm run preview
 ```
 
-`npm test` builds the site, runs the checked-in WebAssembly modules and checks links, anchors, translations, catalog coverage, example text, command groups, search indexes and recorded input hashes. It requires no compiler checkout. Changes to compiler-facing inputs require a new successful compiler check.
+`npm test` checks Astro and TypeScript, builds the site, runs the checked-in WebAssembly modules and checks links, anchors, translations, catalog coverage, example text, command groups, search indexes and recorded input hashes. It requires no compiler checkout. Changes to compiler-facing inputs require a new successful compiler check.
+
+Run the browser tests against the current `dist/` build. Playwright starts a local Wrangler server. On Linux, add `--with-deps` to the install command if the system libraries are missing.
+
+```sh
+npx playwright install --only-shell chromium webkit
+npm run test:browser
+```
+
+The browser suite compares header screenshots and measures the navigation, content and footer across page types in both languages. It also checks search, version links, language switching, the mobile menu, theme persistence and the interactive examples. Set `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome` to use a local Chrome installation.
+
+### Layout and styling
+
+The pages in `src/pages/` share `src/layouts/Site.astro` and the navigation, search and footer in `src/components/`. TypeScript models in `src/lib/` supply the page data. `src/styles/site.css` defines the Tailwind theme and the shared `wrap` class. Every page uses the same fluid gutters. The header and footer use the standard width on all routes.
+
+| Content | Maximum width | Template classes |
+| --- | --- | --- |
+| About | 50rem | `wrap max-w-reading` |
+| Home, developer tools and design system | 75rem | `wrap` |
+| Guides, standard library, Cookbook and development dashboard | 90rem | `wrap max-w-wide` |
+
+`npm run build` uses `scripts/build.js` to render the Astro pages, generate the Markdown and agent files, and assemble self-contained editions. Browser modules in `public/` load from their own edition. Only the root site offers the current installer.
 
 ## Authoring
 

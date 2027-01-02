@@ -11,7 +11,7 @@
 
 本仓库包含 **Panda 官网**的源代码。访问官网的[英文版](https://dotpanda.dev/)或[简体中文版](https://dotpanda.dev/zh/)。
 
-使用 Node.js 24 和 npm 生成中英文两版的静态 HTML、Markdown、CSS、JavaScript 和搜索索引。浏览器中的示例通过 WebAssembly 在本地运行。静态资源来自 `dist/` 目录。Inter 和 JetBrains Mono 字体的 SIL 开放字体许可证保存在 `public/assets/` 中。
+官网使用 Astro、TypeScript 和 Tailwind CSS 生成静态 HTML。构建环境为 Node.js 24 和 npm，同时生成中英文 Markdown 和搜索索引。浏览器中的示例通过 WebAssembly 在本地运行。静态资源来自 `dist/` 目录。Inter 和 JetBrains Mono 字体的 SIL 开放字体许可证保存在 `public/assets/` 中。
 
 [开发进展](https://dotpanda.dev/zh/progress/)跟踪编译器的 `main` 分支，各文档版本显示同一份开发数据。Worker 从 `panda-prime/panda` 的公开分支 `progress-data` 读取结果，通过 `/api/progress` 提供给看板。页面可见时每分钟检查一次更新，上游缓存可能造成延迟。报告标明提交和 Linux 工作流，跨平台发布记录另见 `/ecosystem.json`。
 
@@ -25,7 +25,28 @@ npm test
 npm run preview
 ```
 
-`npm test` 会构建网站，运行仓库中的 WebAssembly 模块，并检查链接、锚点、翻译、API 目录覆盖范围、示例文本、命令组、搜索索引和已记录的输入文件哈希值。这一步无需在本地检出编译器仓库。修改与编译器相关的输入后，必须重新通过编译器验证。
+`npm test` 会先检查 Astro 和 TypeScript，然后构建网站，运行仓库中的 WebAssembly 模块，并检查链接、锚点、翻译、API 目录覆盖范围、示例文本、命令组、搜索索引和已记录的输入文件哈希值。这一步无需在本地检出编译器仓库。修改与编译器相关的输入后，必须重新通过编译器验证。
+
+浏览器测试使用当前 `dist/` 目录中的构建产物。Playwright 会启动本地 Wrangler 服务。如果 Linux 缺少浏览器依赖的系统库，可在安装命令中加上 `--with-deps`。
+
+```sh
+npx playwright install --only-shell chromium webkit
+npm run test:browser
+```
+
+浏览器测试会对比中英文各类页面的页头截图，测量导航、正文和页脚的位置与宽度，并检查搜索、版本链接、语言切换、手机菜单、主题记忆和在线示例。设置 `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome` 可使用本机安装的 Chrome。
+
+### 布局与样式
+
+`src/pages/` 中的页面共用 `src/layouts/Site.astro` 布局，以及 `src/components/` 中的导航、搜索和页脚组件。`src/lib/` 中的 TypeScript 模块提供页面数据。`src/styles/site.css` 定义 Tailwind 主题和全站容器 `wrap`。各页使用相同的自适应边距，页头与页脚始终采用标准宽度。
+
+| 内容 | 最大宽度 | 模板类名 |
+| --- | --- | --- |
+| 关于 | 50rem | `wrap max-w-reading` |
+| 首页、开发工具、设计系统 | 75rem | `wrap` |
+| 开发文档、标准库、编程实例、开发进展 | 90rem | `wrap max-w-wide` |
+
+`npm run build` 通过 `scripts/build.js` 渲染 Astro 页面，生成 Markdown 和智能体文档，并打包各个独立版本。浏览器脚本位于 `public/`，从所在版本的目录加载。只有主站提供当前安装包。
 
 ## 编写文档
 
