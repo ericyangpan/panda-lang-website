@@ -1,0 +1,17 @@
+{
+  "compilerVersion": "0.25.3",
+  "sourceRevisions": {
+    "website": "e1fe07ff976b4cc0acfc20dbd544342ce9f9fe13",
+    "compiler": "b1f7edd294e7009525824e70145ca721d8758549",
+    "tooling": "e54304608b2fe918060211af1480b7d08a868407"
+  },
+  "entrypointSha256": {
+    "capabilities.json": "8763f4cd4c8dc3e76048abee4798e9ae888e5bf9834cbe96f7901351866f0ba1",
+    "std/examples.json": "28ffa8263d144be8a120f1cc03342e6f11e981f2ad853c7eb10ebecf1f59f4d8",
+    "cookbook/examples.json": "ebba464496aa6577294e7ad13ab5e9f03de01e61bb5b7d4ca8e60b04cf34835f"
+  },
+  "releaseEdition": {
+    "website": "5666ac9958d829dd57e7328436c92e75d14708f2",
+    "sha256": "30b5ea8da37cfdb155c073520551591f390265c17482e7c59ef565f266350bb8"
+  }
+}

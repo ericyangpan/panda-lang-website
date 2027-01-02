@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { checkBaseline, checkProduction, inventory } from './site-release.js'
+import { checkBaseline, checkPreview, checkProduction, inventory } from './site-release.js'
 import { siteOptions } from './deploy.js'
 
 const inputs = {
@@ -57,4 +57,14 @@ test('the site digest covers every asset except its own receipt', (t) => {
   assert.deepEqual(inventory(root), before)
   writeFileSync(join(root, 'index.html'), '.Panda')
   assert.notEqual(inventory(root).sha256, before.sha256)
+})
+
+test('a preview requires matching verification inputs and all three catalogs', () => {
+  const sourceRevisions = { website: 'a'.repeat(40), compiler: 'b'.repeat(40), tooling: 'c'.repeat(40) }
+  const entrypointSha256 = { ...files, 'cookbook/examples.json': 'tasks' }
+  const preview = { sourceRevisions, compilerVersion: inputs.compiler, entrypointSha256 }
+  checkPreview(preview, inputs, inputs, entrypointSha256)
+  assert.throws(() => checkPreview(preview, inputs, { ...inputs, sha256: {} }, entrypointSha256))
+  for (const key of Object.keys(entrypointSha256))
+    assert.throws(() => checkPreview(preview, inputs, inputs, { ...entrypointSha256, [key]: 'changed' }))
 })

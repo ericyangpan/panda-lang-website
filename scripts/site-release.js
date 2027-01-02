@@ -7,6 +7,7 @@ import {
 import { tmpdir } from 'node:os'
 import { join, relative, resolve } from 'node:path'
 import { preserveArchives } from './archives.js'
+import { checkBundle } from './bundle.js'
 import { evidence } from './verification.js'
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
@@ -35,9 +36,23 @@ export function checkProduction(baseline, live) {
   assert.deepEqual(live, baseline, 'The deployed compiler changed. Refresh the release baseline.')
 }
 
+export function checkPreview(preview, verified, current, files) {
+  assert.equal(preview.compilerVersion, current.compiler)
+  assert.deepEqual(current, verified, 'Preview inputs differ from the verified website commit')
+  for (const key of ['compiler', 'website', 'tooling']) assert.match(preview.sourceRevisions[key], sha)
+  for (const name of ['capabilities.json', 'std/examples.json', 'cookbook/examples.json'])
+    assert.equal(files[name], preview.entrypointSha256[name], 'Changed ' + name)
+}
+
+const entrypoints = ['capabilities.json', 'std/examples.json', 'cookbook/examples.json',
+  'llms.txt', 'llms-full.txt', 'versions.json', 'install.sh']
+const hashes = (dir, names = entrypoints) =>
+  Object.fromEntries(names.map(name => [name, hash(join(dir, name))]))
+
 // Rebuild only reviewed historical snapshots. The importer checks the actual
 // tree and page list, then the pinned release digest binds them to production.
-function addArchive(version, revision, digest) {
+function addArchive(version, revision, digest, validate) {
+  assert.match(revision, sha)
   const dir = mkdtempSync(join(tmpdir(), 'panda-edition-'))
   try {
     git('worktree', 'add', '--detach', dir, revision)
@@ -47,6 +62,7 @@ function addArchive(version, revision, digest) {
       const source = join(dir, 'dist')
       assert.deepEqual(json(join(source, 'archive-receipt.json')).trees, { [version]: digest },
         'Archived documentation changed for ' + version)
+      validate?.(source)
       preserveArchives('dist', [source])
     } finally {
       git('worktree', 'remove', '--force', dir)
@@ -84,25 +100,50 @@ export function packageSite() {
   const source = release.sourceRevisions.website
   assert.match(source, sha)
   const verified = JSON.parse(git('show', source + ':verification.json'))
-  const entrypoints = ['capabilities.json', 'std/examples.json', 'llms.txt', 'llms-full.txt', 'versions.json']
-  const hashes = () => Object.fromEntries(entrypoints.map((name) => [name, hash(join('dist', name))]))
-  checkBaseline(release, archives, verified, evidence(), hashes())
+  const current = evidence()
+  let preview
+  if (current.compiler === release.compilerVersion) {
+    checkBaseline(release, archives, verified, current, hashes('dist'))
+  } else {
+    // Preserve the last published release edition, including independent UI updates.
+    // The tagged preview has its own compiler evidence, never cross-platform status.
+    preview = json('release/preview.json')
+    const { website } = preview.sourceRevisions
+    assert.match(website, sha)
+    checkPreview(preview, JSON.parse(git('show', website + ':verification.json')), current, hashes('dist'))
+    const edition = preview.releaseEdition
+    addArchive(release.compilerVersion, edition.website, edition.sha256, dir => {
+      const previous = JSON.parse(git('show', edition.website + ':verification.json'))
+      checkBaseline(release, archives, verified, previous, hashes(dir, ['capabilities.json', 'std/examples.json']))
+    })
+  }
   for (const [version, commit] of Object.entries(archives))
     addArchive(version, commit, release.website.editions[version])
   copyFileSync('release/ecosystem.json', 'dist/ecosystem.json')
-  const record = {
-    format: 1,
-    website: revision,
-    compilerVersion: release.compilerVersion,
-    compilerRelease: { url: '/ecosystem.json', sha256: hash('dist/ecosystem.json') },
-    editions: json('dist/archive-receipt.json').trees,
-    entrypointSha256: hashes(),
-    ...inventory('dist'),
-  }
-  writeFileSync('dist/site.json', JSON.stringify(record, null, 2) + '\n', { flag: 'wx' })
+  const record = writeSiteRecord('dist', revision, preview?.sourceRevisions)
   assert.equal(clean(), revision, 'Checkout changed during build')
   console.log('Website', revision, '·', record.files, 'files ·', record.sha256)
   return resolve('dist')
+}
+
+export function writeSiteRecord(root, revision, previewSources) {
+  const release = json(join(root, 'ecosystem.json'))
+  const record = {
+    format: 1,
+    website: revision,
+    compilerVersion: json(join(root, 'versions.json')).preview,
+    previewSources,
+    compilerRelease: {
+      compilerVersion: release.compilerVersion,
+      url: '/ecosystem.json', sha256: hash(join(root, 'ecosystem.json')),
+    },
+    editions: json(join(root, 'archive-receipt.json')).trees,
+    entrypointSha256: hashes(root),
+    ...checkBundle(root),
+    ...inventory(root),
+  }
+  writeFileSync(join(root, 'site.json'), JSON.stringify(record, null, 2) + '\n', { flag: 'wx' })
+  return record
 }
 
 if (import.meta.main) packageSite()

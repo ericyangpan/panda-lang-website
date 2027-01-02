@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+// Both standalone and compiler deployments replace the entire Workers asset set.
+export function checkBundle(root) {
+  const read = path => readFileSync(join(root, path), 'utf8')
+  const index = JSON.parse(read('versions.json'))
+  const cookbook = JSON.parse(read('cookbook/examples.json'))
+  const tasks = Object.keys(cookbook.examples)
+  assert.equal(index.preview, cookbook.compiler)
+  assert.ok(tasks.length >= 100, 'Incomplete Cookbook')
+  const { version, sha256 } = JSON.parse(readFileSync('release/macos/release.json'))
+  const pkg = `https://github.com/panda-prime/panda/releases/download/v${version}/Panda-${version}-macOS-arm64.pkg`
+  const script = read('install.sh')
+  assert.ok(script.includes(pkg) && script.includes(sha256), 'Unexpected installer')
+  assert.ok(!existsSync(join(root, 'downloads')), 'Retired downloads')
+  assert.doesNotMatch(read('_redirects'), /^\/downloads\//m)
+  for (const file of ['install.css', 'install.js', 'tools.css', 'tools.js',
+    'progress.js', 'progress-metrics.js', 'progress-zh.js', 'progress.css'])
+    assert.ok(read(file).length, file)
+  for (const lang of ['', 'zh/']) {
+    const home = read(lang + 'index.html')
+    for (const href of [pkg, pkg + '.sha256', '/install.sh',
+      ...['tools', 'progress', 'cookbook'].map(section => '/' + lang + section + '/')])
+      assert.ok(home.includes('href="' + href + '"'), 'Missing ' + href)
+    for (const section of ['docs', 'std', 'cookbook', 'tools', 'progress', 'about', 'design',
+      ...tasks.map(id => 'cookbook/' + id)]) {
+      const path = lang + section + '/'
+      assert.ok(index.versions[0].pages.includes('/' + path), path)
+      for (const file of ['index.html', 'index.md'])
+        assert.ok(read(path + file).length, path + file)
+    }
+  }
+  return { tasks: tasks.length, installer: { version, sha256 } }
+}
+
+export function checkUpgrade(live, next, head) {
+  assert.equal(next.website, head, 'Only the current GitHub main commit may be published')
+  for (const [version, digest] of Object.entries(live.editions)) {
+    assert.ok(Object.hasOwn(next.editions, version), 'Missing edition ' + version)
+    if (version !== next.compilerVersion)
+      assert.equal(next.editions[version], digest, 'Archive changed for ' + version)
+  }
+  assert.ok(next.tasks >= (live.tasks ?? 100), 'Cookbook lost tasks')
+}
