@@ -11,6 +11,7 @@ export function siteFooter(zh, isHome = false) {
     ${brand(isHome ? '#overview' : home)}
     <div class="project-links">
       <a href="${home}about/">${zh ? '关于' : 'About'}</a>
+      <a href="${home}progress/">${zh ? '开发进展' : 'Development'}</a>
       <a href="/LICENSE.txt" rel="license">${zh ? 'MIT 许可证' : 'MIT License'}</a>
     </div>
     <div class="footer-actions">

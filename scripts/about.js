@@ -15,6 +15,7 @@ export function aboutPage(base, zh, version) {
     [github, local('Language and compiler', '语言与编译器'), 'panda-prime/panda'],
     [tooling, local('Editor tools', '编辑器工具'), 'panda-prime/tooling'],
     [website, local('Website and docs', '官网与文档'), 'panda-prime/website'],
+    [home + 'progress/', local('Development', '开发进展'), local('Main branch checks and milestones', '主分支验证与里程碑')],
     [home + 'design/', local('Design system', '设计系统'), local('Logos, colors and typography', '图标、字标、色彩与字体')],
   ]
   const main = `<main class="wrap about" id="about">

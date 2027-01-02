@@ -33,3 +33,9 @@
 
 /zh/about/*.md
   Content-Type: text/markdown; charset=utf-8
+
+/progress/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/zh/progress/*.md
+  Content-Type: text/markdown; charset=utf-8

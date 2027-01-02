@@ -1,7 +1,7 @@
 import { brand, icons } from './brand.js'
 import { languageSwitch, repositoryLink, siteFooter, versionChooser } from './docs-template.js'
 
-export function projectPage({ base, zh, version, section, title, description, main, md }) {
+export function projectPage({ base, zh, version, section, script = "project", title, description, main, md }) {
   const home = zh ? '/zh/' : '/'
   const path = section + '/'
   const url = home + path
@@ -19,7 +19,7 @@ ${icons}
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/${section}.css">
-<script type="module" src="/project.js"></script>
+<script type="module" src="/${script}.js"></script>
 </head>
 <body id="overview">
 <header>
