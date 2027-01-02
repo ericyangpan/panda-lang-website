@@ -1,25 +1,25 @@
 {
   "channel": "development",
-  "compilerVersion": "0.25.0",
+  "compilerVersion": "0.26.0",
   "editors": {
-    "compiler": "0.25.0",
+    "compiler": "0.26.0",
     "files": 18,
     "platform": "linux-x86_64",
-    "sha256": "ddf96d6eead0b05c5c4832a9baef6f6c0386df9fdad47cbe50d828749c6ce0a9",
+    "sha256": "6f0ad802e104163303db01dd2c1375a6b534fd290aaa8d1d21cff89e390194de",
     "textMateSha256": "e7c1c616dd8a67071ac732966f0fa845266f82227065a21632cf5994fa9d3f30",
-    "version": "0.2.0",
-    "vsixSha256": "49556f5e9f14e23f6e5a10ef3c4c247b84936f748e220234b88d21638fa1967d"
+    "version": "0.26.0",
+    "vsixSha256": "03c3376de21d81e766dce53d244701b8899efda56387c9d3b952cbcdcec2f03a"
   },
   "evidence": {
     "files": 6,
-    "sha256": "afabf06199cc38d8f02ceaa5d9ee310a1d76f187acc1c95d964aed2742bbba7d"
+    "sha256": "d534dacf2110d3b070c3c998d9aba4559b658c09690b00c8926f93f69c2eae65"
   },
   "format": 1,
   "kits": {
     "linux-x86_64": {
-      "compilerSha256": "8a851a03b8142a64e5d13dd134e42c076dcdbebe642755370f7a65b6e3cb3441",
-      "file": "panda-0.25.0-linux-x86_64.zip",
-      "sha256": "ebdc6112f87e22d5693e46d52723da0469c4ddb91dfe1b26c3954d9e7389c6d0",
+      "compilerSha256": "fa0436dd497fe537cd7b5d28817d583961ec2b9fc2d6af624f8c11a616e839a2",
+      "file": "panda-0.26.0-linux-x86_64.zip",
+      "sha256": "4c109d6ac9027678637115d5345ae70fd0d2d7fce7bfe1ab2c389506b3c76e15",
       "toolchain": {
         "node": "v22.24.0",
         "python": "3.13.18",
@@ -27,9 +27,9 @@
       }
     },
     "macos-arm64": {
-      "compilerSha256": "affc9054e5816fc46f43b6be483f4d480bdd5a72917a39fbba847444afa4754f",
-      "file": "panda-0.25.0-macos-arm64.zip",
-      "sha256": "9bdbcaae01d1f93457900d8a2012fc5b7ba53555ad78b4dcf2e0264569280e73",
+      "compilerSha256": "9332588db0e7e670a6506293cf64b5c565fa12ec467854ee7e814b0d71b39efb",
+      "file": "panda-0.26.0-macos-arm64.zip",
+      "sha256": "7c1445a6e9326c5abcd2b0c994c122755ca1ce3244fb3a99f4f120923caa8981",
       "toolchain": {
         "node": "v22.24.0",
         "python": "3.13.17",
@@ -37,9 +37,9 @@
       }
     },
     "windows-x86_64": {
-      "compilerSha256": "555f375df44639e56c17fc9faa2d5c66ccebb86294042b6f10904f24250c46f0",
-      "file": "panda-0.25.0-windows-x86_64.zip",
-      "sha256": "ccae3bbadad51554877b26011001df824ae3766c0cdd7f8ba5d004779d363751",
+      "compilerSha256": "a454707b7c3e91d7b8926dd0d6ee536f61062902e043b3541156c8a62a506f26",
+      "file": "panda-0.26.0-windows-x86_64.zip",
+      "sha256": "914b43d02de89aa6e1f3db8a28d93c570ee439f6bfd74f7a1bec6ae8fe99722a",
       "toolchain": {
         "node": "v22.24.0",
         "python": "3.13.17",
@@ -48,32 +48,34 @@
     }
   },
   "portable": {
-    "hostRuns": 381,
+    "hostRuns": 432,
     "libraries": 4,
-    "wasm": 37
+    "wasm": 42
   },
   "sourceRevisions": {
-    "compiler": "da995a6aec2b5ec7330f9e51e534354b74e2c2a2",
-    "tooling": "5371257d7042713d0ec545cb49c671812a969652",
-    "website": "aa457914162b57ac4cf31dcba534a4b8129a2768"
+    "compiler": "57c7cfb72e99ddef7e148dbb05a5e5c589f5e842",
+    "tooling": "e292418afaf74b75f17d6ae2fa32727df7309b4f",
+    "website": "2da0e7a9cbca70e0090f504ebc7b163d4e8cf62a"
   },
   "verificationScope": "cross-platform",
   "website": {
-    "base": "/v/0.25.0/",
+    "base": "/v/0.26.0/",
     "editions": {
-      "0.24.0": "6ff24f39a1a2356a8212a21327082bf1e22a62d7ff64373a1764a859e28ed1c0",
-      "0.25.0": "7ad2190cae39a39535c11336a5d86d8790a1a640e8791baa94fdf0a4881cec00"
+      "0.24.0": "ee58b57d17d9a51d556d88a7476c12cb0bc6837ccb7831ce46b3eba7725ed539",
+      "0.25.0": "39b16294ed87d5c5a42774b269146952784e66ea7abc9ffe2459ac1f74b7846f",
+      "0.25.3": "e51df741c6a0ab1f49fb448fcd462538344f7f9e369f981c087f44fac514936a",
+      "0.26.0": "872e84803c8572e20746a27e242087d4d97595c521476b620b3259baaec25114"
     },
     "entrypointSha256": {
-      "capabilities.json": "5a774062cabcc542edf4a3bc020c54dda92c7a66e2811058aa37202e7aa869cd",
-      "llms-full.txt": "08da266b86ee1501285e10219c4ce9de3a588c60aea7b3004d0a97ada858452b",
-      "llms.txt": "f664338c881b32353491b7684f82230ac8e7e3d8b6bb464a73dce38f6ffb49c5",
-      "std/examples.json": "279d1ef0acdc7650c75b0678204d73f7bf13d355e784f98a006221c73bd5ce94",
-      "versions.json": "2ab86a2b02a24a5b0e6a8365da2743ad5edc7ab270991cba3ee052e2bf9ea841"
+      "capabilities.json": "658476d5d13af7f4dbe4448afb0ac3236aca303a6ce64778eea729e51acc7e19",
+      "llms-full.txt": "80a6c9063efedacf61270e439fdc988739aff03afae85705384c7a205c3f89e3",
+      "llms.txt": "3a8cac6643636a63f34670c6e826177b4453d5015945e474c25c0967552ccffc",
+      "std/examples.json": "47240c15b2122d417f293903574eb765fd57d885643df9ad4f732d0fbc575b40",
+      "versions.json": "e93bd60fee4a7b94338c6df5b5751742536ad3673ea08f7ba737b172f642f0a4"
     },
-    "examples": 150,
-    "files": 548,
-    "sha256": "71be2a672713732007d1a0e591aff869eb19fadb65aeefb8b625dba71021dd42",
-    "symbols": 192
+    "examples": 173,
+    "files": 2684,
+    "sha256": "b32e99c07a44bab23f4b50612adbf2aaa0af446c2d105e716201beb9b93dbd6b",
+    "symbols": 215
   }
 }
