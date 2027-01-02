@@ -1,5 +1,5 @@
 import './toggle-theme.js'
-import { inventory, percent } from './progress-metrics.js'
+import { inventory, percent, trendDelta, trendSeries } from './progress-metrics.js'
 import { setupNavigation } from './navigation.js'
 import { changesZh } from './progress-zh.js'
 
@@ -220,6 +220,134 @@ function contracts(d) {
   return box
 }
 
+function timeline(d) {
+  const rows = d.timeline || []
+  const box = panel('timeline', t('Version trends', '版本趋势'))
+  if (!rows.length) {
+    box.append(unavailable(d))
+    return box
+  }
+  const labels = {
+    lines: t('Line coverage', '行覆盖率'), functions: t('Function coverage', '函数覆盖率'),
+    branches: t('Branch coverage', '分支覆盖率'), modules: t('std.* modules', '标准库模块'),
+    callables: t('All callables', '可调用项'), types: t('All types', '类型'),
+    moduleFns: t('Module functions', '模块函数'), methods: t('Methods', '方法'),
+    stdCalls: t('std.* callables', '标准库可调用项'), stdMethods: t('std.* methods', '标准库方法'),
+    stdTypes: t('std.* types', '标准库类型'), globals: t('Global functions', '全局函数'),
+    builtinMethods: t('Built-in methods', '内置方法'), builtinTypes: t('Built-in types', '内置类型'),
+    effects: t('Effects', '效应'), costs: t('Costs', '成本标记'),
+  }
+  function picker(label, choices, update) {
+    return select(label, choices, update, false)
+  }
+  const scope = picker(t('Coverage', '覆盖率范围'), [
+    ['rust', t('Rust compiler', 'Rust 编译器')], ['std', t('Panda standard library', 'Panda 标准库')],
+    ['packages', t('SDK packages', 'SDK 包')],
+  ], render)
+  const group = picker(t('API scope', 'API 范围'), [
+    ['all', t('Standard library & built-ins', '标准库与内置项')],
+    ['std', t('Standard library only', '仅标准库')], ['builtin', t('Built-ins only', '仅内置项')],
+  ], render)
+  const version = picker(t('Inspect version', '查看版本'),
+    rows.map((row, i) => [String(i), 'v' + row.version]), () => inspect(version.selectedIndex))
+  const source = link('', '')
+  const run = link('', t('Checks ↗', '验证记录 ↗'))
+  const grid = el('div', 'time-grid')
+  const table = el('div', 'time-table')
+  const baseline = el('p', 'note', t('Only one version has this coverage measurement so far.',
+    '这组覆盖率目前只有一个版本的实测值。'))
+  const detail = el('details', '', el('summary', '', t('Data by version', '逐版本数据'), el('small', '', String(rows.length))), table)
+  box.append(el('div', 'filters', scope, group, el('div', 'time-version', version, source, run)), baseline, grid, detail,
+    el('p', 'note', t(
+      'Each row has its own scale. Gaps indicate missing data. Linux tests use each version’s own suite. The catalog starts at 0.12.0 and includes methods from 0.17.0, increasing the callable count. Panda coverage starts at 0.25.3.',
+      '各行独立缩放，空白处无数据。每个版本在 Linux 上运行当时的测试集。编译器自 0.12.0 提供目录，0.17.0 起将方法计入可调用项。Panda 源码覆盖率始于 0.25.3。')))
+  let index = rows.length - 1
+  let series
+  const x = i => rows.length === 1 ? 500 : i * 1000 / (rows.length - 1)
+  const value = (s, i) => s.values[i] == null ? '—' : s.counts ? percent(s.counts[i]) : String(s.values[i])
+  function svg(tag, attrs) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag)
+    for (const [key, v] of Object.entries(attrs)) node.setAttribute(key, v)
+    return node
+  }
+  function spark(s) {
+    const graph = svg('svg', { viewBox: '0 0 1000 44', preserveAspectRatio: 'none', 'aria-hidden': true })
+    const points = s.values.filter(v => v != null)
+    const top = Math.max(...points, 1)
+    const bottom = s.counts && points.length ? Math.min(...points) : 0
+    const y = v => top === bottom ? 22 : 38 - 32 * (v - bottom) / (top - bottom)
+    let path = ''
+    s.values.forEach((v, i) => {
+      if (v == null) return
+      path += (s.values[i - 1] == null ? 'M' : 'L') + x(i) + ' ' + y(v)
+    })
+    graph.append(svg('path', { d: path, class: 'time-line' }))
+    const mark = svg('line', { y1: 0, y2: 44, class: 'time-mark' })
+    graph.append(mark)
+    const dots = s.values.map((v, i) => {
+      if (v == null) return
+      const dot = svg('line', { x1: x(i), x2: x(i), y1: y(v), y2: y(v), class: 'time-dot' })
+      graph.append(dot)
+      return dot
+    })
+    const score = el('b', '')
+    const change = el('span', '')
+    const raw = el('small', '')
+    const plot = el('div', 'time-plot', graph)
+    const pick = e => {
+      const { left, width } = plot.getBoundingClientRect()
+      const i = Math.round((e.clientX - left) / width * (rows.length - 1))
+      if (i !== index && rows[i]) inspect(i)
+    }
+    plot.onpointermove = e => { if (e.pointerType === 'mouse') pick(e) }
+    plot.onclick = pick
+    grid.append(el('div', 'time-row', el('span', 'time-label', labels[s.key], raw), plot, score, change))
+    return i => {
+      mark.setAttribute('x1', x(i))
+      mark.setAttribute('x2', x(i))
+      for (const [j, dot] of dots.entries()) dot?.classList.toggle('chosen', i === j)
+      score.textContent = value(s, i)
+      const counts = s.counts?.[i]
+      raw.textContent = counts?.total ? counts.hit.toLocaleString() + ' / ' + counts.total.toLocaleString() : ''
+      const diff = trendDelta(s, i)
+      change.className = 'time-diff' + (diff > 0 ? ' up' : diff < 0 ? ' down' : '')
+      change.textContent = diff == null ? '—' : (diff > 0 ? '+' : '') + diff +
+        (s.counts ? t(' pp', ' 个百分点') : '')
+    }
+  }
+  function inspect(i) {
+    index = i
+    version.selectedIndex = i
+    source.href = repo + 'commit/' + rows[i].sha
+    source.textContent = rows[i].sha.slice(0, 7)
+    run.href = repo + 'actions/runs/' + rows[i].run
+    for (const s of series) s.update(i)
+  }
+  function render() {
+    grid.replaceChildren()
+    const axis = el('div', 'time-axis')
+    const ticks = Math.min(5, rows.length)
+    for (let i = 0; i < ticks; i++) {
+      const j = Math.round(i * (rows.length - 1) / Math.max(1, ticks - 1))
+      axis.append(el('span', '', rows[j].version))
+    }
+    grid.append(el('small', '', t('Metric', '指标')), axis, el('small', '', t('Value', '数值')),
+      el('small', '', t('vs. previous', '较上版')))
+    series = trendSeries(rows, scope.value, group.value)
+    baseline.hidden = series[0].values.filter(v => v != null).length !== 1
+    for (const s of series) s.update = spark(s)
+    inspect(index)
+    const head = el('tr', '', el('th', '', t('Version', '版本')),
+      ...series.map(s => el('th', '', labels[s.key])))
+    const body = el('tbody', '')
+    rows.forEach((r, i) => body.prepend(el('tr', '', el('th', '', link(repo + 'commit/' + r.sha, r.version)),
+      ...series.map(s => el('td', '', value(s, i))))))
+    table.replaceChildren(el('table', 'api-counts', el('thead', '', head), body))
+  }
+  render()
+  return box
+}
+
 function trend(rows) {
   const max = Math.max(...rows.map(r => r.core + r.extra))
   const chart = el('div', 'chart')
@@ -276,10 +404,10 @@ function roadmap(d) {
   return box
 }
 
-function select(label, choices, update) {
+function select(label, choices, update, includeAll = true) {
   const control = el('select', '')
   control.setAttribute('aria-label', label)
-  control.add(new Option(label, ''))
+  if (includeAll) control.add(new Option(label, ''))
   for (const [value, text] of choices) control.add(new Option(text, value))
   control.onchange = update
   return control
@@ -390,7 +518,7 @@ let loading = false
 let error = false
 const root = () => document.querySelector('#dashboard')
 function display(data) {
-  root().replaceChildren(overview(data), el('div', 'panels', coverage(data), library(data), contracts(data), trend(data.history),
+  root().replaceChildren(overview(data), el('div', 'panels', coverage(data), library(data), timeline(data), contracts(data), trend(data.history),
     roadmap(data), changes(data), pins(data), ecosystem(data)), suites(data))
 }
 function message() {
