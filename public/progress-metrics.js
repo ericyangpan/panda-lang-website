@@ -22,3 +22,30 @@ export function inventory(symbols) {
   const global = modules.get('builtin')?.fn || 0
   return { modules, names, totals, global, entries }
 }
+
+// Unmeasured versions stay in their original position on the shared time axis.
+export function trendSeries(rows, scope, group) {
+  const measures = ['lines', scope === 'rust' ? 'functions' : 'branches'].map(key => {
+    const counts = rows.map(r => r.coverage?.[scope]?.[key])
+    return { key, counts, values: counts.map(c => c?.total ? 100 * c.hit / c.total : null) }
+  })
+  const keys = {
+    all: ['modules', 'callables', 'moduleFns', 'methods', 'types'],
+    std: ['modules', 'stdCalls', 'moduleFns', 'stdMethods', 'stdTypes'],
+    builtin: ['globals', 'builtinMethods', 'builtinTypes', 'effects', 'costs'],
+  }
+  const api = rows.map(({ api: a }) => a && ({
+    ...a, moduleFns: a.functions,
+    callables: a.functions + (a.methods ?? 0) + a.globals,
+    stdCalls: a.functions + (a.stdMethods ?? 0),
+    builtinMethods: a.methods == null ? null : a.methods - a.stdMethods,
+    builtinTypes: a.types - a.stdTypes,
+  }))
+  return [...measures, ...keys[group].map(key => ({ key, values: api.map(a => a?.[key] ?? null) }))]
+}
+
+export function trendDelta({ values, counts }, i) {
+  if (values[i] == null || values[i - 1] == null) return null
+  const diff = values[i] - values[i - 1]
+  return counts ? Number(diff.toFixed(1)) : diff
+}

@@ -428,3 +428,87 @@
   .progress .stage { font-size: .9rem; grid-template-columns: 4.4rem 1fr; }
   .progress .pin a:last-child { margin-left: 0; }
 }
+
+#timeline { grid-column: 1 / -1; }
+.time-version {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8rem;
+  margin-left: auto;
+  font: .84rem var(--mono);
+}
+.time-version a, .time-table a, .time-diff.up { color: var(--green); }
+.time-diff.down { color: var(--rust); }
+.time-grid {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0,1fr) 4.5rem 6.3rem;
+  gap: .2rem 1rem;
+  align-items: center;
+  text-align: end;
+  font-size: .9rem;
+  margin-block: 1.3rem;
+}
+.time-grid > :first-child, .time-label { text-align: start; }
+.time-label small {
+  display: block;
+  margin-top: .1rem;
+  font-size: .74rem;
+}
+.time-axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: .76rem var(--mono);
+}
+.time-plot {
+  cursor: crosshair;
+  border-block-end: 1px solid var(--line);
+  color: var(--green);
+}
+.time-row { display: contents; }
+.time-row:nth-child(6) .time-plot { color: var(--rust); }
+.time-plot svg {
+  display: block;
+  overflow: visible;
+  height: 2.9rem;
+  width: 100%;
+}
+.time-plot :is(line, path) {
+  vector-effect: non-scaling-stroke;
+  stroke: currentColor;
+  fill: none;
+}
+.time-plot .time-line { stroke-width: 2; stroke-linejoin: round; }
+.time-plot .time-dot { stroke-width: 5; stroke-linecap: round; }
+.time-plot .chosen { stroke-width: 10; }
+.time-plot .time-mark { stroke: var(--muted); opacity: .65; stroke-dasharray: 3 2; }
+.time-diff { color: var(--muted); font-size: .82rem; }
+.time-table {
+  max-height: 22rem;
+  overflow: auto;
+  margin-bottom: .75rem;
+}
+.time-table :is(th, td) { padding: .5rem; white-space: nowrap; }
+.time-table thead { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+.time-table th:first-child { position: sticky; left: 0; background: var(--surface); }
+@media(max-width: 48rem) {
+  .time-version { margin-left: 0; width: 100%; }
+  .time-grid { grid-template-columns: 7rem minmax(0,1fr) 3.7rem 4.9rem; column-gap: .6rem; }
+  .time-grid, .time-diff { font-size: .8rem; }
+  .time-axis span:nth-child(even) { display: none; }
+}
+@media(max-width: 36rem) {
+  #timeline .filters { gap: .5rem; }
+  #timeline .filters > select { flex: 1 1 100%; }
+  .time-grid { display: flex; flex-direction: column; align-items: stretch; }
+  .time-row { display: grid; grid-template-columns: 1fr auto auto; column-gap: .65rem; align-items: center; }
+  .time-grid > small { display: none; }
+  .time-axis { order: 1; }
+  .time-label { grid-column: 1; padding-top: .45rem; }
+  .time-label small { font-size: .68rem; }
+  .time-plot { grid-area: 2 / 1 / 3 / -1; }
+  .time-plot svg { height: 2rem; }
+  .time-grid b { grid-area: 1 / 2; }
+  .time-diff { grid-area: 1 / 3; }
+}

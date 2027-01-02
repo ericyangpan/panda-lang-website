@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import worker from '../worker.js'
-import { inventory, percent } from '../public/progress-metrics.js'
+import { inventory, percent, trendSeries, trendDelta } from '../public/progress-metrics.js'
 
 const request = (path, method = 'GET') => new Request('https://dotpanda.dev' + path, { method })
 
@@ -68,4 +68,27 @@ test('module inventory separates methods, global functions and alternate forms',
   assert.equal(data.global, 1)
   assert.deepEqual(data.totals, { fn: 2, method: 2, type: 2, effect: 1, cost: 1 })
   assert.deepEqual(data.modules.get('std.json'), { fn: 1, method: 1, type: 1 })
+})
+
+test('version trends keep gaps and compute adjacent differences in percentage points', () => {
+  const rows = [null, 0, 51, null, 75].map(hit => ({
+    coverage: { rust: { lines: { hit, total: hit == null ? 0 : 80 } } },
+  }))
+  const [lines, functions] = trendSeries(rows, 'rust', 'all')
+  assert.deepEqual(lines.values, [null, 0, 63.75, null, 93.75])
+  assert.equal(trendDelta(lines, 2), 63.8)
+  assert.equal(trendDelta(lines, 4), null)
+  assert.equal(trendDelta(functions, 1), null)
+  assert.deepEqual(trendSeries(rows, 'std', 'std')[0].values, rows.map(() => null))
+})
+
+test('API trends distinguish built-ins, standard methods, and older catalogs', () => {
+  const api = { modules: 2, methods: 6, stdMethods: 2, globals: 1, functions: 8, types: 7, stdTypes: 3 }
+  const rows = [{}, { api: { ...api, methods: null, stdMethods: null } }, { api }]
+  const get = (group, key) => trendSeries(rows, 'packages', group).find(s => s.key === key)
+  assert.deepEqual(get('all', 'callables').values, [null, 9, 15])
+  assert.deepEqual(get('std', 'stdCalls').values, [null, 8, 10])
+  assert.deepEqual(get('builtin', 'builtinMethods').values, [null, null, 4])
+  assert.deepEqual(get('builtin', 'builtinTypes').values, [null, 4, 4])
+  assert.equal(trendDelta(get('std', 'stdCalls'), 2), 2)
 })
