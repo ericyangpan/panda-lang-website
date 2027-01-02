@@ -7,9 +7,9 @@
   </a>
 </h1>
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-Hans.md)
 
-This repository contains the source for the **Panda website**, available in [English](https://dotpanda.dev/) and [Simplified Chinese](https://dotpanda.dev/zh/).
+This repository contains the source for the **Panda website**, available in [English](https://dotpanda.dev/) and [Simplified Chinese](https://dotpanda.dev/zh-Hans/).
 
 Astro renders the site as static HTML using TypeScript and Tailwind CSS. The build runs on Node.js 24 and npm and generates Markdown and search indexes for both languages. Browser examples run locally in WebAssembly. Static assets are served from `dist/`. The Inter and JetBrains Mono fonts include their SIL Open Font Licenses in `public/assets/`.
 
@@ -46,7 +46,7 @@ The pages in `src/pages/` share `src/layouts/Site.astro` and the navigation, sea
 
 ## Authoring
 
-The developer guides live at `/docs/` and `/zh/docs/`. The standard library lives at `/std/` and `/zh/std/`. Both use the page list in `scripts/docs.js`. Articles start with a title and introduction. Use the same `{#stable-id}` on matching second-level headings in both languages.
+The developer guides live at `/docs/` and `/zh-Hans/docs/`. The standard library lives at `/std/` and `/zh-Hans/std/`. Both use the page list in `scripts/docs.js`. Articles start with a title and introduction. Use the same `{#stable-id}` on matching second-level headings in both languages.
 
 | Source | Rendered content |
 | --- | --- |
@@ -63,7 +63,7 @@ For `Array.get`, edit `examples/std/array/get.panda` and `get.stdout`. For `std.
 
 ## Cookbook
 
-The [task index](examples/cookbook/index.json) owns category order, stable task IDs, titles and summaries in both languages. The site generates `/cookbook/`, `/zh/cookbook/`, an HTML and Markdown page for each task, and `/cookbook/examples.json` for agents. The same content is available in each new documentation edition.
+The [task index](examples/cookbook/index.json) owns category order, stable task IDs, titles and summaries in both languages. The site generates `/cookbook/`, `/zh-Hans/cookbook/`, an HTML and Markdown page for each task, and `/cookbook/examples.json` for agents. The same content is available in each new documentation edition.
 
 - For a standard library example, set `api` to the exact catalog symbol. The task inherits the program, host input, invocation and expected output from the existing fixture. Change those files only at their original location.
 - For a new program, use a lowercase hyphenated task ID, a related API or guide slug in `see`, and optional host settings in `input`. Use underscores in filenames. For example, `word-count` owns `examples/cookbook/word_count.panda` and `word_count.stdout`. HTTP tasks use an exact `.body` fixture. Write expected results independently.

@@ -55,7 +55,7 @@ async function measure(page: Page, width: number) {
   })
 }
 
-for (const home of ['/', '/zh/']) {
+for (const home of ['/', '/zh-Hans/']) {
   test(home + ' aligns every content section with the shared header and footer', async ({ page }, info) => {
     // Do not make CI depend on the live main-branch report.
     await page.route('**/api/progress', route => route.fulfill({ status: 503 }))

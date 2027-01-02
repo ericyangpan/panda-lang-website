@@ -120,11 +120,11 @@ export const chinese = {
     ],
     [
       '编程智能体如何使用 Panda？',
-      '智能体通过<a href="/zh/docs/agents/#version">工作区的编译器</a>核对版本、查询函数契约。<code>panda check --json</code> 会报告缺少能力声明、未处理失败等问题。',
+      '智能体通过<a href="/zh-Hans/docs/agents/#version">工作区的编译器</a>核对版本、查询函数契约。<code>panda check --json</code> 会报告缺少能力声明、未处理失败等问题。',
     ],
     [
       '运行示例需要安装 Panda 吗？',
-      `示例可以直接在浏览器中运行，无需安装。要在本地运行，请先<a href="/zh/docs/projects/#install">安装 Panda ${catalog.compiler}</a>，再将代码保存为 <code>.panda</code> 文件。`,
+      `示例可以直接在浏览器中运行，无需安装。要在本地运行，请先<a href="/zh-Hans/docs/projects/#install">安装 Panda ${catalog.compiler}</a>，再将代码保存为 <code>.panda</code> 文件。`,
     ],
     [
       'Panda 开源吗？',

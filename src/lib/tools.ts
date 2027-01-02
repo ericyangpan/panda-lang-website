@@ -5,13 +5,13 @@ type ToolSection = [id: string, label: string, link: string, href: string, conte
 
 export function toolsPage(base: string, zh: boolean) {
   const t = (en: string, cn: string) => zh ? cn : en
-  const home = zh ? '/zh/' : '/'
+  const home = zh ? '/zh-Hans/' : '/'
   const title = t('Developer tools', '开发工具')
   const description = t(
     'Set up your editor, run a Panda project and check changes with the compiler.',
     '配置编辑器，运行第一个 Panda 项目，再用编译器验证每一次修改。',
   )
-  const setup = zh ? tooling + '/blob/main/README.zh-CN.md' : tooling
+  const setup = zh ? tooling + '/blob/main/README.zh-Hans.md' : tooling
   const editors = [
     ['visualstudiocode', 'VS Code', 'TextMate', 'vsix',
       t('Install editors/vscode/panda.vsix with Install from VSIX. Enable the language client for diagnostics and completion.',
@@ -80,7 +80,7 @@ export function toolsPage(base: string, zh: boolean) {
     '[' + link + '](' + (url.startsWith('/') ? base : '') + url + ')',
   ]), '[MIT](' + base + '/LICENSE.txt)', ''].join('\n\n')
   return {
-    kind: 'tools' as const, url: (zh ? '/zh/' : '/') + 'tools/',
+    kind: 'tools' as const, url: (zh ? '/zh-Hans/' : '/') + 'tools/',
     title, description, md, sections,
   }
 }

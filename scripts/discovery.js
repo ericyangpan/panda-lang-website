@@ -17,7 +17,7 @@ export function writeDiscovery(dist, compiler) {
     .filter((file) => file.isFile() && file.name === 'index.html')
     .map((file) => relative(dist, file.parentPath).split(sep).join('/'))
     .map((dir) => (dir ? '/' + dir + '/' : '/'))
-    .filter((page) => /^\/(?:zh\/)?(?:(?:docs|std|cookbook|design|about|progress|tools)\/.*)?$/.test(page))
+    .filter((page) => /^\/(?:zh-Hans\/)?(?:(?:docs|std|cookbook|design|about|progress|tools)\/.*)?$/.test(page))
     .filter((page) => !redirects.has(page))
     .sort()
   const preview = {

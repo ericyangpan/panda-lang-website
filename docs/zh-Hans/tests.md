@@ -1,6 +1,6 @@
 # 测试与验证
 
-在 [garden 项目](/zh/docs/projects/#init)中，测试可以和被测函数放在一起。运行器会发现以 `test_` 开头的函数。
+在 [garden 项目](/zh-Hans/docs/projects/#init)中，测试可以和被测函数放在一起。运行器会发现以 `test_` 开头的函数。
 
 ## 添加用例 {#case}
 

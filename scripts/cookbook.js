@@ -7,7 +7,7 @@ const read = (name) => readFileSync(root + name, 'utf8')
 const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
 
 function translation(pair, id) {
-  assert.deepEqual(Object.keys(pair).sort(), ['en', 'zh'], id)
+  assert.deepEqual(Object.keys(pair).sort(), ['en', 'zh-Hans'], id)
   for (const text of Object.values(pair)) {
     assert.equal(typeof text, 'string', id)
     assert(text.trim() && !/[<>"\r\n]/.test(text), id)

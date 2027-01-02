@@ -30,7 +30,7 @@ test('the site leaves retired installer URLs unserved', () => {
 })
 
 test('the English and Chinese pages offer the same macOS installer outside archived editions', () => {
-  for (const prefix of ['', 'zh/']) {
+  for (const prefix of ['', 'zh-Hans/']) {
     const page = read(prefix + 'index.html')
     assert.ok(page.includes(`href="${releases}/tag/v${version}">v${version}</a>`))
     assert.ok(page.includes('commandfor="panda-command"'))

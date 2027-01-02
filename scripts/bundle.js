@@ -18,9 +18,9 @@ export function checkBundle(root) {
   assert.doesNotMatch(read('_redirects'), /^\/downloads\//m)
   for (const file of ['style.css', 'navigation.js', 'search.js', 'app.js', 'docs.js', 'docs.css',
     'install.css', 'install.js', 'tools.css', 'tools.js',
-    'progress.js', 'progress-metrics.js', 'progress-zh.js', 'progress.css'])
+    'progress.js', 'progress-metrics.js', 'progress-zh-Hans.js', 'progress.css'])
     assert.ok(read(file).length, file)
-  for (const lang of ['', 'zh/']) {
+  for (const lang of ['', 'zh-Hans/']) {
     const home = read(lang + 'index.html')
     for (const href of [pkg, pkg + '.sha256', '/install.sh',
       ...['tools', 'progress', 'cookbook'].map(section => '/' + lang + section + '/')])

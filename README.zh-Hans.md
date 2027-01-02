@@ -1,5 +1,5 @@
 <h1>
-  <a href="https://dotpanda.dev/zh/">
+  <a href="https://dotpanda.dev/zh-Hans/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/panda-prime/panda/main/docs/brand/panda-dark.svg">
       <img src="https://raw.githubusercontent.com/panda-prime/panda/main/docs/brand/panda.svg" width="244" alt="Panda">
@@ -9,11 +9,11 @@
 
 [English](README.md) · **简体中文**
 
-本仓库包含 **Panda 官网**的源代码。访问官网的[英文版](https://dotpanda.dev/)或[简体中文版](https://dotpanda.dev/zh/)。
+本仓库包含 **Panda 官网**的源代码。访问官网的[英文版](https://dotpanda.dev/)或[简体中文版](https://dotpanda.dev/zh-Hans/)。
 
 官网使用 Astro、TypeScript 和 Tailwind CSS 生成静态 HTML。构建环境为 Node.js 24 和 npm，同时生成中英文 Markdown 和搜索索引。浏览器中的示例通过 WebAssembly 在本地运行。静态资源来自 `dist/` 目录。Inter 和 JetBrains Mono 字体的 SIL 开放字体许可证保存在 `public/assets/` 中。
 
-[开发进展](https://dotpanda.dev/zh/progress/)跟踪编译器的 `main` 分支，各文档版本显示同一份开发数据。Worker 从 `panda-prime/panda` 的公开分支 `progress-data` 读取结果，通过 `/api/progress` 提供给看板。页面可见时每分钟检查一次更新，上游缓存可能造成延迟。报告标明提交和 Linux 工作流，跨平台发布记录另见 `/ecosystem.json`。
+[开发进展](https://dotpanda.dev/zh-Hans/progress/)跟踪编译器的 `main` 分支，各文档版本显示同一份开发数据。Worker 从 `panda-prime/panda` 的公开分支 `progress-data` 读取结果，通过 `/api/progress` 提供给看板。页面可见时每分钟检查一次更新，上游缓存可能造成延迟。报告标明提交和 Linux 工作流，跨平台发布记录另见 `/ecosystem.json`。
 
 1.0 验收矩阵关联核心契约、规范文档与测试筛选词，分别记录 Linux 检查和对应提交的三平台验收。变更行覆盖率统计相对上一版或推送前新增、修改的可测代码行。API 对比采用每版最近通过验证的目录，涵盖接收者、签名、重载和契约变化。检查历史保留最近 30 次已完成的运行。
 
@@ -46,7 +46,7 @@ npm run test:browser
 
 ## 编写文档
 
-开发指南位于 `/docs/` 和 `/zh/docs/`，标准库参考位于 `/std/` 和 `/zh/std/`。两者都使用 `scripts/docs.js` 中的页面清单。每篇文章以标题和简介开头。中英文对应的二级标题应使用相同的 `{#stable-id}`。
+开发指南位于 `/docs/` 和 `/zh-Hans/docs/`，标准库参考位于 `/std/` 和 `/zh-Hans/std/`。两者都使用 `scripts/docs.js` 中的页面清单。每篇文章以标题和简介开头。中英文对应的二级标题应使用相同的 `{#stable-id}`。
 
 | 源文件或目录 | 页面内容 |
 | --- | --- |
@@ -65,7 +65,7 @@ npm run test:browser
 
 ## Cookbook 编程实例
 
-[任务目录](examples/cookbook/index.json)维护分类顺序、稳定的任务标识、中英文标题和说明。构建时生成 `/cookbook/`、`/zh/cookbook/`、每个任务的 HTML 和 Markdown，以及供智能体读取的 `/cookbook/examples.json`。各新版本的文档都包含这些内容。
+[任务目录](examples/cookbook/index.json)维护分类顺序、稳定的任务标识、中英文标题和说明。构建时生成 `/cookbook/`、`/zh-Hans/cookbook/`、每个任务的 HTML 和 Markdown，以及供智能体读取的 `/cookbook/examples.json`。各新版本的文档都包含这些内容。
 
 - 复用标准库示例时，只填对应的 `api` 符号。程序、宿主输入、命令和预期结果全部引用原有示例，只在原位置修改。
 - 新任务的标识用小写字母和连字符，`see` 指向相关 API 或指南短名，宿主参数按需填入 `input`。文件名使用下划线。例如 `word-count` 使用 `examples/cookbook/word_count.panda` 和 `word_count.stdout`。HTTP 任务的 `.body` 保存精确响应正文。预期结果由作者独立编写。

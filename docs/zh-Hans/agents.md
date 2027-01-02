@@ -8,23 +8,23 @@
 2. 从站点根目录读取一次 `/versions.json`。找到 `versions[].version` 与编译器版本一致的条目，后续请求都使用该条目的 `path`。本版路径为 `/v/{{version}}/`。开发预览路径 `/next/` 的内容会更新。`default` 为 `null` 表示尚未列出默认发行版。
 3. 比较所需接口的契约，包括 `fails`、`uses`、`forbids` 和约束。同一个预览版本号可能对应多次构建。目录有差异时，以本地编译器为准。
 
-若本地无法查询，说明哪些能力尚未验证，切勿用官网最新目录补齐。如果网站没有对应版本的文档，继续使用本地查询和[诊断](/zh/docs/diagnostics/)。
+若本地无法查询，说明哪些能力尚未验证，切勿用官网最新目录补齐。如果网站没有对应版本的文档，继续使用本地查询和[诊断](/zh-Hans/docs/diagnostics/)。
 
 ## 查找契约 {#lookup}
 
-只知道函数短名时，运行 `panda capabilities --find join`。比较 [path.join](/zh/std/text/#api-std.path.join) 和 [text.join](/zh/std/text/#api-std.text.join) 的参数类型与标签，再决定导入哪个模块。
+只知道函数短名时，运行 `panda capabilities --find join`。比较 [path.join](/zh-Hans/std/text/#api-std.path.join) 和 [text.join](/zh-Hans/std/text/#api-std.text.join) 的参数类型与标签，再决定导入哪个模块。
 
 {{commands:lookup}}
 
 `Array.get` 是查询键。接收者为 `Array[T]`，调用写作 `items.get(index)`。返回类型 `Option[T]` 要求处理缺失情况。`additionalForms` 给出了特化接收者和其他参数形式。
 
-查询 `problem.path()` 时，接收者决定查询键。用 `std.json.DecodeError` 查找[解码错误路径](/zh/std/json/#api-std.json.DecodeError.path)，用 `std.json.EncodeError` 查找[编码错误路径](/zh/std/json/#api-std.json.EncodeError.path)。
+查询 `problem.path()` 时，接收者决定查询键。用 `std.json.DecodeError` 查找[解码错误路径](/zh-Hans/std/json/#api-std.json.DecodeError.path)，用 `std.json.EncodeError` 查找[编码错误路径](/zh-Hans/std/json/#api-std.json.EncodeError.path)。
 
 目录收录标准导入和部分内置符号。项目声明和运行时授权需要分别检查。
 
 ## 评估修改范围 {#inspect}
 
-在 [garden](/zh/docs/projects/#init) 内运行下列命令。`--refs` 列出引用，`--impact` 追踪受影响的调用方和测试。
+在 [garden](/zh-Hans/docs/projects/#init) 内运行下列命令。`--refs` 列出引用，`--impact` 追踪受影响的调用方和测试。
 
 {{commands:inspect}}
 

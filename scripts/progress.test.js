@@ -9,7 +9,7 @@ const request = (path, method = 'GET') => new Request('https://dotpanda.dev' + p
 test('development pages are discoverable from both languages and editions', () => {
   const read = path => readFileSync('dist' + path, 'utf8')
   const index = JSON.parse(read('/versions.json'))
-  for (const home of ['/', '/zh/']) {
+  for (const home of ['/', '/zh-Hans/']) {
     const path = home + 'progress/'
     assert.ok(index.versions[0].pages.includes(path))
     for (const prefix of ['', '/next', '/v/' + index.preview]) {

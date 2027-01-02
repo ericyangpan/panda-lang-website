@@ -49,7 +49,7 @@ if (installer.sha256 !== compatibility.sha256 || installer.version !== compatibi
 
 function previewNote(zh) {
   return zh
-    ? '在 Mac 上运行这段代码需要[从源码构建预览版](/zh/docs/projects/#install)。当前安装包尚不支持此示例。'
+    ? '在 Mac 上运行这段代码需要[从源码构建预览版](/zh-Hans/docs/projects/#install)。当前安装包尚不支持此示例。'
     : 'To run this example on a Mac, [build the preview from source](/docs/projects/#install). The current installer lacks support for this example.'
 }
 
@@ -121,7 +121,7 @@ function contract(symbol, zh) {
     }
     return [fence + 'text', ...lines, fence].join('\n')
   })
-  const summary = descriptions[symbol.name]?.[zh ? 'zh' : 'en']
+  const summary = descriptions[symbol.name]?.[zh ? 'zh-Hans' : 'en']
   if (!summary?.trim()) throw Error('Missing description for ' + symbol.name)
   if (symbol.kind === 'function') {
     const example = examples[symbol.name]
@@ -158,9 +158,9 @@ function readPages(zh) {
       const path =
         (isLibrary ? 'std/' : 'docs/') +
         (slug === 'index' || slug === 'std' ? '' : slug + '/')
-      const url = (zh ? '/zh/' : '/') + path
+      const url = (zh ? '/zh-Hans/' : '/') + path
       const template = readFileSync(
-        'docs/' + (zh ? 'zh' : 'en') + '/' + slug + '.md',
+        'docs/' + (zh ? 'zh-Hans' : 'en') + '/' + slug + '.md',
         'utf8',
       )
       marked.walkTokens(marked.lexer(template), (token) => {
@@ -318,7 +318,7 @@ export function articles(zh) {
 
 export function writeDocs(base, projects) {
   const licenseUrl = base + '/LICENSE.txt'
-  const links = [base + '/', base + '/zh/']
+  const links = [base + '/', base + '/zh-Hans/']
   const english = []
   const published = {}
   const recipes = {}
@@ -340,7 +340,7 @@ export function writeDocs(base, projects) {
           if (!isApi || !examples[label]) continue
           published[label] = {
             url: url + '#' + id,
-            zhUrl: base + '/zh' + p.url + '#' + id,
+            zhUrl: base + '/zh-Hans' + p.url + '#' + id,
             description: descriptions[label],
             ...examples[label],
           }
@@ -348,7 +348,7 @@ export function writeDocs(base, projects) {
       }
       if (!zh && p.cookbook && p.path !== 'cookbook/') {
         const id = p.path.split('/')[1]
-        recipes[id] = { url, zhUrl: base + '/zh' + p.url, ...cookbook.recipes[id] }
+        recipes[id] = { url, zhUrl: base + '/zh-Hans' + p.url, ...cookbook.recipes[id] }
       }
       const dir = 'dist' + p.url
       mkdirSync(dir, { recursive: true })

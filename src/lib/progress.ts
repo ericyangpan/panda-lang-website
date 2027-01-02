@@ -17,7 +17,7 @@ export function progressPage(base: string, zh: boolean) {
     `[GitHub](${github}) · [MIT](${base}/LICENSE.txt)`,
   ].join('\n\n') + '\n'
   return {
-    kind: 'progress' as const, url: (zh ? '/zh/' : '/') + 'progress/',
+    kind: 'progress' as const, url: (zh ? '/zh-Hans/' : '/') + 'progress/',
     title, description, md,
     release: release.compilerVersion,
     installer: mac.version,

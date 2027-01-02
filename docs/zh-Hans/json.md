@@ -8,7 +8,7 @@
 
 只需检查文档时，用 `json.validate`。它会拒绝重复键和非法的 Unicode 转义。`1e400` 这样的数字即使超出有限 `Float` 的范围，也能通过文档检查。需要具体类型的值时，直接调用 `json.decode`，它已经包含相同的检查。
 
-在 `Err(problem)` 分支中，用 `problem.path()` 定位出错的部分。[查询目录](/zh/docs/agents/#lookup)时，解码和编码分别使用 `std.json.DecodeError.path` 和 `std.json.EncodeError.path`。
+在 `Err(problem)` 分支中，用 `problem.path()` 定位出错的部分。[查询目录](/zh-Hans/docs/agents/#lookup)时，解码和编码分别使用 `std.json.DecodeError.path` 和 `std.json.EncodeError.path`。
 
 ## 派生记录编解码器 {#derive}
 

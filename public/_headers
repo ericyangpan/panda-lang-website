@@ -13,41 +13,41 @@
 /docs/*.md
   Content-Type: text/markdown; charset=utf-8
 
-/zh/docs/*.md
+/zh-Hans/docs/*.md
   Content-Type: text/markdown; charset=utf-8
 
 /std/*.md
   Content-Type: text/markdown; charset=utf-8
 
-/zh/std/*.md
+/zh-Hans/std/*.md
   Content-Type: text/markdown; charset=utf-8
 
 /cookbook/*.md
   Content-Type: text/markdown; charset=utf-8
 
-/zh/cookbook/*.md
+/zh-Hans/cookbook/*.md
   Content-Type: text/markdown; charset=utf-8
 
 /design/*.md
   Content-Type: text/markdown; charset=utf-8
 
-/zh/design/*.md
+/zh-Hans/design/*.md
   Content-Type: text/markdown; charset=utf-8
 
 /about/*.md
   Content-Type: text/markdown; charset=utf-8
 
-/zh/about/*.md
+/zh-Hans/about/*.md
   Content-Type: text/markdown; charset=utf-8
 
 /progress/*.md
   Content-Type: text/markdown; charset=utf-8
 
-/zh/progress/*.md
+/zh-Hans/progress/*.md
   Content-Type: text/markdown; charset=utf-8
 
 /tools/*.md
   Content-Type: text/markdown; charset=utf-8
 
-/zh/tools/*.md
+/zh-Hans/tools/*.md
   Content-Type: text/markdown; charset=utf-8

@@ -11,7 +11,7 @@ export const locales = [false, true] as const
 
 export function language(zh: boolean) {
   const t = zh ? chinese : english
-  const home = zh ? '/zh/' : '/'
+  const home = zh ? '/zh-Hans/' : '/'
   const labels = {
     docs: zh ? '开发文档' : 'Docs',
     std: zh ? '标准库' : 'Standard library',

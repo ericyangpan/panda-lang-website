@@ -9,7 +9,7 @@ import Versions from './Versions.astro'
 interface Props { locale: Locale, url: string, section?: Section, target: string, error: boolean }
 const { locale, url, section, target, error } = Astro.props
 const { t, zh, search, home } = locale
-const alternate = (zh ? '/' : '/zh/') + url.slice(home.length)
+const alternate = (zh ? '/' : '/zh-Hans/') + url.slice(home.length)
 ---
 <a class="skip" href={'#' + target}>{zh ? '跳到正文' : 'Skip to content'}</a>
 <header>

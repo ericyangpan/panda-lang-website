@@ -133,7 +133,7 @@ export function buildEditions(base, compiler) {
     for (const file of files) {
       const destination = join('dist', prefix, file)
       // Astro renders the two localized edition homepages without a site installer.
-      const home = file === 'index.html' || file === 'zh/index.html'
+      const home = file === 'index.html' || file === 'zh-Hans/index.html'
       const source = home ? destination : join('dist', file)
       mkdirSync(dirname(destination), { recursive: true })
       const text = scopedText(file, () => readFileSync(source, 'utf8'), rewrite)

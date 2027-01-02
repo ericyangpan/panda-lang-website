@@ -34,12 +34,12 @@ export function macInstaller(root) {
   Content-Type: text/plain; charset=utf-8
   Cache-Control: no-cache, must-revalidate
 `)
-  for (const lang of ['', 'zh']) {
+  for (const lang of ['', 'zh-Hans']) {
     const file = join(root, lang, 'docs/projects/index.html')
     const html = readFileSync(file, 'utf8')
     const heading = /<h2 id="install">.*?<\/h2>/
     assert.match(html, heading)
-    const zh = lang === 'zh'
+    const zh = lang === 'zh-Hans'
     const guide = macGuide(zh, { version, path })
     const edition = zh ? '运行本版文档中的示例' : 'Running examples from this documentation version'
     writeFileSync(file, html.replace(heading, (title) => `${title}${guide}<h3>${edition}</h3>`))

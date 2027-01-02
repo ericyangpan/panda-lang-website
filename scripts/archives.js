@@ -68,7 +68,7 @@ function treeHash(root, { version, pages }) {
     'llms-full.txt',
     'sitemap.xml',
     'docs/search.json',
-    'zh/docs/search.json',
+    'zh-Hans/docs/search.json',
   ]
   const indexes = [...files]
     .filter((file) => /(^|\/)index\.html$/.test(file))
@@ -78,10 +78,10 @@ function treeHash(root, { version, pages }) {
     !isDeepStrictEqual([...pages].sort(), indexes.sort())
   )
     throw Error('Page list differs from ' + root)
-  for (const path of ['/', '/zh/', '/docs/', '/zh/docs/', '/std/', '/zh/std/'])
+  for (const path of ['/', '/zh-Hans/', '/docs/', '/zh-Hans/docs/', '/std/', '/zh-Hans/std/'])
     if (!pages.includes(path)) throw Error('Missing page ' + root + path)
   for (const path of pages)
-    if (path !== '/' && path !== '/zh/') required.push(path.slice(1) + 'index.md')
+    if (path !== '/' && path !== '/zh-Hans/') required.push(path.slice(1) + 'index.md')
   for (const path of required)
     if (!files.has(path)) throw Error('Missing archive file ' + join(root, path))
   for (const path of ['capabilities.json', 'std/examples.json'])
