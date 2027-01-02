@@ -100,6 +100,22 @@ npm run deploy
 
 `/ecosystem.json` 原样保留编译器发布记录，其中的官网提交和哈希值对应最初的编译器候选版本。`/site.json` 记录独立部署的官网版本、入口文件和历史版本。计算网站摘要时，将文件的相对路径及其摘要配对排序，排除 `site.json` 自身。要回滚官网，请在同一编译器基准下部署较早的官网提交。
 
+### macOS 安装包
+
+中英文首页的下载按钮和安装脚本都指向 [Panda Releases](https://github.com/panda-prime/panda/releases) 中同一份经过 Apple 公证的安装包。点击版本号可查看发布说明。安装包适用于运行 macOS 13 或更高版本的 Apple 芯片 Mac。经管理员授权后，Panda 会安装到 `/Library/Panda`，供所有用户使用。
+
+```sh
+curl -fsSL https://dotpanda.dev/install.sh | sh
+```
+
+如需仅校验文件摘要、签名团队和 Gatekeeper 评估结果，可运行以下命令。
+
+```sh
+curl -fsSL https://dotpanda.dev/install.sh | sh -s -- --verify-only
+```
+
+发布新版本后，核对 GitHub 上的安装包和 SHA-256 文件，在 `release/macos/release.json` 中记录版本号、字节数、签名团队和摘要。官网根据清单与脚本模板生成安装入口，构建时无需下载安装包。原有的 0.25.3 下载地址永久跳转到对应的发布附件。
+
 ### 发布编译器
 
 修改与编译器相关的输入后，需要通过[编译器工作流](https://github.com/panda-prime/panda/actions/workflows/ci.yml) 生成新的、已验证的候选版本。候选版本有独立的跨平台检查流程。

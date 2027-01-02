@@ -1,0 +1,58 @@
+#!/bin/sh
+# Panda @VERSION@ for Apple silicon. Pass --verify-only to stop before installation.
+panda_install() (
+    set -eu
+    umask 077
+    export LC_ALL=C
+    if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "$1" != --verify-only ]; }; then
+        echo 'Usage: sh install.sh [--verify-only]' >&2
+        exit 2
+    fi
+    if [ "$(/usr/bin/uname -s)" != Darwin ] ||
+       { [ "$(/usr/bin/uname -m)" != arm64 ] && [ "$(/usr/sbin/sysctl -n hw.optional.arm64 2>/dev/null || true)" != 1 ]; }; then
+        echo 'Panda requires an Apple silicon Mac.' >&2
+        exit 1
+    fi
+    os=$(/usr/bin/sw_vers -productVersion)
+    if [ "${os%%.*}" -lt 13 ]; then
+        echo 'Panda requires macOS 13 or later.' >&2
+        exit 1
+    fi
+
+    directory=$(/usr/bin/mktemp -d /private/tmp/panda-install.XXXXXXXX)
+    trap '/bin/rm -rf "$directory"' EXIT
+    trap 'exit 1' HUP INT TERM
+    cd "$directory"
+    pkg="$directory/Panda.pkg"
+    echo 'Downloading Panda @VERSION@ for macOS (Apple silicon)…'
+    /usr/bin/curl -q --fail --silent --show-error --location --retry 2 \
+        --proto '=https' --proto-redir '=https' --connect-timeout 20 --max-time 300 \
+        --output "$pkg" '@URL@'
+    if ! printf '%s  Panda.pkg\n' '@SHA256@' | /usr/bin/shasum -a 256 -c - >/dev/null; then
+        echo 'Panda installer checksum mismatch.' >&2
+        exit 1
+    fi
+    signature=$(/usr/sbin/pkgutil --check-signature "$pkg")
+    if ! printf '%s\n' "$signature" | /usr/bin/grep -Eq '1\. Developer ID Installer: .+ \(@TEAM@\)'; then
+        echo 'Unexpected Panda installer signing identity.' >&2
+        exit 1
+    fi
+    /usr/sbin/spctl --assess --type install "$pkg"
+    echo 'Verified SHA-256, Developer ID Installer (@TEAM@) and Gatekeeper approval.'
+    if [ "$#" -eq 1 ]; then exit 0; fi
+
+    echo 'Installing Panda in /Library/Panda for all users. Administrator privileges are required.'
+    if [ "$(/usr/bin/id -u)" -eq 0 ]; then
+        /usr/sbin/installer -pkg "$pkg" -target /
+    else
+        /usr/bin/sudo /usr/sbin/installer -pkg "$pkg" -target /
+    fi
+    if [ "$(/Library/Panda/bin/panda --version)" != 'panda @VERSION@' ]; then
+        echo 'Could not verify the installed Panda version.' >&2
+        exit 1
+    fi
+    echo 'Panda @VERSION@ installed. Open a new Terminal window and run panda --version.'
+    echo 'To use Panda in this window, run: export PATH="/Library/Panda/bin:$PATH"'
+)
+
+panda_install "$@"

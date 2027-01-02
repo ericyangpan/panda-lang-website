@@ -12,6 +12,10 @@ const repositories = [
   'https://github.com/panda-prime/tooling',
   'https://github.com/panda-prime/website',
 ]
+const { version } = JSON.parse(readFileSync('release/macos/release.json', 'utf8'))
+const releases = 'https://github.com/panda-prime/panda/releases'
+const installer = `${releases}/download/v${version}/Panda-${version}-macOS-arm64.pkg`
+const releaseLinks = [`${releases}/tag/v${version}`, installer, installer + '.sha256']
 const paths = [...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   (m) => new URL(m[1]).pathname,
 )
@@ -24,7 +28,7 @@ const ids = new Map(
 )
 function checkLink(href, path = '/') {
   const url = new URL(href, base + path)
-  if (repositories.includes(url.href)) return
+  if (repositories.includes(url.href) || releaseLinks.includes(url.href)) return
   assert.equal(url.origin, base)
   for (const edition of ['/next/', '/v/' + compiler + '/']) {
     if (!url.pathname.startsWith(edition)) continue

@@ -1,4 +1,5 @@
 const paths = {
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
   search: '<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.5 5.5"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
   file: '<path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/>',

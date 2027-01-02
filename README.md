@@ -96,6 +96,22 @@ Each packaging or deployment command rebuilds the website and runs its tests. Th
 
 `/ecosystem.json` is the unmodified compiler release record. Its website revision and hashes describe the original compiler candidate. `/site.json` identifies an independent website deployment, its entry points and archived editions. The site digest covers sorted pairs of relative paths and file digests, excluding `site.json` itself. To roll back a website change, deploy the earlier website commit against the same compiler baseline.
 
+### macOS installer
+
+The English and Chinese home pages link to the same Apple-notarized package for Apple silicon on macOS 13 or later. Administrator approval installs the command in `/Library/Panda/bin` for all users. A new Terminal window picks up the command through `/etc/paths.d/panda`.
+
+```sh
+curl -fsSL https://dotpanda.dev/install.sh | sh
+```
+
+The installation script verifies the SHA-256 digest, Developer ID Installer team and Gatekeeper assessment before invoking the macOS Installer. To verify the download without installing anything, run the following command.
+
+```sh
+curl -fsSL https://dotpanda.dev/install.sh | sh -s -- --verify-only
+```
+
+[Panda Releases](https://github.com/panda-prime/panda/releases) hosts the package and its SHA-256 file. The homepage version links to the release notes. The download button and script use the same versioned asset. After publishing a release, verify the asset and record its version, byte count, signing team and digest in `release/macos/release.json`. Website builds use that manifest and the installer template without downloading or bundling the package. The original 0.25.3 URLs permanently redirect to their corresponding release assets.
+
 ### Compiler releases
 
 Changes to compiler-facing inputs require a new verified candidate from the [compiler workflow](https://github.com/panda-prime/panda/actions/workflows/ci.yml). The candidate path keeps its separate cross-platform checks.

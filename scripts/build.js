@@ -1,3 +1,4 @@
+import { macInstaller, macActions } from './mac-install.js'
 import { brand, buildBrandAssets, icons, wordmark } from './brand.js'
 import { writeArchiveReceipt } from './archives.js'
 import { catalog, program } from './examples.js'
@@ -13,7 +14,7 @@ const base = 'https://dotpanda.dev'
 const sections = ['overview', 'examples', 'guide', 'faq']
 const programs = ['hello', 'square', 'loop']
 
-function render(t, zh) {
+function render(t, zh, installer) {
   const lang = zh ? 'zh-Hans' : 'en'
   const link = zh ? '/zh/' : '/'
   return `<!doctype html>
@@ -36,7 +37,7 @@ ${icons}
 <link rel="modulepreload" href="/runtime.js">
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/style.css">
-<script type="module" src="/app.js"></script>
+<script type="module" src="/app.js"></script>${installer ? '\n<link rel="stylesheet" href="/install.css">\n<script type="module" src="/install.js"></script>' : ''}
 </head>
 <body id="overview">
 <header>
@@ -56,11 +57,11 @@ ${icons}
     <div class="intro">
       <h1 aria-label="Panda">${wordmark}</h1>
       <p>${t.intro}</p>
-      <div class="actions">
+      ${installer ? macActions(installer, t, zh) : `<div class="actions">
         <a class="primary" href="#examples">${t.try} ${icon('arrow')}</a>
         <a class="secondary" href="${link}docs/">${icon('book')} ${zh ? '阅读文档' : 'Read the docs'}</a>
       </div>
-      <div class="version"><span>v${catalog.compiler}</span> ${t.status}</div>
+      <div class="version"><span>v${catalog.compiler}</span> ${t.status}</div>`}
     </div>
     <div class="art mesh" role="img" aria-label="${zh ? '竹林前，一只熊猫正用笔记本电脑写代码，右半身的毛发逐渐变成多边形切面和三维线框。' : 'A panda codes on a laptop in front of bamboo. Its fur gives way to polygonal faces and a 3D wireframe on the right.'}"><span class="bamboo"></span></div>
   </section>
@@ -122,8 +123,13 @@ cpSync('public', 'dist', { recursive: true })
 buildBrandAssets()
 copyFileSync('LICENSE', 'dist/LICENSE.txt')
 mkdirSync('dist/zh')
-writeFileSync('dist/index.html', render(english, false))
-writeFileSync('dist/zh/index.html', render(chinese, true))
+function homePages(installer) {
+  writeFileSync('dist/index.html', render(english, false, installer))
+  writeFileSync('dist/zh/index.html', render(chinese, true, installer))
+}
+homePages()
 buildDocs(base)
 buildEditions(base, catalog.compiler)
 writeArchiveReceipt('dist')
+// Keep the site-wide installer out of the versioned documentation.
+homePages(macInstaller('dist'))
