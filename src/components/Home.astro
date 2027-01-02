@@ -1,0 +1,52 @@
+---
+import { wordmark } from '../../scripts/brand.js'
+import { highlight } from '../../scripts/highlight.js'
+import { version, type Locale } from '../lib/site'
+import Icon from './Icon.astro'
+import Install from './Install.astro'
+import Playground from './Playground.astro'
+
+interface Props { locale: Locale, installer: boolean }
+const { locale, installer } = Astro.props
+const { t, zh, home } = locale
+const illustration = zh
+  ? '竹林前，一只熊猫正用笔记本电脑写代码，右半身的毛发逐渐变成多边形切面和三维线框。'
+  : 'A panda codes on a laptop in front of bamboo. Its fur gives way to polygonal faces and a 3D wireframe on the right.'
+---
+<main id="content">
+  <section class="hero wrap">
+    <div class="intro relative z-1">
+      <h1 aria-label="Panda" set:html={wordmark} />
+      <p>{t.intro}</p>
+      {installer ? <Install {locale} /> : <>
+        <div class="actions">
+          <a class="primary" href="#examples">{t.try} <Icon name="arrow" /></a>
+          <a class="secondary" href={home + 'docs/'}><Icon name="book" /> {zh ? '阅读文档' : 'Read the docs'}</a>
+        </div>
+        <div class="version"><span>v{version}</span> {t.status}</div>
+      </>}
+    </div>
+    <div class="art mesh" role="img" aria-label={illustration}><span class="bamboo"></span></div>
+  </section>
+  <Playground {locale} />
+  <section id="guide" class="wrap">
+    <h2>{t.guide}</h2>
+    <div class="mt-10 grid grid-cols-1 gap-6 lessons:grid-cols-3 spacious:gap-12">
+      {t.lessons.map(([title, code, description], i) => (
+        <article class="border-t border-line pt-5">
+          <h3><span>0{i + 1}</span>{title}</h3>
+          <code set:html={highlight(code)} />
+          <p set:html={description} />
+        </article>
+      ))}
+    </div>
+  </section>
+  <section id="faq" class="wrap grid grid-cols-1 gap-8 lessons:grid-cols-[1fr_2fr]">
+    <h2>{t.nav[3]}</h2>
+    <div>
+      {t.faq.map(([question, answer]) => (
+        <details><summary>{question}<Icon name="plus" /></summary><p class="max-w-[65ch] pb-6" set:html={answer} /></details>
+      ))}
+    </div>
+  </section>
+</main>

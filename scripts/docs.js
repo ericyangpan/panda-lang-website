@@ -1,9 +1,5 @@
 import { loadCookbook } from './cookbook.js'
 import { cookbookPages } from './cookbook-pages.js'
-import { aboutPage } from './about.js'
-import { toolsPage } from './tools.js'
-import { progressPage } from './progress.js'
-import { designPage } from './design.js'
 import {
   catalog,
   program,
@@ -14,7 +10,6 @@ import {
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { marked } from 'marked'
 import { writeAgentDocs, writeDiscovery } from './discovery.js'
-import { pageTemplate } from './docs-template.js'
 import { markdownLinks } from './editions.js'
 import { icon } from './icons.js'
 import { highlight } from './highlight.js'
@@ -272,7 +267,7 @@ function codeBlock({ text, lang = '' }, t) {
   return `<form class="snippet" data-program="${file}">${header}${pre}${input}<div class="response">${icon('terminal')}${t.output}<output>${t.ready}</output></div></form>`
 }
 
-function renderPage(page, t) {
+export function renderPage(page, t) {
   const renderer = {
     code: (token) => codeBlock(token, t),
     html: (token) => escape(token.text),
@@ -316,7 +311,12 @@ function recipePages(zh, pages) {
   return recipes
 }
 
-export function buildDocs(base) {
+export function articles(zh) {
+  const pages = readPages(zh)
+  return [...pages, ...recipePages(zh, pages)]
+}
+
+export function writeDocs(base, projects) {
   const licenseUrl = base + '/LICENSE.txt'
   const links = [base + '/', base + '/zh/']
   const english = []
@@ -324,13 +324,11 @@ export function buildDocs(base) {
   const recipes = {}
   const redirects = []
   for (const zh of [false, true]) {
-    const pages = readPages(zh)
-    pages.push(...recipePages(zh, pages))
+    const pages = articles(zh)
     const search = []
     const root = pages[0].url
     for (const p of pages) {
-      const siblings = pages.filter((item) => item.library === p.library && item.cookbook === p.cookbook)
-      if (p.library && p !== siblings[0]) {
+      if (p.library && p.path !== 'std/') {
         const legacy = p.url.replace('/std/', '/docs/')
         for (const suffix of ['', 'index.md'])
           redirects.push(legacy + suffix + ' ' + p.url + suffix + ' 301')
@@ -369,15 +367,6 @@ export function buildDocs(base) {
         /^\/(?!\/)/.test(href) ? base + href : href,
       )
       writeFileSync(dir + 'index.md', md)
-      const html = pageTemplate({
-        base,
-        pages: siblings,
-        i: siblings.indexOf(p),
-        zh,
-        version: catalog.compiler,
-        renderPage,
-      })
-      writeFileSync(dir + 'index.html', html)
       links.push(url)
       if (!zh) english.push({ title: p.title, group: p.group, cookbook: p.cookbook, url: p.url, md })
       const records = [{ body: p.intro }, ...p.sections]
@@ -395,15 +384,13 @@ export function buildDocs(base) {
         })
     }
 
-    for (const render of [aboutPage, designPage, progressPage, toolsPage]) {
-      const page = render(base, zh, catalog.compiler)
+    for (const page of projects(zh)) {
       const folder = 'dist' + page.url
       mkdirSync(folder, { recursive: true })
-      writeFileSync(folder + 'index.html', page.html)
       writeFileSync(folder + 'index.md', page.md)
       links.push(base + page.url)
       if (!zh) english.push(page)
-      if (render === toolsPage)
+      if (page.kind === 'tools')
         search.push({ href: page.url, page: page.title, title: page.title, text: page.md.replace(/\s+/g, ' ') })
     }
     writeFileSync('dist' + root + 'search.json', JSON.stringify(search))

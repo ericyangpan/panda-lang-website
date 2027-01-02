@@ -1,0 +1,41 @@
+---
+import { program } from '../../scripts/examples.js'
+import { highlight } from '../../scripts/highlight.js'
+import type { Locale } from '../lib/site'
+import Icon from './Icon.astro'
+
+interface Props { locale: Locale }
+const { t } = Astro.props.locale
+const programs = ['hello', 'square', 'loop'].map(name => ({
+  name,
+  lines: program('demos', name).trimEnd().split('\n')
+    .map(line => `<span class="line">${highlight(line)}</span>`).join('\n'),
+}))
+---
+<section id="examples" class="wrap" aria-label={t.nav[1]}>
+  <div class="editor">
+    <div class="toolbar flex items-center">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="files flex" role="group" aria-label={t.choose}>
+        {programs.map(({ name }, i) => (
+          <button disabled data-file={name} aria-pressed={i === 0}><Icon name="code" />{name}.panda</button>
+        ))}
+      </div>
+      <button disabled id="copy" aria-label={t.copy} title={t.copy} data-feedback={t.copied}>
+        <Icon name="copy" /><Icon name="check" />
+      </button>
+      <button disabled id="run" type="submit" form="demo"><Icon name="play" />{t.run}</button>
+    </div>
+    <form id="demo">
+      {programs.map(({ name, lines }, i) => (
+        <pre role="region" id={name} tabindex="0" aria-label={name + '.panda'} hidden={i !== 0}><code set:html={lines} /></pre>
+      ))}
+      <div class="console">
+        <label>{t.input}<input id="input" maxlength="80" value="Panda" autocomplete="off" /></label>
+        <div class="output-title flex items-center"><Icon name="terminal" />{t.output}</div>
+        <output data-ready={t.ready} data-error={t.failed}>{t.ready}</output>
+      </div>
+    </form>
+  </div>
+  {t.notes.map((text, i) => <p class="note" hidden={i !== 0}>{text}</p>)}
+</section>

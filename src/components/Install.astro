@@ -1,0 +1,32 @@
+---
+import { macRelease } from '../../scripts/mac-install.js'
+import type { Locale } from '../lib/site'
+import Icon from './Icon.astro'
+
+interface Props { locale: Locale }
+const { t, zh, home } = Astro.props.locale
+const { version, path, release, size, command } = macRelease()
+---
+<div class="mac-install" id="install">
+  <div class="actions">
+    <a class="primary" href={path}><Icon name="download" /> {zh ? '下载 Mac 版' : 'Download for Mac'}</a>
+    <a class="secondary" href="#examples">{t.try} <Icon name="arrow" /></a>
+  </div>
+  <div class="version">
+    <span><a href={release}>v{version}</a></span> {zh ? 'Apple 芯片' : 'Apple silicon'} · macOS 13+ · {size} MB
+  </div>
+  <div class="install-command">
+    <code id="panda-command">{command}</code>
+    <button type="button" command="--copy-install" commandfor="panda-command"
+      aria-label={zh ? '复制安装命令' : 'Copy install command'}
+      data-success={t.copied} data-failure={zh ? '请手动复制选中的命令' : 'Copy the selected command manually'}>
+      <Icon name="copy" /><Icon name="check" />
+    </button>
+    <span role="status"></span>
+  </div>
+  <div class="install-details">
+    <a href="/install.sh">{zh ? '查看脚本' : 'View script'}</a>
+    <a href={path + '.sha256'}>SHA-256</a>
+    <a href={home + 'docs/projects/#install'}>{zh ? '安装说明' : 'Installation guide'}</a>
+  </div>
+</div>

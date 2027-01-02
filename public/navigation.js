@@ -1,3 +1,4 @@
+import { setupSearch } from './search.js'
 import { setupVersions } from './versions-ui.js'
 
 const metadata = [
@@ -6,6 +7,34 @@ const metadata = [
   'link[rel="canonical"]',
   'link[rel="alternate"]',
 ]
+
+function setupMenu() {
+  const menu = document.querySelector('#menu')
+  const nav = document.querySelector('#navigation')
+  function toggle(open) {
+    menu.setAttribute('aria-expanded', open)
+    nav.classList.toggle('open', open)
+  }
+  menu.disabled = false
+  menu.onclick = event => {
+    const open = !nav.classList.contains('open')
+    toggle(open)
+    if (open && event.detail === 0) nav.querySelector('a').focus()
+  }
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) toggle(false)
+  })
+  document.addEventListener('focusin', event => {
+    if (!nav.contains(event.target) && !menu.contains(event.target)) toggle(false)
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      toggle(false)
+      menu.focus()
+    }
+  })
+  matchMedia('(max-width: 64rem)').addEventListener('change', () => toggle(false))
+}
 
 // Keep the last visible page until the entire destination is ready.
 export function setupNavigation({ accepts, anchors, swap, after }) {
@@ -24,7 +53,11 @@ export function setupNavigation({ accepts, anchors, swap, after }) {
     history.replaceState({ ...history.state, pageEntry: entry }, '')
   }
   rememberEntry()
+  setupMenu()
+  setupSearch()
   const updateVersions = setupVersions()
+  // A missing page has no translation. Its links open a full homepage.
+  if (!document.querySelector('link[rel=canonical]')) return
   function updateLinks() {
     locale.search = location.search
     locale.hash = location.hash
@@ -72,11 +105,23 @@ export function setupNavigation({ accepts, anchors, swap, after }) {
       new URL(next.querySelector('link[rel=canonical]').href).pathname !== path
     )
       throw Error(path)
+    const translating = document.documentElement.lang !== next.documentElement.lang
     swap(next, path)
+    const nav = document.querySelector('#navigation')
+    const links = next.querySelector('#navigation')
+    nav.replaceChildren(...links.childNodes)
+    nav.ariaLabel = links.ariaLabel
     document
       .querySelector('.versions')
       .replaceWith(next.querySelector('.versions'))
     document.documentElement.lang = next.documentElement.lang
+    if (translating) {
+      for (const selector of ['.skip', 'header .brand', '.find-docs', 'dialog'])
+        document.querySelector(selector).replaceWith(next.querySelector(selector))
+      document.querySelector('#menu').ariaLabel = next.querySelector('#menu').ariaLabel
+      document.body.dataset.root = next.body.dataset.root
+      setupSearch()
+    }
     const translated = next.querySelector('.locale')
     locale.replaceChildren(...translated.childNodes)
     locale.hreflang = translated.hreflang

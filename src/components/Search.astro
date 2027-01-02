@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro'
+import type { Locale } from '../lib/site'
+
+interface Props { locale: Locale }
+const { zh, search } = Astro.props.locale
+---
+<dialog aria-label={search} closedby="any">
+  <form method="dialog" class="flex items-center gap-2">
+    <Icon name="search" />
+    <input type="text" class="min-w-0 flex-1" role="searchbox" inputmode="search" autofocus autocomplete="off" aria-label={search} placeholder={search} />
+    <button aria-label={zh ? '关闭' : 'Close'}><Icon name="close" /></button>
+  </form>
+  <p role="status"></p>
+  <div class="results"></div>
+</dialog>

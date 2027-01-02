@@ -1,0 +1,59 @@
+pre {
+  overflow: auto;
+  font: 450 clamp(0.88rem, 0.65rem + 0.44cqi, 1rem)/1.65 var(--mono);
+  counter-reset: line;
+}
+pre:focus-visible {
+  outline-offset: -4px;
+}
+.comment {
+  color: #b0b7ab;
+}
+.keyword {
+  color: var(--rust);
+}
+.function {
+  color: #90c7ec;
+}
+.type {
+  color: #ecca84;
+}
+.string {
+  color: var(--green);
+}
+.number {
+  color: #cbb0ff;
+}
+:is(.editor, .snippet) input {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #ffffff29;
+  background: #ffffff09;
+  color: white;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  margin-block: 0.75rem 1.9rem;
+}
+:is(.editor, .snippet) output {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 0.9rem;
+  color: #acafa7;
+  font-size: 0.92rem;
+}
+:is(.editor, .snippet) .result {
+  color: var(--green);
+  font-size: 1rem;
+}
+:is(.editor, .snippet) .error {
+  color: var(--rust);
+}
+
+:is(.editor, .snippet) {
+  --green: var(--bamboo);
+  --rust: #ff8d7c;
+  color: var(--paper-white);
+  background: var(--ink-black);
+}

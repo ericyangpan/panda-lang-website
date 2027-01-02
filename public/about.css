@@ -1,10 +1,4 @@
-.about {
-  max-width: 51rem;
-  margin-block: clamp(3rem, 7vw, 6rem);
-}
 .about-intro {
-  display: flex;
-  align-items: center;
   gap: clamp(1.25rem, 3vw, 2.25rem);
 }
 .about-intro img {
@@ -16,9 +10,7 @@
   outline: 1px solid var(--line);
 }
 .about h1 {
-  font-size: clamp(2.3rem, 4vw, 3.6rem);
   margin: 0 0 1rem;
-  letter-spacing: -0.04em;
 }
 .about p {
   line-height: 1.7;
@@ -29,7 +21,7 @@
   font-size: clamp(1.1rem, 1.6vw, 1.3rem);
 }
 .about-detail {
-  margin-block: 2rem clamp(2.5rem, 5vw, 4.5rem);
+  margin-block: 2rem var(--spacing-page);
   color: var(--body);
   font-size: 1.1rem;
   font-weight: 400;
@@ -79,6 +71,7 @@
   font: 0.9rem var(--mono);
 }
 .about [href^="https:"] .icon {
+  margin-inline-end: 0.25rem;
   transform: rotate(-45deg);
 }
 .about a:hover {

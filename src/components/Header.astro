@@ -1,0 +1,32 @@
+---
+import { github } from '../../scripts/content.js'
+import type { Locale, Section } from '../lib/site'
+import Brand from './Brand.astro'
+import Icon from './Icon.astro'
+import SectionLinks from './SectionLinks.astro'
+import Versions from './Versions.astro'
+
+interface Props { locale: Locale, url: string, section?: Section, target: string, error: boolean }
+const { locale, url, section, target, error } = Astro.props
+const { t, zh, search, home } = locale
+const alternate = (zh ? '/' : '/zh/') + url.slice(home.length)
+---
+<a class="skip" href={'#' + target}>{zh ? '跳到正文' : 'Skip to content'}</a>
+<header>
+  <div class="wrap bar flex items-center justify-between">
+    <Brand href={!error && url === home ? '#overview' : home} />
+    <nav id="navigation" aria-label={zh ? '主导航' : 'Main navigation'}>
+      <a href={!error && url === home ? '#guide' : home + '#guide'}>{t.nav[2]}</a>
+      <SectionLinks {locale} {section} />
+    </nav>
+    <div class="tools flex shrink-0 items-center">
+      <button class="find-docs" type="button" aria-label={search} aria-haspopup="dialog" title={search} disabled>
+        <Icon name="search" /><span>{search}</span><kbd>⌘ K</kbd>
+      </button>
+      <Versions {zh} {url} />
+      <a class="locale" href={alternate} hreflang={zh ? 'en' : 'zh-Hans'} aria-label={t.switch} title={t.switch}><Icon name="languages" /></a>
+      <a class="github-link" href={github} aria-label="GitHub" title="GitHub · panda-prime/panda"><span aria-hidden="true"></span></a>
+      <button disabled id="menu" type="button" aria-label={zh ? '菜单' : 'Menu'} aria-controls="navigation" aria-expanded="false"><Icon name="menu" /></button>
+    </div>
+  </div>
+</header>

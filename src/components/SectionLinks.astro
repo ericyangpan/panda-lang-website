@@ -1,0 +1,9 @@
+---
+import type { Locale, Section } from '../lib/site'
+
+interface Props { locale: Locale, section?: Section }
+const { locale: { home, labels }, section } = Astro.props
+---
+{Object.entries(labels).map(([slug, label]) => (
+  <a href={home + slug + '/'} aria-current={section === slug ? 'true' : undefined}>{label}</a>
+))}

@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import { appendFileSync, copyFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { icon } from './icons.js'
 
 const source = (file) => join('release/macos', file)
 const read = (file) => readFileSync(source(file), 'utf8')
@@ -9,7 +8,7 @@ const command = 'curl -fsSL https://dotpanda.dev/install.sh | sh'
 
 const releases = 'https://github.com/panda-prime/panda/releases'
 
-export function macInstaller(root) {
+export function macRelease() {
   const { version, team, sha256, bytes } = JSON.parse(read('release.json'))
   assert.match(version, /^\d+\.\d+\.\d+$/)
   assert.match(team, /^[A-Z0-9]{10}$/)
@@ -17,6 +16,11 @@ export function macInstaller(root) {
   assert.ok(Number.isSafeInteger(bytes) && bytes > 0)
   const path = `${releases}/download/v${version}/Panda-${version}-macOS-arm64.pkg`
   const release = `${releases}/tag/v${version}`
+  return { version, team, sha256, path, release, command, size: Math.round(bytes / 1e5) / 10 }
+}
+
+export function macInstaller(root) {
+  const { version, team, sha256, path } = macRelease()
   const script = read('install.sh.in')
     .replaceAll('@VERSION@', version)
     .replaceAll('@TEAM@', team)
@@ -40,30 +44,6 @@ export function macInstaller(root) {
     const edition = zh ? '运行本版文档中的示例' : 'Running examples from this documentation version'
     writeFileSync(file, html.replace(heading, (title) => `${title}${guide}<h3>${edition}</h3>`))
   }
-  return { version, path, release, size: Math.round(bytes / 1e5) / 10 }
-}
-
-export function macActions({ version, path, release, size }, t, zh) {
-  const copy = zh ? '复制安装命令' : 'Copy install command'
-  const failed = zh ? '请手动复制选中的命令' : 'Copy the selected command manually'
-  return `<div class="mac-install" id="install">
-        <div class="actions">
-          <a class="primary" href="${path}">${icon('download')} ${zh ? '下载 Mac 版' : 'Download for Mac'}</a>
-          <a class="secondary" href="#examples">${t.try} ${icon('arrow')}</a>
-        </div>
-        <div class="version"><span><a href="${release}">v${version}</a></span> ${zh ? 'Apple 芯片' : 'Apple silicon'} · macOS 13+ · ${size} MB</div>
-        <div class="install-command">
-          <code id="panda-command">${command}</code>
-          <button type="button" command="--copy-install" commandfor="panda-command"
-            aria-label="${copy}" data-success="${t.copied}" data-failure="${failed}">${icon('copy')}${icon('check')}</button>
-          <span role="status"></span>
-        </div>
-        <div class="install-details">
-          <a href="/install.sh">${zh ? '查看脚本' : 'View script'}</a>
-          <a href="${path}.sha256">SHA-256</a>
-          <a href="${zh ? '/zh' : ''}/docs/projects/#install">${zh ? '安装说明' : 'Installation guide'}</a>
-        </div>
-      </div>`
 }
 
 function macGuide(zh, { version, path }) {

@@ -1,0 +1,67 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./base.css" layer(base);
+@import "./navigation.css" layer(components);
+@import "./home.css" layer(components);
+@import "./code.css" layer(components);
+
+@source "../components";
+@source "../layouts";
+@source "../pages";
+
+@theme {
+  --spacing-page: clamp(2.5rem, 5vw, 4.5rem);
+  --breakpoint-lessons: 58rem;
+  --breakpoint-spacious: 70rem;
+  --container-reading: 50rem;
+  --container-standard: 75rem;
+  --container-wide: 90rem;
+  --font-sans: "Helvetica Neue", Inter, "Hiragino Sans GB", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  --font-mono: Menlo, Jet, monospace;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-vermilion: var(--vermilion);
+  --color-bamboo: var(--bamboo);
+  --color-accent: var(--rust);
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto max-w-standard;
+    width: calc(100% - 2 * var(--gutter));
+  }
+  .primary,
+  button#run,
+  .code-head .run {
+    background: var(--action);
+    color: var(--paper-white);
+    font-weight: 700;
+  }
+  .primary:hover,
+  button#run:hover,
+  .code-head .run:hover {
+    background: var(--action-hover);
+  }
+  .primary .icon {
+    stroke-width: 2.3;
+  }
+  .page-title {
+    font-size: clamp(2.1rem, 1.6rem + 1.65vw, 3.5rem);
+    font-weight: 740;
+    letter-spacing: -0.045em;
+    line-height: 1.16;
+    margin-inline: 0;
+    text-wrap: balance;
+  }
+  .page-title:lang(zh-Hans) {
+    letter-spacing: -0.025em;
+  }
+}

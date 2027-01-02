@@ -1,0 +1,17 @@
+---
+import { version } from '../lib/site'
+
+interface Props { zh: boolean, url: string }
+const { zh, url } = Astro.props
+const label = zh ? '选择版本' : 'Choose version'
+const preview = zh ? '预览版' : 'Preview'
+---
+<div class="versions" data-version={version}>
+  <button type="button" popovertarget="version-list" aria-label={`${label}, v${version} ${preview}`}>
+    <code>v{version}</code> <span>{preview}</span>
+  </button>
+  <ul id="version-list" popover="auto" aria-label={label}>
+    <li><a data-version-link href={zh ? '/next/zh/' : '/next/'}>{zh ? '最新预览版首页' : 'Latest preview home'}</a></li>
+    <li><a data-version-link href={`/v/${version}${url}`}><code>v{version}</code> {zh ? '固定版本' : 'Pinned version'}</a></li>
+  </ul>
+</div>

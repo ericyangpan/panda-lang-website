@@ -1,0 +1,63 @@
+---
+import { language, origin, type Section, type PageKind } from '../lib/site'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import Search from '../components/Search.astro'
+import '../styles/site.css'
+
+interface Props {
+  kind: PageKind
+  url: string
+  title: string
+  description: string
+  section?: Section
+  installer?: boolean
+}
+const { kind, url, title, description, section, installer } = Astro.props
+const locale = language(url.startsWith('/zh/'))
+const { home, t, lang } = locale
+const path = url.slice(home.length)
+const article = kind === 'article'
+const error = kind === 'error'
+const script = kind === 'home' ? 'app' : article ? 'docs'
+  : kind === 'tools' || kind === 'progress' ? kind : 'project'
+const sheet = article ? 'docs' : kind
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!error && <>
+      <link rel="canonical" href={origin + url} />
+      <link rel="alternate" hreflang="en" href={origin + '/' + path} />
+      <link rel="alternate" hreflang="zh-Hans" href={origin + '/zh/' + path} />
+      {kind !== 'home' && <link rel="alternate" type="text/markdown" href={url + 'index.md'} />}
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={origin + '/assets/brand/panda-1024.png'} />
+      <meta property="og:url" content={origin + url} />
+    </>}
+    <link rel="icon" type="image/svg+xml" href="/assets/brand/panda.svg" />
+    <link rel="apple-touch-icon" href="/assets/brand/panda-1024.png" />
+    <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+    {kind === 'home' && <>
+      <link rel="modulepreload" href="/app.js" />
+      <link rel="modulepreload" href="/runtime.js" />
+    </>}
+    <script is:inline src="/theme.js"></script>
+    {kind !== 'home' && !error && <link rel="stylesheet" href={`/${sheet}.css`} />}
+    {installer && <link rel="stylesheet" href="/install.css" />}
+    <script is:inline type="module" src={`/${script}.js`}></script>
+    {installer && <script is:inline type="module" src="/install.js"></script>}
+  </head>
+  <body id="overview" class:list={['flex min-h-dvh flex-col', { documentation: article }]}
+    data-root={home + 'docs/'} data-failed={article ? t.failed : undefined} data-copied={article ? t.copied : undefined}>
+    <Header {locale} {url} {section} {error} target={article || kind === 'home' || error ? 'content' : kind} />
+    <slot />
+    <Footer {locale} url={error ? '' : url} />
+    <Search {locale} />
+  </body>
+</html>

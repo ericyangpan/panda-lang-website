@@ -1,0 +1,52 @@
+---
+import Site from '../layouts/Site.astro'
+import Home from '../components/Home.astro'
+import Documentation from '../components/Documentation.astro'
+import About from '../components/About.astro'
+import Design from '../components/Design.astro'
+import Progress from '../components/Progress.astro'
+import Tools from '../components/Tools.astro'
+import { chapters, type Chapter } from '../lib/articles'
+import { language, locales, projects, version, type Project } from '../lib/site'
+
+type Page = Project | { kind: 'article', chapter: Chapter } | { kind: 'home', installer: boolean }
+interface Props { zh: boolean, page: Page }
+
+export function getStaticPaths() {
+  return locales.flatMap(zh => {
+    const route = (url: string, page: Page) => ({
+      params: { path: url.slice(1, -1) || undefined },
+      props: { zh, page },
+    })
+    const { home } = language(zh)
+    return [
+      route(home, { kind: 'home', installer: true }),
+      ...['/next', '/v/' + version].map(prefix => route(prefix + home, { kind: 'home', installer: false })),
+      ...projects(zh).map(page => route(page.url, page)),
+      ...chapters(zh).map(chapter => route(chapter.page.url, { kind: 'article', chapter })),
+    ]
+  })
+}
+
+const { zh, page } = Astro.props
+const locale = language(zh)
+const { home, t } = locale
+const metadata = page.kind === 'home'
+  ? { url: home, title: t.title, description: t.intro, installer: page.installer }
+  : page.kind === 'article' ? {
+      url: page.chapter.page.url, title: page.chapter.title,
+      section: page.chapter.section, description: page.chapter.page.intro.replaceAll('`', ''),
+    }
+  : {
+      url: page.url, title: page.title + ' · Panda', description: page.description,
+      section: page.kind === 'tools' ? 'tools' as const : undefined,
+    }
+---
+<Site kind={page.kind} {...metadata}>
+  {page.kind === 'home' && <Home {locale} installer={page.installer} />}
+  {page.kind === 'article' && <Documentation {locale} chapter={page.chapter} />}
+  {page.kind === 'about' && <About {page} />}
+  {page.kind === 'design' && <Design {page} />}
+  {page.kind === 'progress' && <Progress {page} {zh} />}
+  {page.kind === 'tools' && <Tools {page} {zh} />}
+</Site>

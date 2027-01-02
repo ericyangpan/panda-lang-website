@@ -56,10 +56,6 @@ h2 {
 h2 small, .downloads a {
   color: var(--rust);
 }
-.products, .swatches {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-}
 .products, .sizes, .specimen {
   border-top: 1px solid var(--line);
 }
@@ -135,7 +131,6 @@ h2 small, .downloads a {
   grid-column: span 2;
 }
 .swatches {
-  grid-template-columns: repeat(4, 1fr);
   color: var(--ink-black);
 }
 .swatches div {
@@ -212,7 +207,6 @@ h2 small, .downloads a {
 .notice { font-size: 0.88rem; margin-bottom: 2rem; }
 
 @media (max-width: 48rem) {
-  .swatches { grid-template-columns: repeat(2, 1fr); }
   .specimen, .program { grid-template-columns: minmax(0, 1fr); }
   .specimen { padding-block: 1.5rem; }
   .program { padding-bottom: 0.5rem; }

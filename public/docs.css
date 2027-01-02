@@ -1,101 +1,25 @@
 .documentation {
-  --tint: #f5efdf;
-  --active: #f9e3d7;
-  --bar: 4.5rem;
-  --gutter: clamp(1rem, 4vw, 5rem);
   --aside: 15.5rem;
   --space: clamp(2rem, 4vw, 4rem);
 }
-.dark .documentation {
-  --tint: #22231e;
-  --active: #452720;
-}
-.skip {
-  position: fixed;
-  top: -8rem;
-  background: var(--paper);
-  z-index: 5;
-  padding: 1rem;
-}
-.skip:focus {
-  top: 0;
-}
-.documentation header {
-  position: sticky;
-  top: 0;
-  background: var(--paper);
-}
-.docs-bar,
-.documentation footer,
-.doc-layout {
-  margin-inline: auto;
-  width: min(calc(100% - 2 * var(--gutter)), 88rem);
-}
-.docs-bar,
-.find-docs,
 .crumb,
 .code-head,
 .code-head button,
 .response,
 .doc-resources,
-aside > a,
-dialog form,
-dialog button {
+aside > a {
   display: flex;
   align-items: center;
   gap: 0.6rem;
 }
-.docs-bar {
-  min-height: var(--bar);
-  gap: 1.1rem;
-}
-.docs-bar .brand {
-  font-size: 1.42rem;
-  gap: 0.42rem;
-}
 .mobile-sections {
   display: none;
 }
-.docs-home a, .mobile-sections a {
+.mobile-sections a {
   color: var(--body);
-  white-space: nowrap;
 }
-.docs-home a[aria-current], .mobile-sections a[aria-current] {
+.mobile-sections a[aria-current] {
   color: var(--rust);
-}
-.docs-home {
-  font-size: 1.04rem;
-  font-weight: 580;
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-}
-.docs-home:before {
-  content: '/';
-  color: var(--line);
-  font-weight: 450;
-  font-size: 1.7rem;
-}
-.find-docs {
-  margin-inline: auto 1rem;
-  border: 1px solid var(--line);
-  width: min(23rem, 28vw);
-  padding: 0.58rem 0.8rem;
-  border-radius: 0.65rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-  background: var(--tint);
-}
-.find-docs:hover {
-  border-color: var(--muted);
-}
-kbd {
-  font: 500 0.75rem var(--mono);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: 0.08rem 0.32rem;
-  margin-left: auto;
-  border-radius: 0.32rem;
 }
 .doc-layout {
   display: grid;
@@ -134,7 +58,7 @@ aside {
   margin-top: 1.48rem;
 }
 .tree a,
-.outline a,
+.page-outline a,
 .mobile-toc a {
   display: block;
   font-size: 0.9rem;
@@ -144,8 +68,7 @@ aside {
   border-radius: 0.45rem;
 }
 .tree a:hover,
-.mobile-toc a:hover,
-.results a:hover {
+.mobile-toc a:hover {
   background: var(--tint);
 }
 .tree a[aria-current] {
@@ -162,19 +85,19 @@ aside strong {
   color: var(--ink);
   font-weight: 660;
 }
-.outline {
+.page-outline {
   padding-bottom: 1.35rem;
   border-bottom: 1px solid var(--line);
   margin: 0.85rem 0 1.25rem;
 }
-.outline a {
+.page-outline a {
   border-radius: 0;
   border-left: 2px solid var(--line);
   font-size: inherit;
   padding: 0.36rem 0 0.36rem 0.85rem;
   color: inherit;
 }
-.outline a.current {
+.page-outline a.current {
   border-color: var(--accent);
   color: var(--rust);
 }
@@ -183,8 +106,7 @@ aside > a {
 }
 aside a:hover,
 .doc-resources a:hover,
-.pager a:hover,
-.docs-home a:hover {
+.pager a:hover {
   color: var(--rust);
 }
 aside small {
@@ -198,7 +120,6 @@ aside small {
   padding-block: 3rem 5rem;
   min-width: 0;
   overflow-wrap: anywhere;
-  scroll-margin-top: var(--bar);
 }
 .crumb {
   color: var(--rust);
@@ -206,10 +127,6 @@ aside small {
   font-weight: 600;
 }
 .documentation h1 {
-  font-size: clamp(2.1rem, 1.6rem + 1.35vw, 3rem);
-  letter-spacing: -0.052em;
-  line-height: 1.16;
-  font-weight: 740;
   margin: 0.85rem 0 1.15rem;
 }
 .prose {
@@ -225,7 +142,7 @@ aside small {
 .prose h2,
 .prose h3 {
   color: var(--ink);
-  scroll-margin-top: calc(var(--bar) + 1.65rem);
+  scroll-margin-top: 1.65rem;
 }
 .prose h2 {
   font-weight: 675;
@@ -277,7 +194,6 @@ aside small {
   padding: 0.1em 0.3em;
   border-radius: 0.3em;
   color: var(--ink);
-  box-decoration-break: clone;
 }
 .prose table {
   width: 100%;
@@ -330,12 +246,8 @@ th {
 }
 .snippet {
   display: block;
-  --rust: #ff8d7c;
-  --green: var(--bamboo);
   --line: #ffffff24;
-  background: var(--ink-black);
   border-radius: 0.85rem;
-  color: var(--paper-white);
   margin: 1.3rem 0;
   font-size: 0.9rem;
   letter-spacing: 0;
@@ -359,15 +271,10 @@ th {
   background: #ffffff15;
 }
 .code-head .run {
-  background: var(--action);
-  color: var(--paper-white);
   border-radius: 0.42rem;
   padding: 0.47rem 0.95rem;
   font: 700 0.9rem var(--sans);
   gap: 0.36rem;
-}
-.run:hover {
-  background: var(--action-hover);
 }
 .snippet pre {
   font-size: 0.95rem;
@@ -430,73 +337,8 @@ th {
 }
 :lang(zh-Hans) .prose,
 :lang(zh-Hans) .tree a,
-:lang(zh-Hans) h1,
 :lang(zh-Hans) h2 {
   letter-spacing: 0;
-}
-
-dialog {
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  width: min(92%, 40rem);
-  padding: 0;
-  border-radius: 1rem;
-  box-shadow: 0 20px 80px #0003;
-  margin: 10dvh auto auto;
-}
-dialog:modal {
-  overscroll-behavior: contain;
-}
-dialog::backdrop {
-  background: #13150f70;
-  overflow: hidden;
-  overscroll-behavior: contain;
-}
-dialog form {
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--line);
-}
-dialog input {
-  margin: 0;
-  min-width: 0;
-  background: none;
-  padding: 0.5rem;
-  border: 0;
-  font: inherit;
-  color: inherit;
-}
-dialog button {
-  padding: 0.6rem;
-}
-dialog p {
-  padding: 0.85rem 1.4rem 0.4rem;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-.results {
-  max-height: 58dvh;
-  overflow: auto;
-  padding: 0.5rem 0.65rem 1rem;
-}
-.results a {
-  padding: 0.7rem 0.75rem;
-  display: block;
-  border-radius: 0.4rem;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.results a:focus {
-  outline-offset: -2px;
-  background: var(--active);
-}
-.results small {
-  display: block;
-  font:
-    430 0.9rem/1.55 Inter,
-    sans-serif;
-  color: var(--muted);
-  margin-top: 0.25rem;
 }
 
 @media (max-width: 72rem) {
@@ -533,9 +375,6 @@ dialog p {
   }
 }
 @media (max-width: 53rem) {
-  .documentation {
-    --bar: 4rem;
-  }
   .doc-layout {
     display: block;
   }
@@ -563,33 +402,6 @@ dialog p {
   .documentation main {
     padding-block: 1.7rem 3rem;
   }
-  .docs-bar {
-    gap: 0.65rem;
-  }
-  .docs-bar .brand {
-    font-size: 1.25rem;
-  }
-  .docs-home {
-    font-size: 0.95rem;
-    gap: 0.65rem;
-  }
-  .find-docs {
-    margin: 0 0 0 auto;
-    width: auto;
-    border: 0;
-    background: none;
-    padding: 0.45rem;
-    color: var(--ink);
-    font-size: 1rem;
-  }
-  .find-docs span,
-  kbd,
-  .tools .locale:after {
-    display: none;
-  }
-  .tools {
-    gap: 0.5rem;
-  }
   .prose {
     font-size: 1rem;
   }
@@ -616,15 +428,6 @@ dialog p {
   }
 }
 @media (max-width: 30rem) {
-  .docs-bar {
-    gap: 0.42rem;
-  }
-  .tools {
-    gap: 0.38rem;
-  }
-  .find-docs {
-    padding: 0.3rem;
-  }
   .code-head {
     gap: 0.35rem;
     padding: 0.6rem 0.72rem;
@@ -644,9 +447,6 @@ dialog p {
     padding: 0.5rem 0.82rem 1.1rem;
     gap: 1.5rem;
     font-weight: 600;
-  }
-  .docs-home {
-    display: none;
   }
 }
 
@@ -680,10 +480,6 @@ dialog p {
 @media (min-width: 53.01rem) and (max-width: 72rem) {
   .doc-layout:has(.recipe-index) {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .find-docs {
-    margin-right: 0;
-    min-width: 0;
   }
 }
 .recipe-index {

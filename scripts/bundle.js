@@ -16,7 +16,8 @@ export function checkBundle(root) {
   assert.ok(script.includes(pkg) && script.includes(sha256), 'Unexpected installer')
   assert.ok(!existsSync(join(root, 'downloads')), 'Retired downloads')
   assert.doesNotMatch(read('_redirects'), /^\/downloads\//m)
-  for (const file of ['install.css', 'install.js', 'tools.css', 'tools.js',
+  for (const file of ['style.css', 'navigation.js', 'search.js', 'app.js', 'docs.js', 'docs.css',
+    'install.css', 'install.js', 'tools.css', 'tools.js',
     'progress.js', 'progress-metrics.js', 'progress-zh.js', 'progress.css'])
     assert.ok(read(file).length, file)
   for (const lang of ['', 'zh/']) {

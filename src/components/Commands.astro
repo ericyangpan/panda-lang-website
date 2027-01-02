@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro'
+interface Props { zh: boolean, lines: string[] }
+const { zh, lines } = Astro.props
+const copy = zh ? '复制命令' : 'Copy commands'
+---
+<div class="commands">
+  <pre role="region" tabindex="0" aria-label={zh ? '终端' : 'Terminal'}><code>{lines.join('\n')}</code></pre>
+  <button type="button" aria-label={copy} title={copy}><Icon name="copy" /><Icon name="check" /></button>
+</div>

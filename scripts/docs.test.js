@@ -52,6 +52,23 @@ function checkLink(href, path = '/') {
 const inEdition = (path, root) =>
   path.startsWith(root) || path.startsWith(root.replace('/docs/', '/std/'))
 
+test('the static shell works with the site CSP and exposes the same navigation on every page', () => {
+  for (const [path, html] of pages) {
+    const home = path.startsWith('/zh/') ? '/zh/' : '/'
+    const nav = html.match(/<nav id="navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
+    assert.ok(nav, path)
+    assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [
+      path === home ? '#guide' : home + '#guide',
+      ...['docs/', 'std/', 'cookbook/', 'tools/'].map(slug => home + slug),
+    ], path)
+    assert.match(html, /<link rel="stylesheet" href="\/style\.css"/, path)
+    assert.doesNotMatch(html, /<style\b|\sstyle="|<script\b(?![^>]*\bsrc="\/[^"]+")/i, path)
+    assert(html.includes('data-root="' + home + 'docs/"'), path)
+    assert(html.includes('aria-controls="navigation"'), path)
+    assert(html.includes('aria-haspopup="dialog"'), path)
+  }
+})
+
 test('every page has an accessible icon-only link to its translation', () => {
   for (const [path, html] of pages) {
     const zh = path.startsWith('/zh/')
@@ -269,7 +286,7 @@ test('Panda and Bamboo share downloadable marks, colors and versioned design pag
     for (const hex of Object.values(palette)) {
       assert(page.includes(hex))
       assert(read('/assets/brand/panda.css').includes(hex))
-      assert(read('/style.css').includes(hex))
+      assert(read('/style.css').toUpperCase().includes(hex))
     }
   }
 })
@@ -283,8 +300,8 @@ test('the icon, standalone lettering, and actions use the same vermilion', () =>
     assert.equal(dot?.[1], vermilion, name)
   }
   for (const file of ['/style.css', '/assets/brand/panda.css'])
-    assert(read(file).includes('--vermilion: ' + vermilion + ';'))
-  assert(read('/style.css').includes('--action: var(--vermilion);'))
+    assert.match(read(file), new RegExp('--vermilion:\\s*' + vermilion + '[;}]', 'i'))
+  assert.match(read('/style.css'), /--action:\s*var\(--vermilion\)[;}]/)
 })
 
 test('only standalone Panda lettering includes the vermilion dot', () => {

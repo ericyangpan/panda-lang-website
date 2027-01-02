@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../lib/site'
+import Brand from './Brand.astro'
+import Icon from './Icon.astro'
+
+interface Props { locale: Locale, url: string }
+const { locale: { zh, home, t }, url } = Astro.props
+---
+<footer class="wrap">
+  <Brand href={url === home ? '#overview' : home} />
+  <div class="project-links">
+    <a href={home + 'about/'}>{zh ? '关于' : 'About'}</a>
+    <a href={home + 'progress/'}>{zh ? '开发进展' : 'Development'}</a>
+    <a href="/LICENSE.txt" rel="license">{zh ? 'MIT 许可证' : 'MIT License'}</a>
+  </div>
+  <div class="footer-actions flex items-center">
+    <a href="#overview">{t.top} <Icon name="arrow" /></a>
+    <button type="button" disabled id="theme" aria-label={t.theme} aria-pressed="false"><Icon name="moon" /><Icon name="sun" /></button>
+  </div>
+</footer>

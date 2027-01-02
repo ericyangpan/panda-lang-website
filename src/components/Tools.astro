@@ -1,0 +1,42 @@
+---
+import { marked } from 'marked'
+import type { toolsPage } from '../lib/tools'
+import Commands from './Commands.astro'
+import Icon from './Icon.astro'
+
+interface Props { page: ReturnType<typeof toolsPage>, zh: boolean }
+const { page: { title, description, sections }, zh } = Astro.props
+---
+<main class="wrap py-page workbench" id="tools">
+  <h1 class="page-title">{title}</h1>
+  <p>{description}</p>
+  <div class="mb-11 flex flex-wrap gap-x-7 gap-y-2.5">
+    {sections.map(([id, label]) => <a href={'#' + id}>{label}</a>)}
+  </div>
+  {sections.map(([id, label, link, url, body], i) => (
+    <section id={id}>
+      <div>
+        <span class="number">0{i + 1}</span>
+        <h2>{id === 'bamboo' && <img src="/assets/brand/bamboo.svg" width="42" height="42" alt="" />}{label}</h2>
+        <a href={url}>{link} <Icon name="arrow" /></a>
+      </div>
+      <div class="grid min-w-0 grid-cols-1 gap-5">
+        {body.map(item => typeof item === 'string'
+          ? <p set:html={marked.parseInline(item, { async: false })} />
+          : Array.isArray(item)
+            ? <Commands {zh} lines={item} />
+            : <div class="editor-row">
+                <div>
+                  <img width="30" height="30" alt="" src={`/assets/${item.mark}.svg`} />
+                  <h3>{item.name}</h3>
+                  <small>{item.syntax}</small>
+                </div>
+                <p>{item.detail}</p>
+                <Commands {zh} lines={['npm run ' + item.build]} />
+              </div>
+        )}
+      </div>
+    </section>
+  ))}
+  <div role="status" class="copy-status"></div>
+</main>

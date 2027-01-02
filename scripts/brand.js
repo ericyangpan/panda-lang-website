@@ -14,7 +14,7 @@ function letters(svg) {
     .replace(/<circle [^>]+\/>/, '')
 }
 
-const paired = letters(wordmark)
+export const paired = letters(wordmark)
 
 export function buildBrandAssets() {
   for (const tone of ['ink', 'paper']) {
@@ -22,10 +22,3 @@ export function buildBrandAssets() {
     writeFileSync('dist/assets/brand/panda-' + tone + '.svg', svg)
   }
 }
-
-export function brand(href) {
-  return `<a class="brand" href="${href}" aria-label="Panda"><img class="brand-mark" src="/assets/brand/panda.svg" width="40" height="40" alt="">${paired}</a>`
-}
-
-export const icons = `<link rel="icon" type="image/svg+xml" href="/assets/brand/panda.svg">
-<link rel="apple-touch-icon" href="/assets/brand/panda-1024.png">`

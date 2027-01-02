@@ -1,0 +1,6 @@
+---
+import { icon, type paths } from '../../scripts/icons.js'
+
+interface Props { name: keyof typeof paths }
+---
+<Fragment set:html={icon(Astro.props.name)} />

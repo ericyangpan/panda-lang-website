@@ -3,24 +3,9 @@ import './toggle-theme.js'
 import { execute } from './runtime.js'
 
 const find = (selector) => document.querySelector(selector)
-const menu = find('#menu')
-function toggleMenu(open) {
-  menu.setAttribute('aria-expanded', open)
-  find('nav').classList.toggle('open', open)
-}
-menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true')
-document.addEventListener('click', (event) => {
-  if (!menu.contains(event.target)) toggleMenu(false)
-})
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    toggleMenu(false)
-    menu.focus()
-  }
-})
 function syncAnchor() {
   find('.locale').hash = location.hash
-  for (const link of document.querySelectorAll('nav a')) {
+  for (const link of document.querySelectorAll('#navigation a')) {
     if (link.hash && link.hash === (location.hash || '#overview'))
       link.setAttribute('aria-current', 'location')
     else link.removeAttribute('aria-current')
@@ -71,7 +56,7 @@ copy.onclick = async () => {
   }
 }
 
-find('form').onsubmit = async (event) => {
+find('#demo').onsubmit = async (event) => {
   event.preventDefault()
   const id = ++revision
   const name = find('pre:not([hidden])').id
@@ -106,10 +91,10 @@ setupNavigation({
   anchors: 'main section[id]',
   swap(next) {
     // Keep the editor mounted, including its active file, input and last run.
-    for (const selector of ['nav', '.intro', '#guide']) {
+    for (const selector of ['.intro', '#guide']) {
       find(selector).replaceWith(next.querySelector(selector))
     }
-    for (const selector of ['#menu', '#examples', '.files', '#copy', '.mesh']) {
+    for (const selector of ['#examples', '.files', '#copy', '.mesh']) {
       find(selector).ariaLabel = next.querySelector(selector).ariaLabel
     }
     const translated = next.querySelector('#copy')

@@ -1,10 +1,10 @@
-import { marked } from 'marked'
-import { tooling } from './content.js'
-import { icon } from './icons.js'
-import { projectPage } from './project.js'
+import { tooling } from '../../scripts/content.js'
 
-export function toolsPage(base, zh, version) {
-  const t = (en, cn) => zh ? cn : en
+type Editor = { mark: string, name: string, syntax: string, build: string, detail: string }
+type ToolSection = [id: string, label: string, link: string, href: string, content: (string | string[] | Editor)[]]
+
+export function toolsPage(base: string, zh: boolean) {
+  const t = (en: string, cn: string) => zh ? cn : en
   const home = zh ? '/zh/' : '/'
   const title = t('Developer tools', '开发工具')
   const description = t(
@@ -26,7 +26,7 @@ export function toolsPage(base, zh, version) {
       t('Build from a clean checkout. Select dist/zed in Install Dev Extension and keep the checkout in place.',
         '在干净的工作副本中构建，通过 Install Dev Extension 选择 dist/zed。安装后请保留原仓库路径。')],
   ]
-  const sections = [
+  const sections: ToolSection[] = [
     ['editors', t('Editors', '编辑器'), t('Setup instructions', '配置说明'), setup, [
       t('Build extensions from the [tooling repository](' + tooling + ') with Node.js 24, npm and a C compiler. Run these commands once in the repository, then build the extension for your editor.',
         '编辑器扩展需要从[工具仓库](' + tooling + ')构建。准备好 Node.js 24、npm 和 C 编译器，在仓库根目录完成以下准备，再运行对应编辑器的构建命令。'),
@@ -70,24 +70,6 @@ export function toolsPage(base, zh, version) {
         '**LSP** · 编译器提供诊断、悬停提示和成员补全。Pierre Highlights 集成仍在开发中。'),
     ]],
   ]
-  const copy = t('Copy commands', '复制命令')
-  const snippet = lines => `<div class="commands"><pre role="region" tabindex="0" aria-label="${t('Terminal', '终端')}"><code>${lines.join('\n')}</code></pre><button type="button" aria-label="${copy}" title="${copy}">${icon('copy')}${icon('check')}</button></div>`
-  const inline = text => marked.parseInline(text)
-  function block(item) {
-    if (typeof item === 'string') return '<p>' + inline(item) + '</p>'
-    if (Array.isArray(item)) return snippet(item)
-    return `<div class="editor-row"><div><img width="30" height="30" alt="" src="/assets/${item.mark}.svg"><h3>${item.name}</h3><small>${item.syntax}</small></div>
-      <p>${item.detail}</p>${snippet(['npm run ' + item.build])}</div>`
-  }
-  const main = `<main class="wrap workbench" id="tools">
-    <h1>${title}</h1><p>${description}</p>
-    <div class="jumps">${sections.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</div>
-    ${sections.map(([id, label, link, url, body], i) => `<section id="${id}">
-      <div><span class="number">0${i + 1}</span><h2>${id === 'bamboo' ? '<img src="/assets/brand/bamboo.svg" width="42" height="42" alt="">' : ''}${label}</h2>
-      <a href="${url}">${link} ${icon('arrow')}</a></div>
-      <div>${body.map(block).join('')}</div></section>`).join('')}
-    <div role="status" class="copy-status"></div>
-  </main>`
   const md = ['# ' + title, description, ...sections.flatMap(([, label, link, url, body]) => [
     '## ' + label,
     ...body.map(item => {
@@ -97,5 +79,8 @@ export function toolsPage(base, zh, version) {
     }),
     '[' + link + '](' + (url.startsWith('/') ? base : '') + url + ')',
   ]), '[MIT](' + base + '/LICENSE.txt)', ''].join('\n\n')
-  return projectPage({ base, zh, version, section: 'tools', script: 'tools', title, description, main, md })
+  return {
+    kind: 'tools' as const, url: (zh ? '/zh/' : '/') + 'tools/',
+    title, description, md, sections,
+  }
 }

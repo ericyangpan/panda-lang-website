@@ -1,0 +1,6 @@
+---
+import { paired } from '../../scripts/brand.js'
+
+interface Props { href: string }
+---
+<a class="brand" href={Astro.props.href} aria-label="Panda"><img class="brand-mark" src="/assets/brand/panda.svg" width="40" height="40" alt="" /><Fragment set:html={paired} /></a>

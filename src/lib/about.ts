@@ -1,9 +1,7 @@
-import { chinese, english, github, tooling, website } from './content.js'
-import { icon } from './icons.js'
-import { projectPage } from './project.js'
+import { chinese, english, github, tooling, website } from '../../scripts/content.js'
 
-export function aboutPage(base, zh, version) {
-  const local = (en, cn) => zh ? cn : en
+export function aboutPage(base: string, zh: boolean) {
+  const local = (en: string, cn: string) => zh ? cn : en
   const title = local('About Panda', '关于 Panda')
   const home = zh ? '/zh/' : '/'
   const description = local(english.intro, chinese.intro)
@@ -18,29 +16,13 @@ export function aboutPage(base, zh, version) {
     [home + 'progress/', local('Development', '开发进展'), local('Main branch checks and milestones', '主分支验证与里程碑')],
     [home + 'design/', local('Design system', '设计系统'), local('Logos, colors and typography', '图标、字标、色彩与字体')],
   ]
-  const main = `<main class="wrap about" id="about">
-    <div class="about-intro">
-      <img src="/assets/brand/panda.svg" width="108" height="108" alt="">
-      <div>
-        <h1>${title}</h1>
-        <p>${description}</p>
-      </div>
-    </div>
-    <div class="about-detail">
-      <h2 class="name-equation" lang="en"><span class="people">P</span>and<span class="agents">a</span> = <span class="people">People</span> and <span class="agents">Agents</span></h2>
-      <p>${detail}</p>
-    </div>
-    <section id="project">
-      <h2>Panda Prime</h2>
-      ${links.map(([href, label, note]) => `<a href="${href}">
-        <strong>${label}</strong><span>${note}</span>${icon('arrow')}
-      </a>`).join('')}
-    </section>
-  </main>`
   const md = [
     '# ' + title, description, '## Panda = People and Agents', detail, '## Panda Prime',
     ...links.map(([href, label]) => `- [${label}](${href.startsWith('/') ? base + href : href})`),
     `[MIT](${base}/LICENSE.txt)`,
   ].join('\n\n') + '\n'
-  return projectPage({ base, zh, version, section: 'about', title, description, main, md })
+  return {
+    kind: 'about' as const, url: (zh ? '/zh/' : '/') + 'about/',
+    title, description, md, detail, links,
+  }
 }

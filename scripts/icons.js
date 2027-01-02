@@ -1,4 +1,4 @@
-const paths = {
+export const paths = {
   download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
   search: '<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.5 5.5"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',

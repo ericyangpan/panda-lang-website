@@ -3,3 +3,7 @@ dist/
 /release/macos/*.pkg
 .wrangler/
 .DS_Store
+
+.astro/
+playwright-report/
+test-results/

@@ -1,0 +1,92 @@
+---
+import type { designPage } from '../lib/design'
+import { program } from '../../scripts/examples.js'
+import { highlight } from '../../scripts/highlight.js'
+
+interface Props { page: ReturnType<typeof designPage> }
+const {
+  title, local, motto, family, color, type, notice, pairing, products, assets, colors, palette,
+} = Astro.props.page
+const code = program('demos', 'square').split('\n').slice(0, 4).map(highlight).join('\n')
+---
+<main id="design">
+  <div class="cover">
+    <div class="wrap">
+      <div class="caption"><h1>{title}</h1><span>Panda Prime</span></div>
+      <img src={assets + 'dotpanda-paper.svg'} width="400" height="99" alt=".Panda" />
+      <p>{motto}</p>
+    </div>
+  </div>
+  <section class="wrap" id="marks">
+    <h2><small>01</small>{family}</h2>
+    <div class="products grid grid-cols-2">
+      {products.map(([name, mark, role]) => (
+        <div class="product">
+          <img src={assets + mark + '.svg'} width="504" height="504" alt="" />
+          <h3>
+            <img src={assets + mark + '-ink.svg'} class="on-paper" alt={name} height="99" />
+            <img src={assets + mark + '-paper.svg'} class="on-ink" alt={name} height="99" />
+          </h3>
+          <p>{role}</p>
+          <div class="downloads">
+            <a href={assets + mark + '.svg'} download>{local('Icon SVG', '图标 SVG')}</a>
+            <a href={assets + mark + '-1024.png'} download>PNG</a>
+            <a href={assets + mark + '-ink.svg'} download>{local('Ink wordmark', '墨黑字标')}</a>
+            <a href={assets + mark + '-paper.svg'} download>{local('Paper wordmark', '纸白字标')}</a>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="guidance">{pairing}</p>
+    <div class="downloads standalone">
+      <span>{local('Standalone .Panda', '独立字标 .Panda')}</span>
+      <a href={assets + 'dotpanda-ink.svg'} download>{local('Ink SVG', '墨黑 SVG')}</a>
+      <a href={assets + 'dotpanda-paper.svg'} download>{local('Paper SVG', '纸白 SVG')}</a>
+    </div>
+    <div class="sizes">
+      {[64, 32, 24, 16].map(size => (
+        <div>
+          {products.map(([name, mark]) => <img src={assets + mark + '.svg'} width={size} height={size} alt={name} />)}
+          <span>{size} px</span>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="wrap" id="color">
+    <h2><small>02</small>{color}</h2>
+    <div class="swatches grid grid-cols-2 md:grid-cols-4">
+      {colors.map(([key, han, en]) => (
+        <div class={'color-' + key}>
+          <strong lang="zh-Hans">{han}</strong><span lang="en">{en}</span><code>{palette[key]}</code>
+        </div>
+      ))}
+    </div>
+    <div class="tokens">
+      <p>{local('Ink and paper form the reading surface. Vermilion marks a point of interest. Green identifies Bamboo.',
+        '纸白为底，墨黑排文，朱红标注重点，竹绿标识 Bamboo。')}</p>
+      <div class="downloads">
+        <a href={assets + 'panda.css'} download>{local('CSS variables', 'CSS 变量')}</a>
+        <a href={assets + 'palette.json'} download>JSON</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" id="type">
+    <h2><small>03</small>{type}</h2>
+    <div class="specimen"><span>Songti SC</span><p lang="zh-Hans">墨以成文，朱以助读。</p></div>
+    <div class="specimen"><span>Helvetica Neue</span><p lang="en">Written by agents. Read by people.</p></div>
+    <div class="specimen"><span>Hiragino Sans GB</span><p lang="zh-Hans">由智能体编写，供人阅读。</p></div>
+    <div class="sample">
+      <div class="caption"><span>Menlo</span><code>square.panda</code></div>
+      <div class="program">
+        <pre role="region" aria-label="square.panda" tabindex="0"><code set:html={code} /></pre>
+        <div>
+          <strong>{local('Failure condition', '失败条件')}</strong>
+          <p>{local('The square can exceed the range of Int.', '计算平方时，结果可能超出整数的取值范围。')}</p>
+        </div>
+      </div>
+    </div>
+    <p class="guidance">{local('The wordmarks are custom drawings. Text uses available system fonts, with Inter and JetBrains Mono as web fallbacks.',
+      '字标为独立绘制的矢量图形。正文优先使用系统字体，西文与代码的备用字体为 Inter 和 JetBrains Mono。')}</p>
+  </section>
+  <p class="wrap notice">{notice}</p>
+</main>

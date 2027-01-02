@@ -536,8 +536,7 @@ async function refresh() {
 setupNavigation({
   anchors: 'main, section[id]',
   swap(next) {
-    for (const selector of ['header .brand', 'main'])
-      document.querySelector(selector).replaceWith(next.querySelector(selector))
+    document.querySelector('main').replaceWith(next.querySelector('main'))
   },
   after() {
     if (current) display(current)

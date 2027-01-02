@@ -1,0 +1,68 @@
+---
+import type { Chapter } from '../lib/articles'
+import { version, type Locale } from '../lib/site'
+import { renderPage } from '../../scripts/docs.js'
+import Icon from './Icon.astro'
+import SectionLinks from './SectionLinks.astro'
+
+interface Props { chapter: Chapter, locale: Locale }
+const { chapter: { page, siblings, section, index }, locale } = Astro.props
+const { t, zh, labels } = locale
+const local = (en: string, cn: string) => zh ? cn : en
+const toc = local('On this page', '本页内容')
+const tasks = local('All tasks · JSON', '所有任务 · JSON')
+const directory = {
+  docs: local('Browse docs', '文档目录'),
+  std: local('Browse library', '标准库目录'),
+  cookbook: local('Browse recipes', '实例目录'),
+}
+const headings = page.sections.filter(s => !s.isApi)
+const steps = [
+  { item: siblings[index - 1], label: local('← Previous', '← 上一页') },
+  { item: siblings[index + 1], label: local('Next →', '下一页 →') },
+]
+---
+<div class="wrap max-w-wide doc-layout">
+  <details class="directory" open>
+    <summary><Icon name="menu" />{directory[section]}</summary>
+    <div class="mobile-sections">
+      <SectionLinks {locale} {section} />
+    </div>
+    <div class="tree" role="navigation" aria-label={labels[section]}>
+      {siblings.map((item, n) => <>
+        {item.group !== siblings[n - 1]?.group && <p>{item.group}</p>}
+        <a href={item.url} aria-current={n === index ? 'page' : undefined}>{item.title}</a>
+      </>)}
+    </div>
+  </details>
+  <main id="content" class:list={['min-w-0', { 'recipe-index': page.path === 'cookbook/' }]}>
+    <div class="crumb"><Icon name="book" />{page.group}</div>
+    <h1 class="page-title">{page.title}</h1>
+    <details class="mobile-toc">
+      <summary>{toc}<Icon name="plus" /></summary>
+      {headings.map(({ id, label }) => <a href={'#' + id}>{label}</a>)}
+    </details>
+    <div class="prose" set:html={renderPage(page, t)} />
+    <div class="doc-resources">
+      <a href={page.url + 'index.md'}><Icon name="file" />Markdown</a>
+      {page.cookbook && <a href="/cookbook/examples.json">{tasks}</a>}
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/LICENSE.txt" rel="license">MIT</a>
+    </div>
+    <div class="pager">
+      {steps.map(({ item, label }) => item
+        ? <a href={item.url}><small>{label}</small>{item.title}</a>
+        : <span></span>)}
+    </div>
+  </main>
+  <aside>
+    <strong>{toc}</strong>
+    <div class="page-outline">
+      {headings.map(({ id, label }) => <a href={'#' + id}>{label}</a>)}
+    </div>
+    <a href={page.url + 'index.md'}><Icon name="file" />{local('View Markdown', '查看 Markdown')}</a>
+    {page.cookbook && <a href="/cookbook/examples.json"><Icon name="code" />{tasks}</a>}
+    <a href="/llms.txt"><Icon name="code" />llms.txt</a>
+    <small>v{version} · {t.status} · <a href="/LICENSE.txt" rel="license">MIT</a></small>
+  </aside>
+</div>
