@@ -36,6 +36,8 @@ npm run test:browser
 
 The browser suite compares header screenshots and measures the navigation, content and footer across page types in both languages. It also checks search, version links, language switching, the mobile menu, theme persistence and the interactive examples. Set `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome` to use a local Chrome installation.
 
+To run the same checks against the public site, set `PANDA_TEST_URL=https://dotpanda.dev`. The tests verify the script policy and flag third-party scripts that load. A browser blocking the analytics tag inserted by Cloudflare is recorded separately.
+
 ### Layout and styling
 
 The pages in `src/pages/` share `src/layouts/Site.astro` and the navigation, search and footer in `src/components/`. TypeScript models in `src/lib/` supply the page data. `src/styles/site.css` defines the Tailwind theme and the shared `wrap` class. Every page uses the same fluid gutters. The header and footer use the standard width on all routes.

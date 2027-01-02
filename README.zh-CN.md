@@ -36,6 +36,8 @@ npm run test:browser
 
 浏览器测试会对比中英文各类页面的页头截图，测量导航、正文和页脚的位置与宽度，并检查搜索、版本链接、语言切换、手机菜单、主题记忆和在线示例。设置 `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome` 可使用本机安装的 Chrome。
 
+设置 `PANDA_TEST_URL=https://dotpanda.dev` 可对线上官网运行同一组检查。测试会核对页面的脚本安全策略，加载第三方脚本会导致测试失败。浏览器拦截 Cloudflare 插入的统计脚本时，测试会单独记录。
+
 ### 布局与样式
 
 `src/pages/` 中的页面共用 `src/layouts/Site.astro` 布局，以及 `src/components/` 中的导航、搜索和页脚组件。`src/lib/` 中的 TypeScript 模块提供页面数据。`src/styles/site.css` 定义 Tailwind 主题和全站容器 `wrap`。各页使用相同的自适应边距，页头与页脚始终采用标准宽度。

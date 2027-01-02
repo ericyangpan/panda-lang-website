@@ -7,12 +7,35 @@ const installer = `https://github.com/panda-prime/panda/releases/download/v${ver
 const command = 'curl -fsSL https://dotpanda.dev/install.sh | sh'
 
 const test = base.extend({
-  page: async ({ page }, use) => {
+  page: async ({ page, baseURL }, use, info) => {
+    const origin = new URL(baseURL!).origin
     const failures: string[] = []
+    let blockedBeacon = false
     page.on('pageerror', error => failures.push(error.message))
+    page.on('response', response => {
+      const url = new URL(response.url())
+      const type = response.request().resourceType()
+      if (type === 'document') {
+        const policy = response.headers()['content-security-policy']?.split(';').map(rule => rule.trim())
+        if (!policy?.includes("script-src 'self' 'wasm-unsafe-eval'"))
+          failures.push('Unexpected script policy on ' + url.pathname)
+      }
+      if (type === 'script' && url.origin !== origin)
+        failures.push('Loaded external script from ' + url.origin)
+      if (url.pathname === '/cdn-cgi/rum') failures.push('Analytics beacon sent')
+    })
     page.on('console', message => {
-      if (message.type() === 'error' && /content.security.policy|refused to|unsafe-inline/i.test(message.text()))
-        failures.push(message.text())
+      if (message.type() !== 'error') return
+      const text = message.text()
+      // The edge can inject its analytics tag on live document requests.
+      // Only its rejection is expected. A loaded script fails the network check.
+      if (origin === 'https://dotpanda.dev' && text.includes('script-src') &&
+          text.includes('https://static.cloudflareinsights.com/beacon.min.js/') &&
+          /violates|refused to load/i.test(text)) {
+        blockedBeacon = true
+        return
+      }
+      if (/content.security.policy|refused to|unsafe-inline/i.test(text)) failures.push(text)
     })
     // Exercise the copy handlers without changing the developer's clipboard.
     await page.addInitScript(() => {
@@ -25,6 +48,7 @@ const test = base.extend({
       })
     })
     await use(page)
+    if (blockedBeacon) info.annotations.push({ type: 'CSP', description: 'Blocked Cloudflare Analytics' })
     expect(failures).toEqual([])
   },
 })
