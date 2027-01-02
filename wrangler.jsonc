@@ -2,7 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "panda-lang-website",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "html_handling": "force-trailing-slash", "not_found_handling": "404-page" },
+  "main": "worker.js",
+  "assets": { "binding": "ASSETS", "run_worker_first": ["/api/progress"], "directory": "./dist", "html_handling": "force-trailing-slash", "not_found_handling": "404-page" },
   "routes": [{ "pattern": "dotpanda.dev", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false

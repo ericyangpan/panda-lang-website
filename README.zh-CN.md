@@ -11,7 +11,9 @@
 
 本仓库包含 **Panda 官网**的源代码。访问官网的[英文版](https://dotpanda.dev/)或[简体中文版](https://dotpanda.dev/zh/)。
 
-使用 Node.js 24 和 npm 生成中英文两版的静态 HTML、Markdown、CSS、JavaScript 和搜索索引。浏览器中的示例通过 WebAssembly 在本地运行。网站只对外提供 `dist/` 目录中的文件。Inter 和 JetBrains Mono 字体的 SIL 开放字体许可证保存在 `public/assets/` 中。
+使用 Node.js 24 和 npm 生成中英文两版的静态 HTML、Markdown、CSS、JavaScript 和搜索索引。浏览器中的示例通过 WebAssembly 在本地运行。静态资源来自 `dist/` 目录。Inter 和 JetBrains Mono 字体的 SIL 开放字体许可证保存在 `public/assets/` 中。
+
+[开发进展](https://dotpanda.dev/zh/progress/)跟踪编译器的 `main` 分支，各文档版本显示同一份开发数据。Worker 从 `panda-prime/panda` 的公开分支 `progress-data` 读取结果，通过 `/api/progress` 提供给看板。页面可见时每分钟检查一次更新，上游缓存可能造成延迟。报告标明提交和 Linux 工作流，跨平台发布记录另见 `/ecosystem.json`。
 
 ## 独立开发
 

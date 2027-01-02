@@ -11,7 +11,9 @@
 
 This repository contains the source for the **Panda website**, available in [English](https://dotpanda.dev/) and [Simplified Chinese](https://dotpanda.dev/zh/).
 
-Node.js 24 and npm build static HTML, Markdown, CSS, JavaScript and search indexes for both languages. Browser examples run locally in WebAssembly. Only `dist/` is served. The Inter and JetBrains Mono fonts include their SIL Open Font Licenses in `public/assets/`.
+Node.js 24 and npm build static HTML, Markdown, CSS, JavaScript and search indexes for both languages. Browser examples run locally in WebAssembly. Static assets are served from `dist/`. The Inter and JetBrains Mono fonts include their SIL Open Font Licenses in `public/assets/`.
+
+The [development dashboard](https://dotpanda.dev/progress/) follows the compiler’s `main` branch across documentation editions. The Worker serves `/api/progress` from the public `progress-data` branch of `panda-prime/panda`. Visible dashboards check for updates every minute. Upstream caching can delay results. The report identifies its commit and Linux workflow run. Release verification is recorded separately in `/ecosystem.json`.
 
 ## Standalone development
 

@@ -1,6 +1,7 @@
 import { loadCookbook } from './cookbook.js'
 import { cookbookPages } from './cookbook-pages.js'
 import { aboutPage } from './about.js'
+import { progressPage } from './progress.js'
 import { designPage } from './design.js'
 import {
   catalog,
@@ -371,7 +372,7 @@ export function buildDocs(base) {
     }
     writeFileSync('dist' + root + 'search.json', JSON.stringify(search))
 
-    for (const render of [aboutPage, designPage]) {
+    for (const render of [aboutPage, designPage, progressPage]) {
       const page = render(base, zh, catalog.compiler)
       const folder = 'dist' + page.url
       mkdirSync(folder, { recursive: true })

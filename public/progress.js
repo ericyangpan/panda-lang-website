@@ -1,0 +1,305 @@
+import './toggle-theme.js'
+import { setupNavigation } from './navigation.js'
+import { changesZh } from './progress-zh.js'
+
+const org = 'https://github.com/panda-prime/'
+const repo = org + 'panda/'
+const t = (en, zh) => document.documentElement.lang === 'en' ? en : zh
+const unique = (rows, key) => [...new Set(rows.map(row => row[key]))]
+const state = value => ({
+  pending: t('Checking', '验证中'), unknown: t('Unverified', '未验证'),
+  incomplete: t('Checks incomplete', '验证未全部通过'), failed: t('Failed', '失败'),
+  passed: t('Passed', '通过'), ok: t('Passed', '通过'), FAILED: t('Failed', '失败'),
+  ignored: t('Skipped', '跳过'),
+})[value]
+
+function el(tag, cls, ...children) {
+  const element = document.createElement(tag)
+  if (cls) element.className = cls
+  element.append(...children)
+  return element
+}
+
+function link(href, text) {
+  const a = el('a', '', text)
+  a.href = href
+  return a
+}
+
+function panel(id, title, ...children) {
+  const section = el('section', 'panel', el('h2', '', title), ...children)
+  section.id = id
+  return section
+}
+
+function overview(d) {
+  const headline = link(repo + 'actions/runs/' + d.run, state(d.status) + ' ↗')
+  headline.className = 'result ' + d.status
+  const summary = el('div', 'revision',
+    el('strong', '', t('Development v', '开发版 v') + d.version), link(repo + 'commit/' + d.sha, d.sha.slice(0, 7)),
+    'Linux', headline, el('time', '', new Date(d.updated).toLocaleString(document.documentElement.lang)))
+  const metrics = el('div', 'metrics')
+  const names = {
+    cargo: t('Cargo tests', 'Cargo 测试'), standard: t('Standard library examples', '标准库示例'),
+    cookbook: t('Cookbook tasks', 'Cookbook 任务'), tooling: t('Editor tests', '编辑器工具测试'),
+  }
+  for (const [key, name] of Object.entries(names)) {
+    const check = d.checks[key]
+    const value = check.passed == null ? '—' : String(check.passed)
+    const total = key === 'cargo' && d.tests.length ? ' / ' + d.tests.length : ''
+    metrics.append(el('div', '', name, el('div', 'metric',
+      el('strong', '', value), total, el('small', check.state, state(check.state)))))
+  }
+  return el('div', 'summary', summary, metrics)
+}
+
+function contracts(d) {
+  const labels = {
+    'Programs, expressions and values': '程序与表达式', 'Data and storage': '数据与存储',
+    'Modules, interfaces and external operations': '模块、接口与权限',
+    'Tools and distribution': '工具与分发', 'Development coverage': '0.x 扩展能力',
+  }
+  const score = items => {
+    const count = items.filter(x => x.state === 'passed').length
+    return (items.every(x => x.state === 'unknown') ? '—' : count) + ' / ' + items.length
+  }
+  const core = d.contracts.filter(r => r.group !== 'Development coverage')
+  const box = panel('contracts', t('Conformance checks', '一致性测试'),
+    el('p', 'core-count', t('1.0 target profile', '1.0 目标规范'), el('strong', '', score(core))))
+  for (const group of unique(d.contracts, 'group')) {
+    const items = d.contracts.filter(r => r.group === group)
+    const grid = el('span', 'cells')
+    const list = el('div', 'scroll')
+    for (const row of items) {
+      const cell = el('i', row.state)
+      cell.title = row.name + ' · ' + state(row.state)
+      grid.append(cell)
+      list.append(el('div', 'entry',
+        link(repo + 'blob/' + d.sha + '/docs/' + row.doc, row.name + ' ↗'),
+        el('small', row.state, state(row.state)), el('code', '', row.filters.join(' · '))))
+    }
+    box.append(el('details', 'group', el('summary', '', t(group, labels[group] || group),
+      grid, el('b', '', score(items))), list))
+  }
+  box.append(el('p', 'note', t(
+    'One square per contract. All linked test filters must match passing tests. 0.x extensions are separate.',
+    '每格一项契约，所有关联筛选词都匹配到通过的测试才计入。0.x 扩展单独统计。')))
+  return box
+}
+
+function trend(rows) {
+  const max = Math.max(...rows.map(r => r.core + r.extra))
+  const chart = el('div', 'chart')
+  const core = t('1.0 target', '目标规范')
+  const extra = t('0.x extensions', '开发扩展')
+  for (const row of rows) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    svg.setAttribute('viewBox', '0 0 42 ' + max)
+    svg.setAttribute('preserveAspectRatio', 'none')
+    svg.setAttribute('aria-hidden', 'true')
+    for (const [name, y] of [['core', max - row.core], ['extra', max - row.core - row.extra]]) {
+      const rect = document.createElementNS(svg.namespaceURI, 'rect')
+      rect.setAttribute('class', name)
+      rect.setAttribute('width', '42')
+      rect.setAttribute('y', y)
+      rect.setAttribute('height', row[name])
+      svg.append(rect)
+    }
+    const a = link(repo + 'blob/' + row.sha + '/docs/release-1.0.md#conformance-index', '')
+    a.title = [row.version, core + ' ' + row.core, extra + ' ' + row.extra].join(' · ')
+    a.setAttribute('aria-label', a.title)
+    a.append(el('b', '', row.core + row.extra), svg, row.version)
+    chart.append(a)
+  }
+  const last = rows.at(-1)
+  const prev = rows.at(-2) || last
+  const counts = key => prev[key] + ' → ' + last[key]
+  return panel('history', t('Contracts by version', '各版本收录的契约数'), chart,
+    el('div', 'legend', el('span', 'core', core + '  ' + counts('core')),
+      el('span', 'extra', extra + '  ' + counts('extra'))),
+    el('p', 'note', t('Index size at each minor version’s last commit. Comparison', '按各次版本最后一次提交统计索引条数。对比版本') +
+      ' ' + prev.version + ' → ' + last.version))
+}
+
+function roadmap(d) {
+  const box = panel('milestones', t('Release milestones', '发布路线'))
+  const current = d.version.split('.').slice(0, 2).join('.')
+  const labels = {
+    'Version-aware documentation and clients': '文档与客户端版本匹配',
+    'Compatibility review': '兼容性审查与独立项目迁移',
+    'A stable, reproducible compiler and documented language subset': '稳定的语言子集与可复现的编译器',
+    'The Panda compiler builds itself': '编译器自举',
+  }
+  const start = d.roadmap.findIndex(([tag]) => tag === current)
+  for (const [tag, title] of d.roadmap.slice(start === -1 ? 0 : start)) {
+    const name = tag === 'Future' ? t('Future', '未来') : tag
+    box.append(el('div', 'stage' + (tag === current ? ' current' : ''),
+      el('b', '', name), t(title, labels[title] || title)))
+  }
+  box.append(el('p', 'note', t(
+    'The 1.0 release requires artifact comparison on Linux, Windows and macOS, a clean install and an independent seed rebuild.',
+    '1.0 发布仍需比对 Linux、Windows 和 macOS 产物，验证干净安装并独立重建种子编译器。')),
+    link(repo + 'blob/' + d.sha + '/docs/roadmap.md', t('Full roadmap ↗', '完整路线图 ↗')))
+  return box
+}
+
+function select(label, choices, update) {
+  const control = el('select', '')
+  control.setAttribute('aria-label', label)
+  control.add(new Option(label, ''))
+  for (const [value, text] of choices) control.add(new Option(text, value))
+  control.onchange = update
+  return control
+}
+
+function changes(d) {
+  const types = { feat: '功能', fix: '修复', test: '测试', docs: '文档', ci: '持续集成',
+    chore: '维护', perf: '性能', build: '构建', refactor: '重构' }
+  const items = el('div', 'scroll changes')
+  const count = el('small', '')
+  const scopes = unique(d.commits, 'scope').filter(Boolean).sort()
+  const scope = select(t('All modules', '所有模块'), scopes.map(x => [x, x]), render)
+  const kind = select(t('All types', '所有类型'),
+    unique(d.commits, 'kind').map(x => [x, t(x, types[x] || x)]), render)
+  function render() {
+    const rows = d.commits.filter(c => (!kind.value || c.kind === kind.value) &&
+      (!scope.value || c.scope === scope.value))
+    count.textContent = rows.length + t(' commits', ' 次主线提交')
+    items.replaceChildren()
+    for (const c of rows) {
+      const title = t(c.title, changesZh[c.sha] || c.title)
+      const a = link(repo + 'commit/' + c.sha, title)
+      a.title = c.title
+      items.append(el('div', 'change', el('small', 'label ' + c.kind, t(c.kind, types[c.kind] || c.kind)),
+        el('div', '', a, el('code', '', [c.scope, c.sha.slice(0, 7), c.date].filter(Boolean).join(' · ')))))
+    }
+    if (!rows.length) items.append(t('No matching changes.', '没有匹配的变更。'))
+  }
+  render()
+  return panel('commits', 'v' + d.version + t(' changes', ' 变更'),
+    el('div', 'filters', scope, kind, count), items)
+}
+
+function ecosystem(d) {
+  const labels = {
+    'Matching releases': ['配套版本同步', '核对安装包、编译器、SDK、文档与编辑器版本，发布后复查索引。'],
+    'Cookbook and discovery': ['Cookbook 与检索', '首批 100 个双语任务，检查运行结果、搜索和目录收录。'],
+    'Agent-facing CLI': ['面向智能体的 CLI', '支持离线发现、诊断和变更审查，衡量首次成功率与修复轮数。'],
+    'Editor support': ['编辑器支持', '核对高亮、补全、诊断和导航，版本不匹配时保留高亮。'],
+    'Installation and updates': ['安装与更新', '按平台验证安装、升级与回滚，在仓库外创建项目。'],
+    'Browser examples': ['浏览器示例', '运行短程序，查看输出或诊断，复制代码并分享链接。'],
+    'Optional agent skill': ['智能体技能', '固定模型与任务，比较 CLI、文档和技能的效果。'],
+    MCP: ['MCP', '出现需要实时编辑器状态或持久语义会话的工作流后再评估。'],
+  }
+  const list = el('div', '')
+  const priority = select(t('All priorities', '所有优先级'),
+    [...new Set(d.priorities.map(([p]) => p))].map(p => [p, p === 'Deferred' ? t(p, '暂缓') : p]), render)
+  function render() {
+    list.replaceChildren()
+    for (const [p, title, goal] of d.priorities) {
+      if (priority.value && p !== priority.value) continue
+      const [zh, summary] = labels[title] || [title, goal]
+      list.append(el('details', '', el('summary', '',
+        el('small', 'label ' + p, p === 'Deferred' ? t(p, '暂缓') : p), t(title, zh)),
+        el('p', '', t(goal, summary))))
+    }
+  }
+  render()
+  return panel('ecosystem', t('Ecosystem priorities', '生态路线图'), priority, list,
+    link(repo + 'blob/' + d.sha + '/docs/ecosystem-roadmap.md', t('Acceptance criteria ↗', '验收条件原文 ↗')))
+}
+
+function pins(d) {
+  const box = panel('pins', t('Pinned companions', '配套仓库版本'))
+  for (const [key, title] of [['website', t('Website and docs', '网站与文档')], ['tooling', t('Editor tooling', '编辑器工具')]]) {
+    const ref = d.pins[key]
+    const base = org + key
+    box.append(el('div', 'pin', el('strong', '', title), link(base + '/tree/' + ref, ref.slice(0, 7)),
+      link(base + '/compare/' + ref + '...main', t('Compare with main ↗', '与 main 对比 ↗'))))
+  }
+  box.append(el('p', 'note', t('Checks use the revisions pinned by the compiler. Cookbook tasks can reuse standard library examples.',
+    '测试使用编译器锁定的配套版本。Cookbook 可复用标准库示例，两组结果不能相加。')),
+    link(repo + 'blob/' + d.sha + '/.github/ecosystem.json', t('Revision manifest ↗', '版本清单 ↗')))
+  return box
+}
+
+function suites(d) {
+  const search = el('input', '')
+  search.type = 'search'
+  search.placeholder = t('Search files or tests', '搜索文件或用例')
+  search.setAttribute('aria-label', search.placeholder)
+  const list = el('div', 'suites')
+  function render() {
+    const q = search.value.trim().toLowerCase()
+    const matches = d.tests.filter(r => (r.suite + ' ' + r.name).toLowerCase().includes(q))
+    list.replaceChildren()
+    for (const suite of unique(matches, 'suite')) {
+      const rows = matches.filter(x => x.suite === suite)
+      const passed = rows.filter(x => x.result === 'ok').length
+      const details = el('details', '', el('summary', '', el('code', '', suite),
+        el('small', passed === rows.length ? 'passed' : 'failed', passed + ' / ' + rows.length)))
+      details.ontoggle = () => {
+        if (!details.open || details.children.length > 1) return
+        details.append(el('div', 'scroll', ...rows.map(r =>
+          el('div', 'case', el('code', '', r.name), el('small', r.result, state(r.result))))))
+      }
+      list.append(details)
+    }
+    if (!matches.length) list.append(d.tests.length ? t('No matching tests.', '没有匹配的测试。') : state(d.checks.cargo.state))
+  }
+  search.oninput = render
+  render()
+  return panel('tests', t('Cargo test results', 'Cargo 测试明细'), search, list)
+}
+
+let current
+let loading = false
+let error = false
+const root = () => document.querySelector('#dashboard')
+function display(data) {
+  root().replaceChildren(overview(data), el('div', 'panels', contracts(data), trend(data.history),
+    roadmap(data), changes(data), pins(data), ecosystem(data)), suites(data))
+}
+function message() {
+  const node = document.querySelector('.progress-message')
+  node.hidden = !!current && !error
+  if (error) node.textContent = current
+    ? t('Refresh failed. Last report ', '更新失败，当前结果来自 ') + new Date(current.updated).toLocaleString()
+    : t('Results unavailable. Retrying in one minute.', '暂时无法读取结果，一分钟后重试。')
+}
+
+async function refresh() {
+  if (loading || document.hidden) return
+  loading = true
+  try {
+    const response = await fetch('/api/progress', { signal: AbortSignal.timeout(15000) })
+    if (!response.ok) throw Error()
+    const data = await response.json()
+    if (data.format !== 1) throw Error()
+    if (!current || Date.parse(data.updated) > Date.parse(current.updated)) {
+      display(data)
+      current = data
+    }
+    error = false
+  } catch {
+    error = true
+  } finally {
+    message()
+    loading = false
+  }
+}
+
+setupNavigation({
+  anchors: 'main, section[id]',
+  swap(next) {
+    for (const selector of ['header .brand', 'main'])
+      document.querySelector(selector).replaceWith(next.querySelector(selector))
+  },
+  after() {
+    if (current) display(current)
+    message()
+  },
+})
+refresh()
+setInterval(refresh, 60000)
+document.addEventListener('visibilitychange', refresh)
