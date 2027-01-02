@@ -18,11 +18,11 @@
 
 ## 读懂调用 {#calls}
 
-在 `try do read_stdin()` 中，`do` 标明调用需要 `Console`，外层 `try` 传递 `InputError`。调用方也可以用 `match` 处理失败，仍然需要声明该能力。参见[问候程序](/zh/docs/input/#run)。
+在 `try do read_stdin()` 中，`do` 标明调用需要 `Console`，外层 `try` 传递 `InputError`。调用方也可以用 `match` 处理失败，仍然需要声明该能力。参见[问候程序](/zh-Hans/docs/input/#run)。
 
 ## 授予访问权限 {#grants}
 
-`uses FileSystem.Read` 描述读取需求。每次运行时由宿主决定允许读取哪个文件，一项授权只覆盖指定文件。命令示例见[宿主操作](/zh/std/host/)。
+`uses FileSystem.Read` 描述读取需求。每次运行时由宿主决定允许读取哪个文件，一项授权只覆盖指定文件。命令示例见[宿主操作](/zh-Hans/std/host/)。
 
 ## 限制分配 {#cost}
 

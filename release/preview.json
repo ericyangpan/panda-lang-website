@@ -1,14 +1,14 @@
 {
   "compilerVersion": "0.25.3",
   "sourceRevisions": {
-    "website": "acdd83eec91b88b17931b6fbd1d28f207258d66d",
-    "compiler": "5fc5a69b1fad9a867dff998ce6f62be176f0b424",
-    "tooling": "15a8890838c6f8a4fd34f6df4ffda5f6d0b9b999"
+    "website": "e7f07c8c855402d1c095dbc6e6a10bb944022452",
+    "compiler": "0a6bf8d9221d2343c5d27c533b9a6cfd5c158610",
+    "tooling": "1ed665a896e5dfae93c84784753d93b078960c7b"
   },
   "entrypointSha256": {
     "capabilities.json": "32709bdd6a3ce493deca2c529aceb7c29c5f00eade55402e593f9e0876b4b703",
-    "std/examples.json": "de3da484c08d62c505ff5a503088cc28dd077b0e31f751950f9e9a10e6c09e1b",
-    "cookbook/examples.json": "15a2b62aca0eabe59dca2df00499f02024a46a50ce4a22c4642cc1b88c92871b"
+    "std/examples.json": "3ff3a5b3a727d38678488f887030dfadc2a62bfd5ae6282539d34641ca076794",
+    "cookbook/examples.json": "a4f2723d2fb18cc6663852039802d517ca3dba881252377af636a8e3a47794a3"
   },
   "releaseEdition": {
     "website": "5666ac9958d829dd57e7328436c92e75d14708f2",

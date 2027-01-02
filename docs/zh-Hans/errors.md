@@ -16,6 +16,6 @@
 
 `match` 将结果分成 `Ok(value)` 和 `Err(problem)`。不需要其中的数据时用 `_`。保存下来的结果必须在每条正常路径上处理或转交。`discard` 可以丢弃成功值，无法处理失败。
 
-只需判断成败时，可以使用 [Result 的状态查询](/zh/std/collections/#api-Result.ok-predicate)。若返回的成功值本身也是一个 `Result`，先用 `match` 或 `try` 处理外层结果。
+只需判断成败时，可以使用 [Result 的状态查询](/zh-Hans/std/collections/#api-Result.ok-predicate)。若返回的成功值本身也是一个 `Result`，先用 `match` 或 `try` 处理外层结果。
 
-自定义错误类型可以包含多个不携带数据的分支。`fail` 以指定错误退出。通过[函数契约](/zh/docs/contracts/)说明可能传给调用方的错误。
+自定义错误类型可以包含多个不携带数据的分支。`fail` 以指定错误退出。通过[函数契约](/zh-Hans/docs/contracts/)说明可能传给调用方的错误。

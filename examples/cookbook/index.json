@@ -3,7 +3,7 @@
     "id": "text",
     "name": {
       "en": "Text and Unicode",
-      "zh": "文本与 Unicode"
+      "zh-Hans": "文本与 Unicode"
     },
     "tasks": [
       {
@@ -11,11 +11,11 @@
         "api": "std.text.split",
         "title": {
           "en": "Keep empty fields when splitting a line",
-          "zh": "拆分一行并保留空字段"
+          "zh-Hans": "拆分一行并保留空字段"
         },
         "summary": {
           "en": "Split on commas and check the middle field in a row with two adjacent separators. This simple format has no quoted fields.",
-          "zh": "按逗号拆分，检查两个相邻分隔符之间的空字段。适用于不带引号的简单数据。"
+          "zh-Hans": "按逗号拆分，检查两个相邻分隔符之间的空字段。适用于不带引号的简单数据。"
         }
       },
       {
@@ -23,11 +23,11 @@
         "api": "std.text.join",
         "title": {
           "en": "Join a list with commas",
-          "zh": "用逗号连接列表"
+          "zh-Hans": "用逗号连接列表"
         },
         "summary": {
           "en": "Place a comma and a space between items without adding a trailing separator.",
-          "zh": "在相邻项之间插入逗号和空格，末尾不多加分隔符。"
+          "zh-Hans": "在相邻项之间插入逗号和空格，末尾不多加分隔符。"
         }
       },
       {
@@ -35,11 +35,11 @@
         "api": "std.text.lines",
         "title": {
           "en": "Read both Windows and Unix line endings",
-          "zh": "兼容 Windows 与 Unix 换行符"
+          "zh-Hans": "兼容 Windows 与 Unix 换行符"
         },
         "summary": {
           "en": "Split a string containing CRLF and LF. The final newline terminates the last line.",
-          "zh": "按行拆分混用 CRLF 和 LF 的文本，最后一个换行符结束最后一行。"
+          "zh-Hans": "按行拆分混用 CRLF 和 LF 的文本，最后一个换行符结束最后一行。"
         }
       },
       {
@@ -47,11 +47,11 @@
         "api": "std.text.count",
         "title": {
           "en": "Count non-overlapping matches",
-          "zh": "统计不重叠的子串"
+          "zh-Hans": "统计不重叠的子串"
         },
         "summary": {
           "en": "Count pairs of consecutive letters in five identical characters. Each match consumes two characters.",
-          "zh": "在五个相同字母中统计连续的字母对，每次匹配占用两个字符。"
+          "zh-Hans": "在五个相同字母中统计连续的字母对，每次匹配占用两个字符。"
         }
       },
       {
@@ -59,11 +59,11 @@
         "api": "String.Graphemes.count",
         "title": {
           "en": "Count a flag emoji as one character",
-          "zh": "按用户看到的字符统计旗帜表情"
+          "zh-Hans": "按用户看到的字符统计旗帜表情"
         },
         "summary": {
           "en": "Count grapheme clusters so that two regional indicator symbols form one flag.",
-          "zh": "按字素簇计数，两个区域指示符组成的一面旗帜计为一个字符。"
+          "zh-Hans": "按字素簇计数，两个区域指示符组成的一面旗帜计为一个字符。"
         }
       },
       {
@@ -71,22 +71,22 @@
         "api": "String.bytes",
         "title": {
           "en": "Measure the UTF-8 size of a string",
-          "zh": "计算字符串占用的 UTF-8 字节数"
+          "zh-Hans": "计算字符串占用的 UTF-8 字节数"
         },
         "summary": {
           "en": "Read the byte length of a panda emoji before setting a payload size.",
-          "zh": "用熊猫表情的字节长度示范如何计算待传输的数据量。"
+          "zh-Hans": "用熊猫表情的字节长度示范如何计算待传输的数据量。"
         }
       },
       {
         "id": "normalize-spaces",
         "title": {
           "en": "Collapse repeated whitespace",
-          "zh": "合并连续空白"
+          "zh-Hans": "合并连续空白"
         },
         "summary": {
           "en": "Split words at whitespace and rejoin them with one space. Leading and trailing spaces disappear too.",
-          "zh": "按空白切出单词，再用单个空格连接，同时去掉首尾空白。"
+          "zh-Hans": "按空白切出单词，再用单个空格连接，同时去掉首尾空白。"
         },
         "see": "String.words"
       },
@@ -94,11 +94,11 @@
         "id": "reverse-text",
         "title": {
           "en": "Reverse text without splitting emoji",
-          "zh": "反转文本并保留完整表情"
+          "zh-Hans": "反转文本并保留完整表情"
         },
         "summary": {
           "en": "Reverse whole grapheme clusters so the skin tone stays attached to the hand.",
-          "zh": "以字素簇为单位反转顺序，让肤色修饰符跟随手势。"
+          "zh-Hans": "以字素簇为单位反转顺序，让肤色修饰符跟随手势。"
         },
         "see": "String.graphemes"
       },
@@ -106,11 +106,11 @@
         "id": "clean-tags",
         "title": {
           "en": "Normalize and deduplicate tags",
-          "zh": "规范化标签并去重"
+          "zh-Hans": "规范化标签并去重"
         },
         "summary": {
           "en": "Trim each tag, lowercase ASCII letters and keep the first occurrence of each nonempty name.",
-          "zh": "去掉首尾空白，把 ASCII 字母转成小写，过滤空标签并保留首次出现的顺序。"
+          "zh-Hans": "去掉首尾空白，把 ASCII 字母转成小写，过滤空标签并保留首次出现的顺序。"
         },
         "see": "std.collections.unique"
       },
@@ -118,11 +118,11 @@
         "id": "filter-logs",
         "title": {
           "en": "Extract error lines from a log",
-          "zh": "从日志中筛选错误行"
+          "zh-Hans": "从日志中筛选错误行"
         },
         "summary": {
           "en": "Read a multi-line log from standard input and print only lines starting with the error level.",
-          "zh": "从标准输入读取多行日志，只输出以错误级别开头的行。"
+          "zh-Hans": "从标准输入读取多行日志，只输出以错误级别开头的行。"
         },
         "input": {
           "stdin": "INFO boot\nERROR disk\nWARN load\nERROR timeout\n"
@@ -135,7 +135,7 @@
     "id": "numbers",
     "name": {
       "en": "Parsing and formatting",
-      "zh": "解析与格式化"
+      "zh-Hans": "解析与格式化"
     },
     "tasks": [
       {
@@ -143,11 +143,11 @@
         "api": "std.text.parse_decimal",
         "title": {
           "en": "Parse a decimal price",
-          "zh": "解析十进制价格"
+          "zh-Hans": "解析十进制价格"
         },
         "summary": {
           "en": "Read a signed amount with leading zeros and detect a second input that exceeds the supported scale.",
-          "zh": "读取带正号和前导零的金额，再检测超出小数位限制的输入。"
+          "zh-Hans": "读取带正号和前导零的金额，再检测超出小数位限制的输入。"
         }
       },
       {
@@ -155,11 +155,11 @@
         "api": "std.text.parse_float",
         "title": {
           "en": "Read scientific notation",
-          "zh": "读取科学计数法"
+          "zh-Hans": "读取科学计数法"
         },
         "summary": {
           "en": "Parse a duration written with a negative exponent and check that NaN is rejected.",
-          "zh": "解析负指数表示的时长，并检查解析器是否拒绝 NaN。"
+          "zh-Hans": "解析负指数表示的时长，并检查解析器是否拒绝 NaN。"
         }
       },
       {
@@ -167,11 +167,11 @@
         "api": "std.text.parse_int_radix",
         "title": {
           "en": "Read hexadecimal and binary integers",
-          "zh": "读取十六进制和二进制整数"
+          "zh-Hans": "读取十六进制和二进制整数"
         },
         "summary": {
           "en": "Choose the base explicitly for a hexadecimal byte and a negative binary number.",
-          "zh": "分别指定进制，读取一个十六进制字节和一个负二进制数。"
+          "zh-Hans": "分别指定进制，读取一个十六进制字节和一个负二进制数。"
         }
       },
       {
@@ -179,11 +179,11 @@
         "api": "std.text.from_int_radix",
         "title": {
           "en": "Format integers in another base",
-          "zh": "将整数格式化为不同进制"
+          "zh-Hans": "将整数格式化为不同进制"
         },
         "summary": {
           "en": "Print binary and hexadecimal digits, preserving the minus sign for negative input.",
-          "zh": "输出二进制和十六进制数字，负数保留负号。"
+          "zh-Hans": "输出二进制和十六进制数字，负数保留负号。"
         }
       },
       {
@@ -191,22 +191,22 @@
         "api": "std.text.ascii_digits?",
         "title": {
           "en": "Validate a numeric identifier",
-          "zh": "验证纯数字编号"
+          "zh-Hans": "验证纯数字编号"
         },
         "summary": {
           "en": "Keep leading zeros by checking the string directly. Reject a sign and an empty identifier.",
-          "zh": "直接检查字符串以保留前导零，拒绝带符号的值和空编号。"
+          "zh-Hans": "直接检查字符串以保留前导零，拒绝带符号的值和空编号。"
         }
       },
       {
         "id": "parse-port",
         "title": {
           "en": "Validate a TCP port number",
-          "zh": "校验 TCP 端口号"
+          "zh-Hans": "校验 TCP 端口号"
         },
         "summary": {
           "en": "Handle malformed integers separately from values outside the range 1 through 65535.",
-          "zh": "把解析失败与超出 1 到 65535 范围的情况分开处理。"
+          "zh-Hans": "把解析失败与超出 1 到 65535 范围的情况分开处理。"
         },
         "see": "std.text.parse_int"
       },
@@ -214,11 +214,11 @@
         "id": "pad-id",
         "title": {
           "en": "Pad a positive order number with zeros",
-          "zh": "用前导零补齐订单号"
+          "zh-Hans": "用前导零补齐订单号"
         },
         "summary": {
           "en": "Format nonnegative order numbers to at least six digits and preserve longer identifiers.",
-          "zh": "将非负订单号补足六位，较长的编号保持原样。"
+          "zh-Hans": "将非负订单号补足六位，较长的编号保持原样。"
         },
         "see": "std.text.repeat"
       },
@@ -226,11 +226,11 @@
         "id": "parse-list",
         "title": {
           "en": "Sum valid integers in a line",
-          "zh": "对一行中的有效整数求和"
+          "zh-Hans": "对一行中的有效整数求和"
         },
         "summary": {
           "en": "Trim comma-separated fields, skip invalid entries and report how many were skipped.",
-          "zh": "逐个清理逗号分隔的字段，对有效整数求和并报告跳过的字段数。"
+          "zh-Hans": "逐个清理逗号分隔的字段，对有效整数求和并报告跳过的字段数。"
         },
         "see": "std.text.parse_int"
       },
@@ -238,11 +238,11 @@
         "id": "parse-flag",
         "title": {
           "en": "Read a boolean configuration value",
-          "zh": "读取布尔配置项"
+          "zh-Hans": "读取布尔配置项"
         },
         "summary": {
           "en": "Accept yes and no regardless of ASCII case. Report unknown values instead of defaulting to false.",
-          "zh": "忽略 ASCII 大小写识别 yes 和 no，对未知值单独报错。"
+          "zh-Hans": "忽略 ASCII 大小写识别 yes 和 no，对未知值单独报错。"
         },
         "see": "std.text.lower_ascii"
       },
@@ -250,11 +250,11 @@
         "id": "slugify",
         "title": {
           "en": "Turn a simple title into a URL slug",
-          "zh": "把简单标题转换成网址短名"
+          "zh-Hans": "把简单标题转换成网址短名"
         },
         "summary": {
           "en": "Join whitespace-separated ASCII words with hyphens. The example assumes words contain only letters and digits.",
-          "zh": "用连字符连接转为小写的英文单词，输入假设只含字母、数字和空白。"
+          "zh-Hans": "用连字符连接转为小写的英文单词，输入假设只含字母、数字和空白。"
         },
         "see": "std.text.join"
       }
@@ -264,7 +264,7 @@
     "id": "arrays",
     "name": {
       "en": "Arrays and buffers",
-      "zh": "数组与缓冲区"
+      "zh-Hans": "数组与缓冲区"
     },
     "tasks": [
       {
@@ -272,11 +272,11 @@
         "api": "Array.append_all!",
         "title": {
           "en": "Combine two pages of results",
-          "zh": "合并两页查询结果"
+          "zh-Hans": "合并两页查询结果"
         },
         "summary": {
           "en": "Append the second batch to the first while keeping the original order.",
-          "zh": "把第二批元素追加到第一批末尾，保留两批结果的原始顺序。"
+          "zh-Hans": "把第二批元素追加到第一批末尾，保留两批结果的原始顺序。"
         }
       },
       {
@@ -284,11 +284,11 @@
         "api": "Array.insert!",
         "title": {
           "en": "Insert a stop into a route",
-          "zh": "在路线中插入一站"
+          "zh-Hans": "在路线中插入一站"
         },
         "summary": {
           "en": "Insert at index one so the new stop falls between the existing two.",
-          "zh": "在索引 1 处插入站点，使它位于已有的两站之间。"
+          "zh-Hans": "在索引 1 处插入站点，使它位于已有的两站之间。"
         }
       },
       {
@@ -296,11 +296,11 @@
         "api": "Array.pop!",
         "title": {
           "en": "Pop an undo stack safely",
-          "zh": "安全弹出撤销记录"
+          "zh-Hans": "安全弹出撤销记录"
         },
         "summary": {
           "en": "Remove the latest operation and return a fallback when the stack is empty.",
-          "zh": "取出最近一次操作，栈为空时返回备用值。"
+          "zh-Hans": "取出最近一次操作，栈为空时返回备用值。"
         }
       },
       {
@@ -308,11 +308,11 @@
         "api": "Array.rotate!",
         "title": {
           "en": "Rotate an on-call queue",
-          "zh": "轮换值班队列"
+          "zh-Hans": "轮换值班队列"
         },
         "summary": {
           "en": "Move the first person to the back by rotating the queue one position to the left.",
-          "zh": "将队列向左轮换一位，把排在最前面的人移到末尾。"
+          "zh-Hans": "将队列向左轮换一位，把排在最前面的人移到末尾。"
         }
       },
       {
@@ -320,11 +320,11 @@
         "api": "Array.view",
         "title": {
           "en": "Iterate over a slice by borrowing it",
-          "zh": "借用数组中的一段数据"
+          "zh-Hans": "借用数组中的一段数据"
         },
         "summary": {
           "en": "Borrow the middle two values using a half-open range. Index three stays outside the view.",
-          "zh": "用左闭右开区间借用中间两项，索引 3 对应的元素不在视图中。"
+          "zh-Hans": "用左闭右开区间借用中间两项，索引 3 对应的元素不在视图中。"
         }
       },
       {
@@ -332,22 +332,22 @@
         "api": "Buffer.set!",
         "title": {
           "en": "Set one byte in a buffer",
-          "zh": "修改缓冲区的一个字节"
+          "zh-Hans": "修改缓冲区的一个字节"
         },
         "summary": {
           "en": "Write the maximum byte value to the second slot and read it back as an integer.",
-          "zh": "把字节最大值写到第二个位置，再以整数形式读出。"
+          "zh-Hans": "把字节最大值写到第二个位置，再以整数形式读出。"
         }
       },
       {
         "id": "filter-even",
         "title": {
           "en": "Keep only even numbers",
-          "zh": "筛选偶数"
+          "zh-Hans": "筛选偶数"
         },
         "summary": {
           "en": "Accumulate values divisible by two into a new array, preserving negative even values and zero.",
-          "zh": "将能被 2 整除的值按顺序收集到新数组，包括负偶数和零。"
+          "zh-Hans": "将能被 2 整除的值按顺序收集到新数组，包括负偶数和零。"
         },
         "see": "std.math.even?"
       },
@@ -355,11 +355,11 @@
         "id": "running-total",
         "title": {
           "en": "Compute a running balance",
-          "zh": "计算每笔交易后的余额"
+          "zh-Hans": "计算每笔交易后的余额"
         },
         "summary": {
           "en": "Apply signed changes in order, printing the updated balance after each transaction.",
-          "zh": "依次应用带正负号的变动额，每笔交易后输出余额。"
+          "zh-Hans": "依次应用带正负号的变动额，每笔交易后输出余额。"
         },
         "see": "errors"
       },
@@ -367,11 +367,11 @@
         "id": "flatten",
         "title": {
           "en": "Flatten a nested array",
-          "zh": "展开二维数组"
+          "zh-Hans": "展开二维数组"
         },
         "summary": {
           "en": "Append each row to one result array. An empty row contributes no elements.",
-          "zh": "把每一行依次追加到结果数组，空行不产生元素。"
+          "zh-Hans": "把每一行依次追加到结果数组，空行不产生元素。"
         },
         "see": "Array.append_all!"
       },
@@ -379,11 +379,11 @@
         "id": "pairwise-delta",
         "title": {
           "en": "Calculate changes between readings",
-          "zh": "计算相邻读数之差"
+          "zh-Hans": "计算相邻读数之差"
         },
         "summary": {
           "en": "Carry the previous reading across iterations. The first reading only initializes the comparison.",
-          "zh": "循环中保存上一次读数，第一项只用于初始化，之后逐项计算差值。"
+          "zh-Hans": "循环中保存上一次读数，第一项只用于初始化，之后逐项计算差值。"
         },
         "see": "Option.some?"
       }
@@ -393,7 +393,7 @@
     "id": "sets",
     "name": {
       "en": "Sorting and sets",
-      "zh": "排序与集合"
+      "zh-Hans": "排序与集合"
     },
     "tasks": [
       {
@@ -401,11 +401,11 @@
         "api": "std.collections.unique",
         "title": {
           "en": "Remove duplicates in first-seen order",
-          "zh": "按首次出现顺序去重"
+          "zh-Hans": "按首次出现顺序去重"
         },
         "summary": {
           "en": "Keep each product name once without sorting the input.",
-          "zh": "每种商品名称只保留一次，结果沿用输入顺序。"
+          "zh-Hans": "每种商品名称只保留一次，结果沿用输入顺序。"
         }
       },
       {
@@ -413,11 +413,11 @@
         "api": "std.collections.duplicates",
         "title": {
           "en": "Find repeated tags",
-          "zh": "找出重复标签"
+          "zh-Hans": "找出重复标签"
         },
         "summary": {
           "en": "List each repeated tag once, even when it occurs more than twice.",
-          "zh": "同一标签重复多次也只在结果中列出一次。"
+          "zh-Hans": "同一标签重复多次也只在结果中列出一次。"
         }
       },
       {
@@ -425,11 +425,11 @@
         "api": "std.collections.intersection",
         "title": {
           "en": "Find items shared by two lists",
-          "zh": "找出两个列表的共同元素"
+          "zh-Hans": "找出两个列表的共同元素"
         },
         "summary": {
           "en": "Return shared values once in the order of the first list.",
-          "zh": "按第一个列表的顺序输出共同元素，每个值只输出一次。"
+          "zh-Hans": "按第一个列表的顺序输出共同元素，每个值只输出一次。"
         }
       },
       {
@@ -437,11 +437,11 @@
         "api": "std.collections.symmetric_difference",
         "title": {
           "en": "Find IDs present on only one side",
-          "zh": "找出只在一侧出现的编号"
+          "zh-Hans": "找出只在一侧出现的编号"
         },
         "summary": {
           "en": "Compare two snapshots and omit IDs that appear in both.",
-          "zh": "比较两份快照，排除同时出现的编号。"
+          "zh-Hans": "比较两份快照，排除同时出现的编号。"
         }
       },
       {
@@ -449,22 +449,22 @@
         "api": "std.collections.merge_sorted",
         "title": {
           "en": "Merge two ordered event streams",
-          "zh": "合并两路有序事件"
+          "zh-Hans": "合并两路有序事件"
         },
         "summary": {
           "en": "Define the order by minute and merge two sorted arrays. Local events win ties.",
-          "zh": "按分钟定义顺序，合并两个有序数组，同一分钟内本地事件排在前面。"
+          "zh-Hans": "按分钟定义顺序，合并两个有序数组，同一分钟内本地事件排在前面。"
         }
       },
       {
         "id": "top-three",
         "title": {
           "en": "Select the three highest scores",
-          "zh": "取最高的三个分数"
+          "zh-Hans": "取最高的三个分数"
         },
         "summary": {
           "en": "Sort in descending order and limit the result to three entries, retaining ties.",
-          "zh": "按降序排列后最多保留前三项，相同的分数分别计入。"
+          "zh-Hans": "按降序排列后最多保留前三项，相同的分数分别计入。"
         },
         "see": "std.collections.sorted"
       },
@@ -472,11 +472,11 @@
         "id": "median",
         "title": {
           "en": "Find the median of integer readings",
-          "zh": "求整数读数的中位数"
+          "zh-Hans": "求整数读数的中位数"
         },
         "summary": {
           "en": "Sort a nonempty odd-sized sample and select the middle item by its zero-based index.",
-          "zh": "对非空且长度为奇数的样本排序，按从零开始的索引取正中间的值。"
+          "zh-Hans": "对非空且长度为奇数的样本排序，按从零开始的索引取正中间的值。"
         },
         "see": "std.math.midpoint"
       },
@@ -484,11 +484,11 @@
         "id": "count-range",
         "title": {
           "en": "Count values in a closed interval",
-          "zh": "统计闭区间内的元素数"
+          "zh-Hans": "统计闭区间内的元素数"
         },
         "summary": {
           "en": "Use two binary searches on sorted data to include repeated values at both endpoints.",
-          "zh": "在有序数据上进行两次二分查找，两端的重复值全部计入。"
+          "zh-Hans": "在有序数据上进行两次二分查找，两端的重复值全部计入。"
         },
         "see": "std.collections.lower_bound"
       },
@@ -496,11 +496,11 @@
         "id": "missing-access",
         "title": {
           "en": "List missing permissions",
-          "zh": "列出缺少的权限"
+          "zh-Hans": "列出缺少的权限"
         },
         "summary": {
           "en": "Subtract the granted set from the required set and print each missing permission.",
-          "zh": "从所需权限中减去已有权限，逐项输出缺失项。"
+          "zh-Hans": "从所需权限中减去已有权限，逐项输出缺失项。"
         },
         "see": "std.collections.difference"
       },
@@ -508,11 +508,11 @@
         "id": "rank-scores",
         "title": {
           "en": "Rank scores with ties",
-          "zh": "计算并列名次"
+          "zh-Hans": "计算并列名次"
         },
         "summary": {
           "en": "Count the scores strictly greater than each entry. Equal scores share a rank and leave a gap.",
-          "zh": "统计严格高于当前分数的项数，同分者并列，之后的名次顺延。"
+          "zh-Hans": "统计严格高于当前分数的项数，同分者并列，之后的名次顺延。"
         },
         "see": "std.collections.upper_bound"
       }
@@ -522,7 +522,7 @@
     "id": "maps",
     "name": {
       "en": "Maps and counting",
-      "zh": "映射与计数"
+      "zh-Hans": "映射与计数"
     },
     "tasks": [
       {
@@ -530,11 +530,11 @@
         "api": "Map.get",
         "title": {
           "en": "Look up stock with a default",
-          "zh": "查询库存并提供默认值"
+          "zh-Hans": "查询库存并提供默认值"
         },
         "summary": {
           "en": "Return zero for an absent product without inserting it into the map.",
-          "zh": "商品不存在时返回零，查询不会新增库存记录。"
+          "zh-Hans": "商品不存在时返回零，查询不会新增库存记录。"
         }
       },
       {
@@ -542,11 +542,11 @@
         "api": "Map.get_or_insert!",
         "title": {
           "en": "Initialize a missing key once",
-          "zh": "只为不存在的键设置初始值"
+          "zh-Hans": "只为不存在的键设置初始值"
         },
         "summary": {
           "en": "Request two defaults for the same key. The original value survives the second request.",
-          "zh": "对同一个键先后指定两个默认值，第二次操作保留原值。"
+          "zh-Hans": "对同一个键先后指定两个默认值，第二次操作保留原值。"
         }
       },
       {
@@ -554,11 +554,11 @@
         "api": "Map.merge!",
         "title": {
           "en": "Merge inventory updates",
-          "zh": "合并库存更新"
+          "zh-Hans": "合并库存更新"
         },
         "summary": {
           "en": "Use the incoming value for an existing product and append newly introduced products.",
-          "zh": "用新库存覆盖同名商品，并在末尾加入新增商品。"
+          "zh-Hans": "用新库存覆盖同名商品，并在末尾加入新增商品。"
         }
       },
       {
@@ -566,22 +566,22 @@
         "api": "Map.values",
         "title": {
           "en": "Snapshot values before clearing a map",
-          "zh": "清空映射前保存值的快照"
+          "zh-Hans": "清空映射前保存值的快照"
         },
         "summary": {
           "en": "Capture the values in insertion order, clear the map and iterate over the saved array.",
-          "zh": "按插入顺序保存值，清空映射后仍可遍历保存的数组。"
+          "zh-Hans": "按插入顺序保存值，清空映射后仍可遍历保存的数组。"
         }
       },
       {
         "id": "word-count",
         "title": {
           "en": "Count words in a sentence",
-          "zh": "统计句子中的词频"
+          "zh-Hans": "统计句子中的词频"
         },
         "summary": {
           "en": "Fold ASCII case before counting words. Emit each distinct word and its count in first-seen order.",
-          "zh": "将 ASCII 字母转成小写后统计词频，按首次出现顺序逐个输出单词和次数。"
+          "zh-Hans": "将 ASCII 字母转成小写后统计词频，按首次出现顺序逐个输出单词和次数。"
         },
         "see": "std.collections.frequencies"
       },
@@ -589,11 +589,11 @@
         "id": "group-sales",
         "title": {
           "en": "Sum sales by region",
-          "zh": "按地区汇总销售额"
+          "zh-Hans": "按地区汇总销售额"
         },
         "summary": {
           "en": "Read region and amount from each record and accumulate totals in a map.",
-          "zh": "从每条记录中读取地区和金额，用映射分别累计各地区的总额。"
+          "zh-Hans": "从每条记录中读取地区和金额，用映射分别累计各地区的总额。"
         },
         "see": "Map.set!"
       },
@@ -601,11 +601,11 @@
         "id": "frequent-item",
         "title": {
           "en": "Find the most frequent item",
-          "zh": "找出出现次数最多的项"
+          "zh-Hans": "找出出现次数最多的项"
         },
         "summary": {
           "en": "Compare frequency counts and keep the first item when multiple values tie for the maximum.",
-          "zh": "逐项比较频次，最高频次相同时保留最先出现的项。"
+          "zh-Hans": "逐项比较频次，最高频次相同时保留最先出现的项。"
         },
         "see": "std.collections.frequencies"
       },
@@ -613,11 +613,11 @@
         "id": "reverse-index",
         "title": {
           "en": "Look up names by ID",
-          "zh": "建立编号到姓名的反向索引"
+          "zh-Hans": "建立编号到姓名的反向索引"
         },
         "summary": {
           "en": "Invert a name-to-ID map whose IDs are unique. Report an unknown ID with a fallback.",
-          "zh": "将编号唯一的姓名映射反转，用备用值处理未知编号。"
+          "zh-Hans": "将编号唯一的姓名映射反转，用备用值处理未知编号。"
         },
         "see": "Map.get"
       },
@@ -625,11 +625,11 @@
         "id": "histogram",
         "title": {
           "en": "Draw a text histogram",
-          "zh": "绘制文本直方图"
+          "zh-Hans": "绘制文本直方图"
         },
         "summary": {
           "en": "Turn each category count into a row of stars, one star per observation.",
-          "zh": "把每类的频次转换成一行星号，每个星号代表一次观测。"
+          "zh-Hans": "把每类的频次转换成一行星号，每个星号代表一次观测。"
         },
         "see": "std.text.repeat"
       },
@@ -637,11 +637,11 @@
         "id": "first-unique",
         "title": {
           "en": "Find the first non-repeating character",
-          "zh": "找到第一个只出现一次的字符"
+          "zh-Hans": "找到第一个只出现一次的字符"
         },
         "summary": {
           "en": "Collect whole graphemes and count them before scanning for the first count of one.",
-          "zh": "先收集完整字素簇并统计频次，再按原顺序查找第一个只出现一次的字符。"
+          "zh-Hans": "先收集完整字素簇并统计频次，再按原顺序查找第一个只出现一次的字符。"
         },
         "see": "String.graphemes"
       }
@@ -651,7 +651,7 @@
     "id": "math",
     "name": {
       "en": "Arithmetic and statistics",
-      "zh": "算术与统计"
+      "zh-Hans": "算术与统计"
     },
     "tasks": [
       {
@@ -659,11 +659,11 @@
         "api": "std.math.ceil_div",
         "title": {
           "en": "Calculate the number of pages",
-          "zh": "计算总页数"
+          "zh-Hans": "计算总页数"
         },
         "summary": {
           "en": "Round the quotient upward so a partially filled last page counts. Compare a negative quotient as well.",
-          "zh": "向上取整，把未满的最后一页计入总数，同时观察负商的取整方向。"
+          "zh-Hans": "向上取整，把未满的最后一页计入总数，同时观察负商的取整方向。"
         }
       },
       {
@@ -671,11 +671,11 @@
         "api": "std.math.clamp",
         "title": {
           "en": "Keep a percentage within bounds",
-          "zh": "限制百分比范围"
+          "zh-Hans": "限制百分比范围"
         },
         "summary": {
           "en": "Clamp out-of-range readings to the nearest endpoint between zero and one hundred.",
-          "zh": "把越界读数限制到零和一百之间最近的端点。"
+          "zh-Hans": "把越界读数限制到零和一百之间最近的端点。"
         }
       },
       {
@@ -683,11 +683,11 @@
         "api": "std.math.round_div_even",
         "title": {
           "en": "Round half to the nearest even integer",
-          "zh": "将正好一半的商舍入到偶数"
+          "zh-Hans": "将正好一半的商舍入到偶数"
         },
         "summary": {
           "en": "Compare halfway results on either side of zero using integer division with ties to even.",
-          "zh": "比较正负数恰好位于两个整数中间时，商如何舍入到相邻偶数。"
+          "zh-Hans": "比较正负数恰好位于两个整数中间时，商如何舍入到相邻偶数。"
         }
       },
       {
@@ -695,22 +695,22 @@
         "api": "std.math.midpoint",
         "title": {
           "en": "Find a midpoint without overflowing",
-          "zh": "计算中点并避免溢出"
+          "zh-Hans": "计算中点并避免溢出"
         },
         "summary": {
           "en": "Use the integer midpoint even at the smallest and largest representable values. An odd sum rounds down.",
-          "zh": "在整数最小值和最大值之间也能计算中点，和为奇数时向下取整。"
+          "zh-Hans": "在整数最小值和最大值之间也能计算中点，和为奇数时向下取整。"
         }
       },
       {
         "id": "reduce-ratio",
         "title": {
           "en": "Reduce an image aspect ratio",
-          "zh": "化简图片宽高比"
+          "zh-Hans": "化简图片宽高比"
         },
         "summary": {
           "en": "Divide both positive dimensions by their greatest common divisor to express the ratio in lowest terms.",
-          "zh": "用正的宽度和高度分别除以它们的最大公约数，得到最简整数比。"
+          "zh-Hans": "用正的宽度和高度分别除以它们的最大公约数，得到最简整数比。"
         },
         "see": "std.math.gcd"
       },
@@ -718,11 +718,11 @@
         "id": "split-bill",
         "title": {
           "en": "Split a bill down to the last cent",
-          "zh": "按分平摊账单"
+          "zh-Hans": "按分平摊账单"
         },
         "summary": {
           "en": "Divide a positive amount in cents and give one extra cent to each of the first few people until the remainder is gone.",
-          "zh": "按分整除账单，将余下的分依次分给前几个人，确保总额不变。"
+          "zh-Hans": "按分整除账单，将余下的分依次分给前几个人，确保总额不变。"
         },
         "see": "numbers"
       },
@@ -730,11 +730,11 @@
         "id": "distance",
         "title": {
           "en": "Compute the distance between two points",
-          "zh": "计算两点间的距离"
+          "zh-Hans": "计算两点间的距离"
         },
         "summary": {
           "en": "Square the coordinate differences, add them and take the square root for a straight-line distance.",
-          "zh": "对两个坐标差分别求平方，相加后开方得到直线距离。"
+          "zh-Hans": "对两个坐标差分别求平方，相加后开方得到直线距离。"
         },
         "see": "std.math.sqrt"
       },
@@ -742,11 +742,11 @@
         "id": "weighted-price",
         "title": {
           "en": "Total a purchase with decimal prices",
-          "zh": "用十进制单价计算购物总额"
+          "zh-Hans": "用十进制单价计算购物总额"
         },
         "summary": {
           "en": "Multiply each decimal price by its quantity and add the subtotals without binary floating-point conversion.",
-          "zh": "用十进制单价乘以数量，再合计各项小计，避免转换为二进制浮点数。"
+          "zh-Hans": "用十进制单价乘以数量，再合计各项小计，避免转换为二进制浮点数。"
         },
         "see": "numbers"
       },
@@ -754,11 +754,11 @@
         "id": "factorial",
         "title": {
           "en": "Compute a factorial with overflow checks",
-          "zh": "计算阶乘并检查溢出"
+          "zh-Hans": "计算阶乘并检查溢出"
         },
         "summary": {
           "en": "Multiply the integers from one through six. Checked multiplication propagates any overflow.",
-          "zh": "依次乘以一到六，乘法发生溢出时向调用者传递错误。"
+          "zh-Hans": "依次乘以一到六，乘法发生溢出时向调用者传递错误。"
         },
         "see": "control"
       },
@@ -766,11 +766,11 @@
         "id": "fibonacci",
         "title": {
           "en": "Generate the first Fibonacci numbers",
-          "zh": "生成斐波那契数列的前几项"
+          "zh-Hans": "生成斐波那契数列的前几项"
         },
         "summary": {
           "en": "Keep only the two latest numbers and advance the pair on each iteration.",
-          "zh": "只保存最近两项，每次循环计算下一项并更新这对数值。"
+          "zh-Hans": "只保存最近两项，每次循环计算下一项并更新这对数值。"
         },
         "see": "control"
       }
@@ -780,7 +780,7 @@
     "id": "time",
     "name": {
       "en": "Dates and times",
-      "zh": "日期与时间"
+      "zh-Hans": "日期与时间"
     },
     "tasks": [
       {
@@ -788,11 +788,11 @@
         "api": "std.time.parse_utc",
         "title": {
           "en": "Convert a UTC timestamp to milliseconds",
-          "zh": "将 UTC 时间戳转换为毫秒"
+          "zh-Hans": "将 UTC 时间戳转换为毫秒"
         },
         "summary": {
           "en": "Parse a timestamp one millisecond before the Unix epoch and observe the negative result.",
-          "zh": "解析 Unix 纪元前一毫秒的时间戳，观察负数结果。"
+          "zh-Hans": "解析 Unix 纪元前一毫秒的时间戳，观察负数结果。"
         }
       },
       {
@@ -800,11 +800,11 @@
         "api": "std.time.utc",
         "title": {
           "en": "Format Unix milliseconds as UTC",
-          "zh": "将 Unix 毫秒数格式化为 UTC"
+          "zh-Hans": "将 Unix 毫秒数格式化为 UTC"
         },
         "summary": {
           "en": "Format a time one and a half seconds after the epoch with a three-digit fractional part.",
-          "zh": "把纪元后一秒半格式化为保留三位毫秒的 UTC 时间。"
+          "zh-Hans": "把纪元后一秒半格式化为保留三位毫秒的 UTC 时间。"
         }
       },
       {
@@ -812,11 +812,11 @@
         "api": "std.time.leap_year?",
         "title": {
           "en": "Check century leap years",
-          "zh": "判断世纪年份是否为闰年"
+          "zh-Hans": "判断世纪年份是否为闰年"
         },
         "summary": {
           "en": "Compare 1900 and 2000 to see how the divisibility-by-400 rule affects century years.",
-          "zh": "对比 1900 年和 2000 年，观察世纪年份能否被 400 整除对结果的影响。"
+          "zh-Hans": "对比 1900 年和 2000 年，观察世纪年份能否被 400 整除对结果的影响。"
         }
       },
       {
@@ -824,11 +824,11 @@
         "api": "std.time.add_days",
         "title": {
           "en": "Go back one day across a leap day",
-          "zh": "跨闰日计算前一天"
+          "zh-Hans": "跨闰日计算前一天"
         },
         "summary": {
           "en": "Subtract one calendar day from March 1 in UTC and keep the time of day unchanged.",
-          "zh": "从 UTC 的 3 月 1 日减去一天，时分秒保持不变。"
+          "zh-Hans": "从 UTC 的 3 月 1 日减去一天，时分秒保持不变。"
         }
       },
       {
@@ -836,22 +836,22 @@
         "api": "std.time.days_in_month",
         "title": {
           "en": "Find the number of days in February",
-          "zh": "计算二月的天数"
+          "zh-Hans": "计算二月的天数"
         },
         "summary": {
           "en": "Compare February in a common year and a leap year without hardcoding month lengths.",
-          "zh": "用年份和月份查询天数，对比平年和闰年的二月。"
+          "zh-Hans": "用年份和月份查询天数，对比平年和闰年的二月。"
         }
       },
       {
         "id": "weekend",
         "title": {
           "en": "Detect a weekend in UTC",
-          "zh": "判断 UTC 日期是否为周末"
+          "zh-Hans": "判断 UTC 日期是否为周末"
         },
         "summary": {
           "en": "Use weekday numbers six and seven for Saturday and Sunday. Compare Friday with the following Saturday.",
-          "zh": "周六和周日对应 6 和 7，对比周五和次日的判断结果。"
+          "zh-Hans": "周六和周日对应 6 和 7，对比周五和次日的判断结果。"
         },
         "see": "std.time.weekday"
       },
@@ -859,11 +859,11 @@
         "id": "days-between",
         "title": {
           "en": "Count calendar days between timestamps",
-          "zh": "计算两个时间戳相隔的日历天数"
+          "zh-Hans": "计算两个时间戳相隔的日历天数"
         },
         "summary": {
           "en": "Subtract UTC day numbers so an interval of two minutes across midnight spans one calendar day.",
-          "zh": "相减两个 UTC 日期的日序号，跨午夜的两分钟也相差一个日历日。"
+          "zh-Hans": "相减两个 UTC 日期的日序号，跨午夜的两分钟也相差一个日历日。"
         },
         "see": "std.time.unix_days"
       },
@@ -871,11 +871,11 @@
         "id": "month-end",
         "title": {
           "en": "Find the last day of a month",
-          "zh": "计算月末日期"
+          "zh-Hans": "计算月末日期"
         },
         "summary": {
           "en": "Look up the month length and use it to construct midnight on the final day in UTC.",
-          "zh": "先查当月天数，再构造该月最后一天的 UTC 零点。"
+          "zh-Hans": "先查当月天数，再构造该月最后一天的 UTC 零点。"
         },
         "see": "std.time.from_date"
       },
@@ -883,11 +883,11 @@
         "id": "elapsed-time",
         "title": {
           "en": "Measure elapsed milliseconds",
-          "zh": "计算经过的毫秒数"
+          "zh-Hans": "计算经过的毫秒数"
         },
         "summary": {
           "en": "Parse two UTC times spanning a second boundary and subtract their millisecond timestamps.",
-          "zh": "解析两个跨秒的 UTC 时刻，用毫秒时间戳相减得到经过的时长。"
+          "zh-Hans": "解析两个跨秒的 UTC 时刻，用毫秒时间戳相减得到经过的时长。"
         },
         "see": "std.time.parse_utc"
       },
@@ -895,11 +895,11 @@
         "id": "daily-buckets",
         "title": {
           "en": "Count events by UTC day",
-          "zh": "按 UTC 日期统计事件数"
+          "zh-Hans": "按 UTC 日期统计事件数"
         },
         "summary": {
           "en": "Group timestamps by Unix day, including one just before the epoch, and print each day with its count.",
-          "zh": "按 Unix 日序号分组，包含一个纪元之前的时间戳，依次输出日序号和数量。"
+          "zh-Hans": "按 Unix 日序号分组，包含一个纪元之前的时间戳，依次输出日序号和数量。"
         },
         "see": "std.time.unix_days"
       }
@@ -909,7 +909,7 @@
     "id": "json",
     "name": {
       "en": "JSON data",
-      "zh": "JSON 数据"
+      "zh-Hans": "JSON 数据"
     },
     "tasks": [
       {
@@ -917,11 +917,11 @@
         "api": "std.json.decode",
         "title": {
           "en": "Read a JSON array of integers",
-          "zh": "读取 JSON 整数数组"
+          "zh-Hans": "读取 JSON 整数数组"
         },
         "summary": {
           "en": "Decode into an array of integers so every element must match the requested type.",
-          "zh": "指定整数数组作为解码目标，确保每一项都符合类型要求。"
+          "zh-Hans": "指定整数数组作为解码目标，确保每一项都符合类型要求。"
         }
       },
       {
@@ -929,11 +929,11 @@
         "api": "std.json.encode",
         "title": {
           "en": "Serialize a list of strings to JSON",
-          "zh": "将字符串列表序列化成 JSON"
+          "zh-Hans": "将字符串列表序列化成 JSON"
         },
         "summary": {
           "en": "Encode the entire array at once and let the encoder quote individual strings.",
-          "zh": "一次编码整个数组，由编码器为每个字符串添加引号。"
+          "zh-Hans": "一次编码整个数组，由编码器为每个字符串添加引号。"
         }
       },
       {
@@ -941,11 +941,11 @@
         "api": "std.json.validate",
         "title": {
           "en": "Detect duplicate keys in JSON",
-          "zh": "检测 JSON 中的重复键"
+          "zh-Hans": "检测 JSON 中的重复键"
         },
         "summary": {
           "en": "Compare a valid number with a large exponent against an object with the same field twice. Validation checks no target type.",
-          "zh": "对比大指数数字与字段重复的对象，校验时无需指定目标类型。"
+          "zh-Hans": "对比大指数数字与字段重复的对象，校验时无需指定目标类型。"
         }
       },
       {
@@ -953,22 +953,22 @@
         "api": "std.json.DecodeError.path",
         "title": {
           "en": "Locate a bad element in a JSON array",
-          "zh": "定位 JSON 数组中类型错误的元素"
+          "zh-Hans": "定位 JSON 数组中类型错误的元素"
         },
         "summary": {
           "en": "Read the decode error path to find the zero-based position of a value with the wrong type.",
-          "zh": "读取解码错误路径，从零开始定位类型不匹配的值。"
+          "zh-Hans": "读取解码错误路径，从零开始定位类型不匹配的值。"
         }
       },
       {
         "id": "decode-record",
         "title": {
           "en": "Read a typed JSON object",
-          "zh": "读取带类型的 JSON 对象"
+          "zh-Hans": "读取带类型的 JSON 对象"
         },
         "summary": {
           "en": "Derive a decoder for a record and access the fields by name after decoding.",
-          "zh": "为记录派生解码器，解码后通过字段名读取各项。"
+          "zh-Hans": "为记录派生解码器，解码后通过字段名读取各项。"
         },
         "see": "std.json.decode"
       },
@@ -976,11 +976,11 @@
         "id": "json-lines",
         "title": {
           "en": "Skip invalid JSON Lines records",
-          "zh": "跳过 JSON Lines 中的错误记录"
+          "zh-Hans": "跳过 JSON Lines 中的错误记录"
         },
         "summary": {
           "en": "Decode one integer array per line and report malformed rows without discarding the rest of the stream.",
-          "zh": "每行解码一个整数数组，遇到格式错误的行时报告问题并继续处理。"
+          "zh-Hans": "每行解码一个整数数组，遇到格式错误的行时报告问题并继续处理。"
         },
         "input": {
           "stdin": "[1,2]\n[broken\n[]\n"
@@ -991,11 +991,11 @@
         "id": "json-stock",
         "title": {
           "en": "Count product codes in a JSON list",
-          "zh": "统计 JSON 列表中的商品编号"
+          "zh-Hans": "统计 JSON 列表中的商品编号"
         },
         "summary": {
           "en": "Decode a list of scans and serialize the frequency map as an object.",
-          "zh": "将扫描记录解码为列表，统计频次后将映射编码成对象。"
+          "zh-Hans": "将扫描记录解码为列表，统计频次后将映射编码成对象。"
         },
         "input": {
           "stdin": "[\"A\",\"B\",\"A\"]"
@@ -1006,11 +1006,11 @@
         "id": "json-filter",
         "title": {
           "en": "Select shipped orders from JSON",
-          "zh": "从 JSON 筛选已发货订单"
+          "zh-Hans": "从 JSON 筛选已发货订单"
         },
         "summary": {
           "en": "Decode an array of orders and collect only the IDs whose status is shipped.",
-          "zh": "解析订单数组，只收集状态为已发货的订单编号。"
+          "zh-Hans": "解析订单数组，只收集状态为已发货的订单编号。"
         },
         "input": {
           "stdin": "[{\"id\":1,\"status\":\"new\"},{\"id\":2,\"status\":\"shipped\"}]"
@@ -1021,11 +1021,11 @@
         "id": "json-escape",
         "title": {
           "en": "Escape quotes and newlines in JSON",
-          "zh": "转义 JSON 中的引号与换行"
+          "zh-Hans": "转义 JSON 中的引号与换行"
         },
         "summary": {
           "en": "Encode a string containing a quote and a line break to produce one valid JSON string literal.",
-          "zh": "将包含引号和换行符的文本编码为合法的单行 JSON 字符串字面量。"
+          "zh-Hans": "将包含引号和换行符的文本编码为合法的单行 JSON 字符串字面量。"
         },
         "see": "std.json.encode"
       },
@@ -1033,11 +1033,11 @@
         "id": "json-settings",
         "title": {
           "en": "Look up a configuration key in JSON",
-          "zh": "查询 JSON 配置项"
+          "zh-Hans": "查询 JSON 配置项"
         },
         "summary": {
           "en": "Decode a map of integer limits and supply a fallback for a missing key.",
-          "zh": "将限制值解码为字符串到整数的映射，为缺失的配置项提供默认值。"
+          "zh-Hans": "将限制值解码为字符串到整数的映射，为缺失的配置项提供默认值。"
         },
         "see": "std.json.decode"
       }
@@ -1047,7 +1047,7 @@
     "id": "files",
     "name": {
       "en": "Files and paths",
-      "zh": "文件与路径"
+      "zh-Hans": "文件与路径"
     },
     "tasks": [
       {
@@ -1055,11 +1055,11 @@
         "api": "std.fs.read",
         "title": {
           "en": "Read a UTF-8 text file",
-          "zh": "读取 UTF-8 文本文件"
+          "zh-Hans": "读取 UTF-8 文本文件"
         },
         "summary": {
           "en": "Create a small fixture and grant read access to that specific file for this invocation.",
-          "zh": "准备一个文本文件，仅为本次运行授予该文件的读取权限。"
+          "zh-Hans": "准备一个文本文件，仅为本次运行授予该文件的读取权限。"
         }
       },
       {
@@ -1067,11 +1067,11 @@
         "api": "std.fs.read_bytes",
         "title": {
           "en": "Read binary data including zero bytes",
-          "zh": "读取含零字节的二进制文件"
+          "zh-Hans": "读取含零字节的二进制文件"
         },
         "summary": {
           "en": "Inspect raw byte values, including 255, without decoding the file as text.",
-          "zh": "直接查看包括 255 在内的原始字节值，避免把文件解码为文本。"
+          "zh-Hans": "直接查看包括 255 在内的原始字节值，避免把文件解码为文本。"
         }
       },
       {
@@ -1079,11 +1079,11 @@
         "api": "std.fs.create",
         "title": {
           "en": "Write a new text file",
-          "zh": "新建并写入文本文件"
+          "zh-Hans": "新建并写入文本文件"
         },
         "summary": {
           "en": "Grant permission to create a single file. Run in an empty directory so the destination is available.",
-          "zh": "只授权创建一个文件，在空目录运行以保证目标文件名可用。"
+          "zh-Hans": "只授权创建一个文件，在空目录运行以保证目标文件名可用。"
         }
       },
       {
@@ -1091,11 +1091,11 @@
         "api": "std.fs.list",
         "title": {
           "en": "List directory entries",
-          "zh": "列出目录中的文件"
+          "zh-Hans": "列出目录中的文件"
         },
         "summary": {
           "en": "Prepare two filenames in reverse order and inspect the order returned by the directory listing.",
-          "zh": "逆序创建两个文件，查看列出目录时返回的顺序。"
+          "zh-Hans": "逆序创建两个文件，查看列出目录时返回的顺序。"
         }
       },
       {
@@ -1103,11 +1103,11 @@
         "api": "std.path.normalize",
         "title": {
           "en": "Normalize a path without accessing the disk",
-          "zh": "在不访问磁盘的情况下规范化路径"
+          "zh-Hans": "在不访问磁盘的情况下规范化路径"
         },
         "summary": {
           "en": "Resolve redundant separators and dot segments lexically. This cannot resolve symbolic links.",
-          "zh": "按路径文本处理多余分隔符和点路径段，无法解析符号链接。"
+          "zh-Hans": "按路径文本处理多余分隔符和点路径段，无法解析符号链接。"
         }
       },
       {
@@ -1115,22 +1115,22 @@
         "api": "std.path.with_extension",
         "title": {
           "en": "Change a file extension",
-          "zh": "替换文件扩展名"
+          "zh-Hans": "替换文件扩展名"
         },
         "summary": {
           "en": "Derive a JSON output filename from a CSV input path without renaming anything on disk.",
-          "zh": "从 CSV 输入路径派生 JSON 输出路径，磁盘上的文件名保持不变。"
+          "zh-Hans": "从 CSV 输入路径派生 JSON 输出路径，磁盘上的文件名保持不变。"
         }
       },
       {
         "id": "match-files",
         "title": {
           "en": "List only files with a given extension",
-          "zh": "按扩展名筛选文件名"
+          "zh-Hans": "按扩展名筛选文件名"
         },
         "summary": {
           "en": "Check the last extension of each filename after folding ASCII case. This also matches uppercase extensions.",
-          "zh": "将文件的最后一个扩展名转换为 ASCII 小写后匹配，也能选中大写扩展名。"
+          "zh-Hans": "将文件的最后一个扩展名转换为 ASCII 小写后匹配，也能选中大写扩展名。"
         },
         "see": "std.path.extension"
       },
@@ -1138,11 +1138,11 @@
         "id": "read-log",
         "title": {
           "en": "Count nonempty lines in a file",
-          "zh": "统计文件中的非空行数"
+          "zh-Hans": "统计文件中的非空行数"
         },
         "summary": {
           "en": "Read a small text file and ignore both empty lines and lines containing only whitespace.",
-          "zh": "读取小型文本文件，跳过空行和只含空白的行。"
+          "zh-Hans": "读取小型文本文件，跳过空行和只含空白的行。"
         },
         "input": {
           "read": "app.log",
@@ -1154,11 +1154,11 @@
         "id": "sibling-path",
         "title": {
           "en": "Build a thumbnail path beside an image",
-          "zh": "构造同目录的缩略图路径"
+          "zh-Hans": "构造同目录的缩略图路径"
         },
         "summary": {
           "en": "Keep the parent directory and original extension while adding a suffix to the image stem.",
-          "zh": "为图片主文件名添加后缀，保留原来的父目录和扩展名。"
+          "zh-Hans": "为图片主文件名添加后缀，保留原来的父目录和扩展名。"
         },
         "see": "std.path.with_stem"
       },
@@ -1166,11 +1166,11 @@
         "id": "file-summary",
         "title": {
           "en": "Summarize the contents of a JSON file",
-          "zh": "汇总 JSON 文件中的数据"
+          "zh-Hans": "汇总 JSON 文件中的数据"
         },
         "summary": {
           "en": "Read an array of integers from a permitted file and calculate its total with overflow checking.",
-          "zh": "从授权文件读取整数数组，检查溢出的同时计算总和。"
+          "zh-Hans": "从授权文件读取整数数组，检查溢出的同时计算总和。"
         },
         "input": {
           "read": "counts.json",
@@ -1184,7 +1184,7 @@
     "id": "io",
     "name": {
       "en": "Command line and HTTP",
-      "zh": "命令行与 HTTP"
+      "zh-Hans": "命令行与 HTTP"
     },
     "tasks": [
       {
@@ -1192,11 +1192,11 @@
         "api": "std.env.args",
         "title": {
           "en": "Read the first command-line argument",
-          "zh": "读取第一个命令行参数"
+          "zh-Hans": "读取第一个命令行参数"
         },
         "summary": {
           "en": "Pass a name after the argument separator and supply a default for an empty argument list.",
-          "zh": "在参数分隔符之后传入姓名，参数列表为空时使用默认值。"
+          "zh-Hans": "在参数分隔符之后传入姓名，参数列表为空时使用默认值。"
         }
       },
       {
@@ -1204,11 +1204,11 @@
         "api": "std.env.value",
         "title": {
           "en": "Read a single environment variable",
-          "zh": "读取指定环境变量"
+          "zh-Hans": "读取指定环境变量"
         },
         "summary": {
           "en": "Set REGION for one command and grant access to that variable alone.",
-          "zh": "只为本次命令设置 REGION，并只允许读取这个环境变量。"
+          "zh-Hans": "只为本次命令设置 REGION，并只允许读取这个环境变量。"
         }
       },
       {
@@ -1216,11 +1216,11 @@
         "api": "std.http.respond",
         "title": {
           "en": "Serve a local health check",
-          "zh": "提供本地健康检查接口"
+          "zh-Hans": "提供本地健康检查接口"
         },
         "summary": {
           "en": "Return status 200 with a short text response. The server exits after the first request.",
-          "zh": "返回状态码 200 和一段简短文本，服务器在第一次请求后退出。"
+          "zh-Hans": "返回状态码 200 和一段简短文本，服务器在第一次请求后退出。"
         }
       },
       {
@@ -1228,11 +1228,11 @@
         "api": "std.http.body",
         "title": {
           "en": "Echo an HTTP POST body",
-          "zh": "回显 HTTP POST 请求正文"
+          "zh-Hans": "回显 HTTP POST 请求正文"
         },
         "summary": {
           "en": "Send a text payload to a loopback server and return the same text in the response.",
-          "zh": "向本地回环服务器发送文本，响应原样返回这段内容。"
+          "zh-Hans": "向本地回环服务器发送文本，响应原样返回这段内容。"
         }
       },
       {
@@ -1240,11 +1240,11 @@
         "api": "std.http.target",
         "title": {
           "en": "Read the request path and query",
-          "zh": "读取请求路径和查询参数"
+          "zh-Hans": "读取请求路径和查询参数"
         },
         "summary": {
           "en": "Inspect the request target to keep the path and query string together.",
-          "zh": "读取请求目标，同时保留路径与查询字符串。"
+          "zh-Hans": "读取请求目标，同时保留路径与查询字符串。"
         }
       },
       {
@@ -1252,22 +1252,22 @@
         "api": "std.net.request",
         "title": {
           "en": "Test a network call offline",
-          "zh": "离线测试网络调用"
+          "zh-Hans": "离线测试网络调用"
         },
         "summary": {
           "en": "Use a fixed response for an order lookup so the example needs no external service.",
-          "zh": "为订单查询提供固定的模拟响应，无需访问外部服务。"
+          "zh-Hans": "为订单查询提供固定的模拟响应，无需访问外部服务。"
         }
       },
       {
         "id": "number-lines",
         "title": {
           "en": "Number a stream of input lines",
-          "zh": "为输入流逐行编号"
+          "zh-Hans": "为输入流逐行编号"
         },
         "summary": {
           "en": "Read one line at a time until end of input. Empty lines still receive a number.",
-          "zh": "逐行读取直到输入结束，空行也会获得行号。"
+          "zh-Hans": "逐行读取直到输入结束，空行也会获得行号。"
         },
         "input": {
           "stdin": "red\n\nblue\n"
@@ -1278,11 +1278,11 @@
         "id": "sum-args",
         "title": {
           "en": "Sum integer arguments",
-          "zh": "对命令行整数参数求和"
+          "zh-Hans": "对命令行整数参数求和"
         },
         "summary": {
           "en": "Parse each argument as a signed integer and propagate conversion or addition failures.",
-          "zh": "将每个参数解析为有符号整数，向上传递转换或加法错误。"
+          "zh-Hans": "将每个参数解析为有符号整数，向上传递转换或加法错误。"
         },
         "input": {
           "args": [
@@ -1297,11 +1297,11 @@
         "id": "stdin-sort",
         "title": {
           "en": "Sort and deduplicate standard input",
-          "zh": "对标准输入排序去重"
+          "zh-Hans": "对标准输入排序去重"
         },
         "summary": {
           "en": "Split the input into lines, keep one copy of each and print them in sorted order.",
-          "zh": "按行拆分输入，每种内容只保留一次，再按顺序输出。"
+          "zh-Hans": "按行拆分输入，每种内容只保留一次，再按顺序输出。"
         },
         "input": {
           "stdin": "pear\napple\npear\n"
@@ -1312,11 +1312,11 @@
         "id": "http-json",
         "title": {
           "en": "Return JSON from a local endpoint",
-          "zh": "从本地接口返回 JSON"
+          "zh-Hans": "从本地接口返回 JSON"
         },
         "summary": {
           "en": "Encode the supported formats as an array and respond with the JSON content type.",
-          "zh": "把支持的格式编码为数组，使用 JSON 内容类型返回响应。"
+          "zh-Hans": "把支持的格式编码为数组，使用 JSON 内容类型返回响应。"
         },
         "input": {
           "http": {

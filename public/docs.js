@@ -91,7 +91,7 @@ track()
 setupNavigation({
   accepts: (path) =>
     path.startsWith(site.pathname) &&
-    /^(zh\/)?(docs|std|cookbook)\/(?:[\w-]+\/)?$/.test(path.slice(site.pathname.length)),
+    /^(zh-Hans\/)?(docs|std|cookbook)\/(?:[\w-]+\/)?$/.test(path.slice(site.pathname.length)),
   anchors: '.prose h2[id], .prose h3[id]',
   swap(next, path) {
     const active = next.querySelector('.tree [aria-current]')

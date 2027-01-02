@@ -8,7 +8,7 @@ const read = path => readFileSync('dist' + path, 'utf8')
 test('tools, editor builds and copyable workflows are available in both languages', () => {
   const index = JSON.parse(read('/versions.json'))
   const commands = []
-  for (const home of ['/', '/zh/']) {
+  for (const home of ['/', '/zh-Hans/']) {
     const path = home + 'tools/'
     const html = read(path + 'index.html')
     for (const section of ['', 'docs/', 'std/', 'cookbook/'])

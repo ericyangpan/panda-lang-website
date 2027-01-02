@@ -1,6 +1,6 @@
 # 项目与构建
 
-本页命令适用于 Panda {{version}}。你也可以直接在浏览器中[运行第一个程序](/zh/docs/)，无需安装。
+本页命令适用于 Panda {{version}}。你也可以直接在浏览器中[运行第一个程序](/zh-Hans/docs/)，无需安装。
 
 ## 核对本地安装 {#install}
 
@@ -21,7 +21,7 @@
 
 初始应用打印 `144`。`src/main.panda` 中的入口从 `src/math/square.panda` 导入 `math.square`。`Panda.toml` 描述包，`Panda.lock` 固定解析后的依赖。`--locked` 要求锁文件与项目一致。
 
-要检查标准库，可以在单独的目录里将 [`math.midpoint` 示例](/zh/std/math/#api-std.math.midpoint)保存为 `example.panda`。在该目录执行 `panda run example.panda`，程序应分两行打印 `-2` 和 `-1`。
+要检查标准库，可以在单独的目录里将 [`math.midpoint` 示例](/zh-Hans/std/math/#api-std.math.midpoint)保存为 `example.panda`。在该目录执行 `panda run example.panda`，程序应分两行打印 `-2` 和 `-1`。
 
 ## 选择目标 {#build}
 
@@ -43,4 +43,4 @@
 
 ## 回滚离线开发包 {#rollback}
 
-若使用 `tools/distribute.py` 管理安装，先用 `status` 查看已安装的版本，再用相同的 `--prefix` 执行 `rollback`，切换到比当前版本低、且版本号最接近的已安装版本。重新执行 `panda --version`，重启[语言服务器](/zh/docs/editor/#lsp)，并切换到对应版本的文档。
+若使用 `tools/distribute.py` 管理安装，先用 `status` 查看已安装的版本，再用相同的 `--prefix` 执行 `rollback`，切换到比当前版本低、且版本号最接近的已安装版本。重新执行 `panda --version`，重启[语言服务器](/zh-Hans/docs/editor/#lsp)，并切换到对应版本的文档。

@@ -56,7 +56,7 @@ const test = base.extend({
 async function translate(page: Page, path: string) {
   await page.locator('.locale').click()
   await page.waitForURL(url => url.pathname + url.search + url.hash === path)
-  await expect(page.locator('html')).toHaveAttribute('lang', path.includes('/zh/') ? 'zh-Hans' : 'en')
+  await expect(page.locator('html')).toHaveAttribute('lang', path.includes('/zh-Hans/') ? 'zh-Hans' : 'en')
   await expect(page.locator('.locale')).not.toBeFocused()
   await expect(page.locator('main')).toHaveCSS('outline-style', 'none')
 }
@@ -75,7 +75,7 @@ test('home preserves editor state, theme and installer when translating', async 
   await page.locator('#input').fill('Lin 熊猫')
   await page.locator('#run').click()
   await expect(page.locator('output.result')).toHaveText('Hello, Lin 熊猫')
-  await translate(page, '/zh/')
+  await translate(page, '/zh-Hans/')
   await expect(page.locator('#input')).toHaveValue('Lin 熊猫')
   await expect(page.locator('output')).toHaveText('Hello, Lin 熊猫')
   await expect(page.locator('#run')).toHaveText('运行')
@@ -111,18 +111,18 @@ test('search, examples, history and version links keep the current article and l
   await snippet.locator('input').fill('Pan')
   await snippet.locator('.run').click()
   await expect(snippet.locator('output')).toHaveText('Hello, Pan')
-  await translate(page, '/zh/docs/input/?source=docs#run')
+  await translate(page, '/zh-Hans/docs/input/?source=docs#run')
   await expect(snippet.locator('input')).toHaveValue('Pan')
   await expect(snippet.locator('output')).toHaveText('Hello, Pan')
   await expect(page.locator('#navigation [aria-current]')).toHaveText('开发文档')
   await page.locator('.versions button').click()
   await expect(page.locator('#version-list')).toBeVisible()
-  await expect(page.locator('#version-list a[href^="/next/"]')).toHaveAttribute('href', '/next/zh/docs/input/?source=docs#run')
+  await expect(page.locator('#version-list a[href^="/next/"]')).toHaveAttribute('href', '/next/zh-Hans/docs/input/?source=docs#run')
   await page.keyboard.press('Escape')
   await page.keyboard.press('Control+k')
   await page.getByRole('searchbox').fill('Array.get')
   const result = page.locator('dialog .results a').first()
-  const target = '/zh/std/collections/#api-Array.get'
+  const target = '/zh-Hans/std/collections/#api-Array.get'
   await expect(result).toHaveAttribute('href', target)
   await page.keyboard.press('ArrowDown')
   await expect(result).toBeFocused()
@@ -130,13 +130,13 @@ test('search, examples, history and version links keep the current article and l
   await page.waitForURL(url => url.pathname + url.hash === target)
   await expect(page.locator('dialog')).toBeHidden()
   await expect(page.locator('#navigation [aria-current]')).toHaveText('标准库')
-  await expect(page.locator('.tree [aria-current]')).toHaveAttribute('href', '/zh/std/collections/')
+  await expect(page.locator('.tree [aria-current]')).toHaveAttribute('href', '/zh-Hans/std/collections/')
   await expect(page.locator('[id="api-Array.get"]')).toBeInViewport()
   await page.goBack()
   await expect(page.locator('[data-program="hello"]')).toBeVisible()
   await expect(page.locator('#navigation [aria-current]')).toHaveText('开发文档')
   await page.goForward()
-  await expect(page.locator('.tree [aria-current]')).toHaveAttribute('href', '/zh/std/collections/')
+  await expect(page.locator('.tree [aria-current]')).toHaveAttribute('href', '/zh-Hans/std/collections/')
 })
 
 test('mobile menu, tools and cross-section search work in versioned pages', async ({ page }) => {
@@ -155,15 +155,15 @@ test('mobile menu, tools and cross-section search work in versioned pages', asyn
   await menu.click()
   await nav.locator('a[href$="/tools/"]').click()
   await expect(page.locator('#tools')).toBeVisible()
-  await translate(page, prefix + '/zh/tools/')
+  await translate(page, prefix + '/zh-Hans/tools/')
   await page.locator('.commands button').first().click()
   await copied(page, 'npm ci\nnpm run setup\nnpm run verify')
   await page.locator('.find-docs').click()
   await expect(page.getByRole('searchbox')).toHaveAccessibleName('搜索文档')
   await page.getByRole('searchbox').fill('Array.get')
-  await expect(page.locator('dialog .results a').first()).toHaveAttribute('href', prefix + '/zh/std/collections/#api-Array.get')
+  await expect(page.locator('dialog .results a').first()).toHaveAttribute('href', prefix + '/zh-Hans/std/collections/#api-Array.get')
   await page.keyboard.press('Enter')
-  await expect(page.locator('.tree [aria-current]')).toHaveAttribute('href', prefix + '/zh/std/collections/')
+  await expect(page.locator('.tree [aria-current]')).toHaveAttribute('href', prefix + '/zh-Hans/std/collections/')
   await expect(page.locator('.directory')).not.toHaveAttribute('open')
   await page.locator('.directory summary').click()
   await expect(page.locator('.tree')).toBeVisible()
@@ -173,7 +173,7 @@ test('mobile menu, tools and cross-section search work in versioned pages', asyn
   await expect(page.locator('.recipe-index')).toBeVisible()
   await page.locator('.recipe-index .prose a[href$="/word-count/"]').click()
   await expect(page.locator('.prose .chapter')).toHaveCount(3)
-  await expect(page.locator('.doc-resources a').first()).toHaveAttribute('href', prefix + '/zh/cookbook/word-count/index.md')
+  await expect(page.locator('.doc-resources a').first()).toHaveAttribute('href', prefix + '/zh-Hans/cookbook/word-count/index.md')
   await translate(page, prefix + '/cookbook/word-count/')
   await page.locator('.versions button').click()
   await page.locator('#version-list a[href^="/next/"]').click()
@@ -184,9 +184,9 @@ test('the progress page stays navigable while the report is unavailable', async 
   await page.route('**/api/progress', route => route.fulfill({ status: 503 }))
   await page.goto('/progress/')
   await expect(page.getByRole('status')).toContainText('Results unavailable')
-  await translate(page, '/zh/progress/')
+  await translate(page, '/zh-Hans/progress/')
   await expect(page.getByRole('status')).toContainText('暂时无法读取结果')
-  await page.locator('#navigation a[href="/zh/docs/"]').click()
+  await page.locator('#navigation a[href="/zh-Hans/docs/"]').click()
   await expect(page.locator('.prose')).toBeVisible()
 })
 
@@ -200,7 +200,7 @@ test('language links survive cached documents with an older header in either dir
   const suffix = 'docs/input/?from=book#run'
   await page.goto('/' + suffix)
   await expect(page.locator('#menu')).toHaveCount(0)
-  for (const home of ['/zh/', '/']) {
+  for (const home of ['/zh-Hans/', '/']) {
     const loaded = page.waitForResponse(response => response.request().isNavigationRequest()
       && new URL(response.url()).pathname === home + 'docs/input/')
     await page.locator('.locale').click()
@@ -208,5 +208,22 @@ test('language links survive cached documents with an older header in either dir
     await expect(page).toHaveURL(home + suffix)
     await expect(page.locator('html')).toHaveAttribute('lang', home === '/' ? 'en' : 'zh-Hans')
     await expect(page.locator('.find-docs')).toBeEnabled()
+  }
+})
+
+test('only zh-Hans serves Simplified Chinese pages in every edition', async ({ request }) => {
+  const registry = await (await request.get('/versions.json')).json()
+  const bases = ['/', '/next/', ...registry.versions.map((edition: { path: string }) => edition.path)]
+  for (const base of bases) {
+    for (const section of ['', 'docs/']) {
+      const path = base + 'zh-Hans/' + section
+      const current = await request.get(path, { maxRedirects: 0 })
+      expect(current.status(), path).toBe(200)
+      expect(await current.text(), path).toContain('lang="zh-Hans"')
+      const legacy = base + 'zh/' + section
+      const removed = await request.get(legacy, { maxRedirects: 0 })
+      expect(removed.status(), legacy).toBe(404)
+      expect(removed.headers().location, legacy).toBeUndefined()
+    }
   }
 })

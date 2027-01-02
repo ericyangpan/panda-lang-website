@@ -11,6 +11,7 @@ import {
 } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
+import { localizeLinks, publishedDigest, upgradeEdition } from './edition-upgrade.js'
 
 const receiptFile = 'archive-receipt.json'
 const manifestFile = 'versions.json'
@@ -62,13 +63,16 @@ function treeHash(root, { version, pages }) {
     }
   }
   visit('')
+  const digest = hash.digest('hex')
+  const locale = publishedDigest(version, digest) === digest ? 'zh-Hans' : 'zh'
+  const home = '/' + locale + '/'
   const required = [
     'LICENSE.txt',
     'llms.txt',
     'llms-full.txt',
     'sitemap.xml',
     'docs/search.json',
-    'zh/docs/search.json',
+    locale + '/docs/search.json',
   ]
   const indexes = [...files]
     .filter((file) => /(^|\/)index\.html$/.test(file))
@@ -78,16 +82,16 @@ function treeHash(root, { version, pages }) {
     !isDeepStrictEqual([...pages].sort(), indexes.sort())
   )
     throw Error('Page list differs from ' + root)
-  for (const path of ['/', '/zh/', '/docs/', '/zh/docs/', '/std/', '/zh/std/'])
+  for (const path of ['/', home, '/docs/', home + 'docs/', '/std/', home + 'std/'])
     if (!pages.includes(path)) throw Error('Missing page ' + root + path)
   for (const path of pages)
-    if (path !== '/' && path !== '/zh/') required.push(path.slice(1) + 'index.md')
+    if (path !== '/' && path !== home) required.push(path.slice(1) + 'index.md')
   for (const path of required)
     if (!files.has(path)) throw Error('Missing archive file ' + join(root, path))
   for (const path of ['capabilities.json', 'std/examples.json'])
     if (JSON.parse(read(join(root, path))).compiler !== version)
       throw Error('Compiler differs in ' + join(root, path))
-  return hash.digest('hex')
+  return digest
 }
 
 // Receipts detect drift in a trusted build. Authenticate the original build
@@ -175,7 +179,10 @@ export function preserveArchives(dist, previousDists) {
       const entry = { version, path, status: 'archive', pages }
       if (newestFirst(entry, versions[0]) <= 0)
         throw Error('Expected an earlier version than ' + manifest.preview)
-      const hash = prior.receipt.trees[version]
+      const original = prior.receipt.trees[version]
+      const hash = publishedDigest(version, original)
+      const upgrade = hash !== original
+      if (upgrade) entry.pages = pages.map(localizeLinks)
       const existing = versions.find((item) => item.version === version)
       if (existing) {
         if (
@@ -185,7 +192,7 @@ export function preserveArchives(dist, previousDists) {
           throw Error('Cannot replace archived version ' + version)
         continue
       }
-      sources.set(version, versionPath(previous, version))
+      sources.set(version, { path: versionPath(previous, version), upgrade })
       versions.push(entry)
       receipt.trees[version] = hash
     }
@@ -203,11 +210,13 @@ export function preserveArchives(dist, previousDists) {
       trees[version] = receipt.trees[version]
       if (!sources.has(version)) continue
       const target = join(stage, version)
-      cpSync(sources.get(version), target, {
+      const source = sources.get(version)
+      cpSync(source.path, target, {
         recursive: true,
         force: false,
         errorOnExist: true,
       })
+      if (source.upgrade) upgradeEdition(target)
       if (treeHash(target, entry) !== trees[version])
         throw Error('Archive changed during copy of ' + version)
     }

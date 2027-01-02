@@ -5,8 +5,8 @@
   "sha256": {
     "catalog": "4ec26a8c281a7e415fabc066240366baf559188b751a8a4082842d0e643256fd",
     "grammar": "a7c9abf8b7e53ce3a1bc609e1a6717ce10cf43ab02a80e3a94ecd88efa32c524",
-    "programs": "451f2090cb33ed4f4eaf99b2ae7ca3ee8fb735ecb3ea8f97dfdd11258506c228",
+    "programs": "aa83ea29510a2f486e9f6db18dba751883e3ae98c166b0a0cd78b57f7e9d87e7",
     "browser": "24002a3de9807b71c4826b6694cdfb9d7db500b54e5abafacb5d3bd4c029152e",
-    "verifier": "abfeb72785032bf749a44431d21fbafcbe2580e38964c787f37fea8f7760737e"
+    "verifier": "065d489ac418a3bf29e6b1d6f06a80c4d305baa0104b0c1104f1e8160e81f29c"
   }
 }

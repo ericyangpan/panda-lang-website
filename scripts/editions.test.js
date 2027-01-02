@@ -11,7 +11,7 @@ const sitemap = (root) =>
   [...read(root + '/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 const paths = sitemap('').map((href) => new URL(href).pathname)
 
-const indexed = path => !path.startsWith('/zh/') && !/^\/cookbook\/[^/]+\//.test(path)
+const indexed = path => !path.startsWith('/zh-Hans/') && !/^\/cookbook\/[^/]+\//.test(path)
 
 const agentFiles = ['capabilities.json', 'std/examples.json', 'cookbook/examples.json', 'llms.txt', 'llms-full.txt']
 const pins = new Set(agentFiles.map((file) => base + '/v/' + compiler + '/' + file))
@@ -46,13 +46,13 @@ test('local links retain the query, fragment and explicit edition', () => {
     'https://github.com/panda-prime/panda',
     '/versions.json?format=json',
     base + '/versions.json',
-    '/v/0.25.0/zh/docs/',
+    '/v/0.25.0/zh-Hans/docs/',
     base + '/next/std/',
   ])
     assert.equal(convert(url), url)
   assert.equal(convert(base + '?a=b#start'), base + '/next/?a=b#start')
   for (const origin of ['', base]) {
-    const page = '/zh/docs/?lang=zh#start'
+    const page = '/zh-Hans/docs/?lang=zh-Hans#start'
     assert.equal(convert(origin + page), origin + '/next' + page)
   }
 })
@@ -82,7 +82,7 @@ test('edition directories cannot escape their root', () => {
 
 test('legacy library routes and content types include both version roots', () => {
   for (const root of ['/next', '/v/:version']) {
-    for (const lang of ['/', '/zh/']) {
+    for (const lang of ['/', '/zh-Hans/']) {
       const prefix = root + lang
       assert.ok(read('/_headers').includes(prefix + 'std/*.md\n  Content-Type: text/markdown'))
       for (const suffix of ['/', '/index.md'])
@@ -130,7 +130,7 @@ for (const root of ['/next', '/v/' + compiler]) {
       }
       if (file === '/404.html') continue
       assert.ok(html.includes('rel="canonical" href="' + base + root + path + '"'))
-      const other = path.startsWith('/zh/') ? path.slice(3) : '/zh' + path
+      const other = path.startsWith('/zh-Hans/') ? path.slice('/zh-Hans'.length) : '/zh-Hans' + path
       assert.ok(html.includes('class="locale" href="' + root + other + '"'))
       const code = /<code>[\s\S]*?<\/code>/g
       assert.deepEqual(html.match(code), read(file).match(code), file)
@@ -159,11 +159,11 @@ for (const root of ['/next', '/v/' + compiler]) {
     checkMarkdown(index, root + '/llms.txt')
     checkMarkdown(full, root + '/llms-full.txt')
     for (const path of paths) {
-      if (path === '/' || path === '/zh/') continue
+      if (path === '/' || path === '/zh-Hans/') continue
       const file = root + path + 'index.md'
       checkMarkdown(read(file), file)
     }
-    for (const file of ['/docs/search.json', '/zh/docs/search.json']) {
+    for (const file of ['/docs/search.json', '/zh-Hans/docs/search.json']) {
       const records = JSON.parse(read(root + file))
       assert.deepEqual(records, JSON.parse(read(file)).map((item) => ({
         ...item, href: root + item.href,
@@ -205,11 +205,11 @@ for (const root of ['', '/next', '/v/' + compiler]) {
     const full = read(root + '/llms-full.txt')
     const cookbook = read(root + '/cookbook/index.md')
     for (const text of [guide, full]) {
-      assert.doesNotMatch(text, /\p{Script=Han}|\/zh\/|bilingual Markdown/u)
+      assert.doesNotMatch(text, /\p{Script=Han}|\/zh-Hans\/|bilingual Markdown/u)
       assert.ok(text.includes('panda verify --json'))
     }
     const articles = new Set(full.split('\n---\n\n').slice(1).map(article => article.trimEnd()))
-    const english = paths.filter(path => path !== '/' && !path.startsWith('/zh/'))
+    const english = paths.filter(path => path !== '/' && !path.startsWith('/zh-Hans/'))
     assert.equal(articles.size, english.length)
     for (const path of english) {
       const file = root + path + 'index.md'

@@ -7,9 +7,9 @@
   </a>
 </h1>
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-Hans.md)
 
-This repository contains the source for the **Panda website**, available in [English](https://dotpanda.dev/) and [Simplified Chinese](https://dotpanda.dev/zh/).
+This repository contains the source for the **Panda website**, available in [English](https://dotpanda.dev/) and [Simplified Chinese](https://dotpanda.dev/zh-Hans/).
 
 Astro renders the site as static HTML using TypeScript and Tailwind CSS. The build runs on Node.js 24 and npm and generates Markdown and search indexes for both languages. Browser examples run locally in WebAssembly. Static assets are served from `dist/`. The Inter and JetBrains Mono fonts include their SIL Open Font Licenses in `public/assets/`.
 
@@ -40,19 +40,13 @@ To run the same checks against the public site, set `PANDA_TEST_URL=https://dotp
 
 ### Layout and styling
 
-The pages in `src/pages/` share `src/layouts/Site.astro` and the navigation, search and footer in `src/components/`. TypeScript models in `src/lib/` supply the page data. `src/styles/site.css` defines the Tailwind theme and the shared `wrap` class. Every page uses the same fluid gutters. The header and footer use the standard width on all routes.
-
-| Content | Maximum width | Template classes |
-| --- | --- | --- |
-| About | 50rem | `wrap max-w-reading` |
-| Home, developer tools and design system | 75rem | `wrap` |
-| Guides, standard library, Cookbook and development dashboard | 90rem | `wrap max-w-wide` |
+The pages in `src/pages/` share `src/layouts/Site.astro` and the navigation, search and footer in `src/components/`. TypeScript models in `src/lib/` supply the page data. `src/styles/site.css` defines the Tailwind theme and the shared `wrap` class. The header, main sections and footer share the same left and right edges and a maximum width of `75rem`. Documentation sidebars fit inside that width. About paragraphs use a shorter line length.
 
 `npm run build` uses `scripts/build.js` to render the Astro pages, generate the Markdown and agent files, and assemble self-contained editions. Browser modules in `public/` load from their own edition. Only the root site offers the current installer.
 
 ## Authoring
 
-The developer guides live at `/docs/` and `/zh/docs/`. The standard library lives at `/std/` and `/zh/std/`. Both use the page list in `scripts/docs.js`. Articles start with a title and introduction. Use the same `{#stable-id}` on matching second-level headings in both languages.
+The developer guides live at `/docs/` and `/zh-Hans/docs/`. The standard library lives at `/std/` and `/zh-Hans/std/`. Both use the page list in `scripts/docs.js`. Articles start with a title and introduction. Use the same `{#stable-id}` on matching second-level headings in both languages.
 
 | Source | Rendered content |
 | --- | --- |
@@ -69,7 +63,7 @@ For `Array.get`, edit `examples/std/array/get.panda` and `get.stdout`. For `std.
 
 ## Cookbook
 
-The [task index](examples/cookbook/index.json) owns category order, stable task IDs, titles and summaries in both languages. The site generates `/cookbook/`, `/zh/cookbook/`, an HTML and Markdown page for each task, and `/cookbook/examples.json` for agents. The same content is available in each new documentation edition.
+The [task index](examples/cookbook/index.json) owns category order, stable task IDs, titles and summaries in both languages. The site generates `/cookbook/`, `/zh-Hans/cookbook/`, an HTML and Markdown page for each task, and `/cookbook/examples.json` for agents. The same content is available in each new documentation edition.
 
 - For a standard library example, set `api` to the exact catalog symbol. The task inherits the program, host input, invocation and expected output from the existing fixture. Change those files only at their original location.
 - For a new program, use a lowercase hyphenated task ID, a related API or guide slug in `see`, and optional host settings in `input`. Use underscores in filenames. For example, `word-count` owns `examples/cookbook/word_count.panda` and `word_count.stdout`. HTTP tasks use an exact `.body` fixture. Write expected results independently.
@@ -104,7 +98,7 @@ The full check lints, type-checks and runs each standard library program in a te
 
 A standalone build serves the current preview at the root, `/next/` and `/v/<compiler>/` in English and Simplified Chinese. It emits self-contained HTML, Markdown, search data, browser demos, catalog, examples and agent indexes for each edition. The shared `/versions.json` registry maps compiler versions to paths. An empty default (`null`) means no stable release has been selected.
 
-The compiler's candidate build reconstructs each selected historical edition from a reviewed website commit and verifies its expected file digest. For an offline preview, build two website checkouts separately, then run `node scripts/archives.js /path/to/previous/dist` in the newer one. The importer verifies the tree against `archive-receipt.json`, preserves old file bytes and rejects conflicts. Use only trusted earlier builds. Run this after `npm test`, which replaces `dist/`.
+The compiler's candidate build reconstructs each selected historical edition from a reviewed website commit and verifies its expected file digest. For an offline preview, build two website checkouts separately, then run `node scripts/archives.js /path/to/previous/dist` in the newer one. The importer verifies the tree against `archive-receipt.json` and rejects conflicts. For 0.24.0 and 0.25.0, `release/edition-upgrades.json` pins both the original tree and the published tree with `/zh-Hans/` links and aligned page margins. Other archives are copied unchanged. Use only trusted earlier builds. Run this after `npm test`, which replaces `dist/`.
 
 ## Production
 

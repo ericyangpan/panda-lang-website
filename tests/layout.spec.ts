@@ -3,17 +3,10 @@ import { dirname } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 
 const views = [
-  ['', 1200],
-  ['docs/', 1440],
-  ['std/collections/', 1440],
-  ['cookbook/', 1440],
-  ['cookbook/word-count/', 1440],
-  ['tools/', 1200],
-  ['progress/', 1440],
-  ['about/', 800],
-  ['design/', 1200],
-] as const
-const widths = [1440, 1920, 1201, 1200, 1153, 1152, 1121, 1120, 1025, 1024, 849, 848, 768, 390, 369, 320]
+  '', 'docs/', 'docs/input/', 'std/', 'std/collections/', 'cookbook/',
+  'cookbook/word-count/', 'tools/', 'progress/', 'about/', 'design/',
+]
+const widths = [1440, 1920, 1536, 1366, 1305, 1304, 1280, 1201, 1200, 1153, 1152, 1121, 1120, 1025, 1024, 849, 848, 768, 390, 369, 320]
 
 async function measure(page: Page, width: number) {
   await page.setViewportSize({ width, height: 900 })
@@ -23,7 +16,12 @@ async function measure(page: Page, width: number) {
     const bar = bounds('header .bar')
     const brand = bounds('header .brand')
     const footer = bounds('footer')
-    const content = bounds('.doc-layout, main.wrap, main .wrap')
+    // Home and Design have several independent full-width content sections.
+    const content = [...document.querySelectorAll('.doc-layout, main.wrap, main .wrap')]
+      .map(element => {
+        const rect = element.getBoundingClientRect()
+        return { section: element.id || element.className, left: rect.left, right: rect.right }
+      })
     const nav = bounds('#navigation')
     const menu = bounds('#menu')
     const controls = [...document.querySelectorAll('header .brand, #navigation, .tools > *')]
@@ -39,8 +37,9 @@ async function measure(page: Page, width: number) {
     probe.remove()
     return {
       available: viewport - 2 * gutter,
-      contentWidth: content.width,
-      center: content.left + content.right - viewport,
+      content,
+      edges: { left: bar.left, right: bar.right },
+      center: bar.left + bar.right - viewport,
       overflow: document.documentElement.scrollWidth - viewport,
       collision: controls.some((rect, i) => rect.right > bar.right + 0.5 ||
         (i > 0 && rect.left < controls[i - 1].right - 0.5)),
@@ -56,12 +55,12 @@ async function measure(page: Page, width: number) {
   })
 }
 
-for (const home of ['/', '/zh/']) {
-  test(home + ' keeps the same masthead and footer across page types', async ({ page }, info) => {
+for (const home of ['/', '/zh-Hans/']) {
+  test(home + ' aligns every content section with the shared header and footer', async ({ page }, info) => {
     // Do not make CI depend on the live main-branch report.
     await page.route('**/api/progress', route => route.fulfill({ status: 503 }))
     const frames = new Map<number, Awaited<ReturnType<typeof measure>>['frame']>()
-    for (const [slug, max] of views) {
+    for (const slug of views) {
       const path = home + slug
       const response = await page.goto(path)
       expect(response?.ok(), path).toBe(true)
@@ -75,7 +74,10 @@ for (const home of ['/', '/zh/']) {
         expect(m.menu, label).toBe(width <= 1024)
         expect(m.nav, label).toBe(!m.menu)
         expect(Math.abs(m.center), label).toBeLessThan(1)
-        expect(Math.abs(m.contentWidth - Math.min(m.available, max)), label).toBeLessThan(1)
+        expect(m.content.length, label).toBeGreaterThan(0)
+        for (const { section, left, right } of m.content) {
+          expect({ left, right }, label + ' ' + section).toEqual(m.edges)
+        }
         expect(Math.abs(m.frame.bar[1] - Math.min(m.available, 1200)), label).toBeLessThan(1)
         expect(m.frame.footer.slice(0, 2), label).toEqual(m.frame.bar.slice(0, 2))
         if (!frames.has(width)) frames.set(width, m.frame)
@@ -99,3 +101,32 @@ for (const home of ['/', '/zh/']) {
     }
   })
 }
+
+test('versioned home and docs keep both edges in the viewport', async ({ page, request }) => {
+  const { versions } = await (await request.get('/versions.json')).json()
+  for (const { path } of versions) {
+    for (const slug of ['', 'zh-Hans/', 'docs/', 'zh-Hans/docs/']) {
+      const url = path + slug
+      expect((await page.goto(url))?.status(), url).toBe(200)
+      for (const width of [1440, 1280, 1024, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 })
+        const { edges, sections, overflow } = await page.evaluate(async () => {
+          await document.fonts.ready
+          const bounds = (el: Element) => {
+            const { left, right } = el.getBoundingClientRect()
+            return [left, right]
+          }
+          return {
+            edges: bounds(document.querySelector('header .bar, header .docs-bar')!),
+            sections: [...document.querySelectorAll('.doc-layout, main.wrap, main .wrap, footer.wrap')].map(bounds),
+            overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          }
+        })
+        const label = url + ' at ' + width + 'px'
+        expect(overflow, label).toBeLessThanOrEqual(0)
+        expect(sections.length, label).toBeGreaterThan(0)
+        for (const section of sections) expect(section, label).toEqual(edges)
+      }
+    }
+  }
+})

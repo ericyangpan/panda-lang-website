@@ -1,6 +1,6 @@
 .documentation {
-  --aside: 15.5rem;
-  --space: clamp(2rem, 4vw, 4rem);
+  --aside: 14rem;
+  --space: clamp(1.5rem, 3vw, 2.5rem);
 }
 .crumb,
 .code-head,
@@ -343,7 +343,7 @@ th {
 
 @media (max-width: 72rem) {
   .doc-layout {
-    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-columns: var(--aside) minmax(0, 1fr);
   }
   aside {
     display: none;

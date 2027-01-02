@@ -22,16 +22,16 @@ test('discovery publishes exactly the preview and its canonical HTML routes', (t
     '/docs/',
     '/docs/agents/',
     '/std/',
-    '/zh/',
-    '/zh/docs/',
-    '/zh/std/',
+    '/zh-Hans/',
+    '/zh-Hans/docs/',
+    '/zh-Hans/std/',
   ]
   for (const page of [
     ...pages.toReversed(),
     '/v/0.24.0/docs/',
     '/next/',
     '/docs/text/',
-    '/zh/docs/text/',
+    '/zh-Hans/docs/text/',
   ]) {
     mkdirSync(join(dist, page), { recursive: true })
     writeFileSync(join(dist, page, 'index.html'), '<html></html>')
@@ -40,7 +40,7 @@ test('discovery publishes exactly the preview and its canonical HTML routes', (t
   writeFileSync(join(dist, 'docs/index.md'), '# Docs')
   writeFileSync(
     join(dist, '_redirects'),
-    '/docs/text/ /std/text/ 301\n/zh/docs/text/ /zh/std/text/ 301\n',
+    '/docs/text/ /std/text/ 301\n/zh-Hans/docs/text/ /zh-Hans/std/text/ 301\n',
   )
   writeDiscovery(dist, '0.25.0')
   assert.deepEqual(json(join(dist, 'versions.json')), {

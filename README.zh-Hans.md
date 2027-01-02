@@ -1,5 +1,5 @@
 <h1>
-  <a href="https://dotpanda.dev/zh/">
+  <a href="https://dotpanda.dev/zh-Hans/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/panda-prime/panda/main/docs/brand/panda-dark.svg">
       <img src="https://raw.githubusercontent.com/panda-prime/panda/main/docs/brand/panda.svg" width="244" alt="Panda">
@@ -9,11 +9,11 @@
 
 [English](README.md) · **简体中文**
 
-本仓库包含 **Panda 官网**的源代码。访问官网的[英文版](https://dotpanda.dev/)或[简体中文版](https://dotpanda.dev/zh/)。
+本仓库包含 **Panda 官网**的源代码。访问官网的[英文版](https://dotpanda.dev/)或[简体中文版](https://dotpanda.dev/zh-Hans/)。
 
 官网使用 Astro、TypeScript 和 Tailwind CSS 生成静态 HTML。构建环境为 Node.js 24 和 npm，同时生成中英文 Markdown 和搜索索引。浏览器中的示例通过 WebAssembly 在本地运行。静态资源来自 `dist/` 目录。Inter 和 JetBrains Mono 字体的 SIL 开放字体许可证保存在 `public/assets/` 中。
 
-[开发进展](https://dotpanda.dev/zh/progress/)跟踪编译器的 `main` 分支，各文档版本显示同一份开发数据。Worker 从 `panda-prime/panda` 的公开分支 `progress-data` 读取结果，通过 `/api/progress` 提供给看板。页面可见时每分钟检查一次更新，上游缓存可能造成延迟。报告标明提交和 Linux 工作流，跨平台发布记录另见 `/ecosystem.json`。
+[开发进展](https://dotpanda.dev/zh-Hans/progress/)跟踪编译器的 `main` 分支，各文档版本显示同一份开发数据。Worker 从 `panda-prime/panda` 的公开分支 `progress-data` 读取结果，通过 `/api/progress` 提供给看板。页面可见时每分钟检查一次更新，上游缓存可能造成延迟。报告标明提交和 Linux 工作流，跨平台发布记录另见 `/ecosystem.json`。
 
 1.0 验收矩阵关联核心契约、规范文档与测试筛选词，分别记录 Linux 检查和对应提交的三平台验收。变更行覆盖率统计相对上一版或推送前新增、修改的可测代码行。API 对比采用每版最近通过验证的目录，涵盖接收者、签名、重载和契约变化。检查历史保留最近 30 次已完成的运行。
 
@@ -40,19 +40,13 @@ npm run test:browser
 
 ### 布局与样式
 
-`src/pages/` 中的页面共用 `src/layouts/Site.astro` 布局，以及 `src/components/` 中的导航、搜索和页脚组件。`src/lib/` 中的 TypeScript 模块提供页面数据。`src/styles/site.css` 定义 Tailwind 主题和全站容器 `wrap`。各页使用相同的自适应边距，页头与页脚始终采用标准宽度。
-
-| 内容 | 最大宽度 | 模板类名 |
-| --- | --- | --- |
-| 关于 | 50rem | `wrap max-w-reading` |
-| 首页、开发工具、设计系统 | 75rem | `wrap` |
-| 开发文档、标准库、编程实例、开发进展 | 90rem | `wrap max-w-wide` |
+`src/pages/` 中的页面共用 `src/layouts/Site.astro` 布局，以及 `src/components/` 中的导航、搜索和页脚组件。`src/lib/` 中的 TypeScript 模块提供页面数据。`src/styles/site.css` 定义 Tailwind 主题和全站容器 `wrap`。页头、各内容区和页脚左右对齐，最大宽度统一为 `75rem`。文档两侧的目录包含在这个宽度内。关于页只限制段落行长。
 
 `npm run build` 通过 `scripts/build.js` 渲染 Astro 页面，生成 Markdown 和智能体文档，并打包各个独立版本。浏览器脚本位于 `public/`，从所在版本的目录加载。只有主站提供当前安装包。
 
 ## 编写文档
 
-开发指南位于 `/docs/` 和 `/zh/docs/`，标准库参考位于 `/std/` 和 `/zh/std/`。两者都使用 `scripts/docs.js` 中的页面清单。每篇文章以标题和简介开头。中英文对应的二级标题应使用相同的 `{#stable-id}`。
+开发指南位于 `/docs/` 和 `/zh-Hans/docs/`，标准库参考位于 `/std/` 和 `/zh-Hans/std/`。两者都使用 `scripts/docs.js` 中的页面清单。每篇文章以标题和简介开头。中英文对应的二级标题应使用相同的 `{#stable-id}`。
 
 | 源文件或目录 | 页面内容 |
 | --- | --- |
@@ -71,7 +65,7 @@ npm run test:browser
 
 ## Cookbook 编程实例
 
-[任务目录](examples/cookbook/index.json)维护分类顺序、稳定的任务标识、中英文标题和说明。构建时生成 `/cookbook/`、`/zh/cookbook/`、每个任务的 HTML 和 Markdown，以及供智能体读取的 `/cookbook/examples.json`。各新版本的文档都包含这些内容。
+[任务目录](examples/cookbook/index.json)维护分类顺序、稳定的任务标识、中英文标题和说明。构建时生成 `/cookbook/`、`/zh-Hans/cookbook/`、每个任务的 HTML 和 Markdown，以及供智能体读取的 `/cookbook/examples.json`。各新版本的文档都包含这些内容。
 
 - 复用标准库示例时，只填对应的 `api` 符号。程序、宿主输入、命令和预期结果全部引用原有示例，只在原位置修改。
 - 新任务的标识用小写字母和连字符，`see` 指向相关 API 或指南短名，宿主参数按需填入 `input`。文件名使用下划线。例如 `word-count` 使用 `examples/cookbook/word_count.panda` 和 `word_count.stdout`。HTTP 任务的 `.body` 保存精确响应正文。预期结果由作者独立编写。
@@ -108,7 +102,7 @@ npm run verify:docs
 
 独立构建会在根路径、`/next/` 和 `/v/<compiler>/` 提供当前预览版的英文及简体中文内容。每个版本都有独立的 HTML、Markdown、搜索数据、浏览器演示、API 目录、示例和智能体索引。共享的 `/versions.json` 记录编译器版本与路径的对应关系。默认版本为 `null` 表示尚未指定稳定版。
 
-构建编译器候选版本时，脚本会从经过审查的官网提交重建指定的历史版本，并核对文件摘要。若要离线预览，请分别构建新旧两份官网工作副本，再到新版目录中运行 `node scripts/archives.js /path/to/previous/dist`。导入器根据 `archive-receipt.json` 校验目录树，原样保留历史文件，遇到冲突会拒绝导入。只导入可信的历史构建产物。由于 `npm test` 会替换 `dist/`，请在测试结束后再导入。
+构建编译器候选版本时，脚本会从经过审查的官网提交重建指定的历史版本，并核对文件摘要。若要离线预览，请分别构建新旧两份官网工作副本，再到新版目录中运行 `node scripts/archives.js /path/to/previous/dist`。导入器根据 `archive-receipt.json` 校验目录树，遇到冲突会拒绝导入。`release/edition-upgrades.json` 记录 0.24.0 和 0.25.0 的原始摘要，以及统一 `/zh-Hans/` 链接和页面边距后的发布摘要。其他历史版本保持原样。只导入可信的历史构建产物。由于 `npm test` 会替换 `dist/`，请在测试结束后再导入。
 
 ## 生产部署
 

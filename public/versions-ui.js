@@ -13,12 +13,12 @@ export function versionChoices(index, { pathname, search, hash }) {
     (v) => v.version === index.preview && v.status === 'preview',
   )
   const page = pathname.replace(/^\/(?:next|v\/\d+\.\d+\.\d+)\//, '/')
-  if (!preview || !/^\/(zh\/)?((docs|std|cookbook|design|about|progress|tools)\/([\w-]+\/)*)?$/.test(page)) return []
+  if (!preview || !/^\/(zh-Hans\/)?((docs|std|cookbook|design|about|progress|tools)\/([\w-]+\/)*)?$/.test(page)) return []
   const alias = index.default ? '/v/' + index.default + '/' : '/next/'
   const current =
     pathname === page ? alias : pathname.slice(0, -page.length) + '/'
-  const zh = page.startsWith('/zh/')
-  const home = zh ? '/zh/' : '/'
+  const zh = page.startsWith('/zh-Hans/')
+  const home = zh ? '/zh-Hans/' : '/'
   const local = (en, cn) => (zh ? cn : en)
   const targets = [[page, '']]
   if (page.startsWith(home + 'cookbook/'))

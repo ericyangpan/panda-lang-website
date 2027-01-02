@@ -28,7 +28,7 @@ const ids = new Map(
 )
 function checkLink(href, path = '/') {
   const url = new URL(href, base + path)
-  if (url.href === repositories[1] + '/blob/main/README.zh-CN.md') return
+  if (url.href === repositories[1] + '/blob/main/README.zh-Hans.md') return
   if (repositories.includes(url.href) || releaseLinks.includes(url.href)) return
   assert.equal(url.origin, base)
   for (const edition of ['/next/', '/v/' + compiler + '/']) {
@@ -54,7 +54,7 @@ const inEdition = (path, root) =>
 
 test('the static shell works with the site CSP and exposes the same navigation on every page', () => {
   for (const [path, html] of pages) {
-    const home = path.startsWith('/zh/') ? '/zh/' : '/'
+    const home = path.startsWith('/zh-Hans/') ? '/zh-Hans/' : '/'
     const nav = html.match(/<nav id="navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1]
     assert.ok(nav, path)
     assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [
@@ -71,8 +71,8 @@ test('the static shell works with the site CSP and exposes the same navigation o
 
 test('every page has an accessible icon-only link to its translation', () => {
   for (const [path, html] of pages) {
-    const zh = path.startsWith('/zh/')
-    const target = zh ? path.slice(3) : '/zh' + path
+    const zh = path.startsWith('/zh-Hans/')
+    const target = zh ? path.slice('/zh-Hans'.length) : '/zh-Hans' + path
     const label = zh ? '切换到英文' : 'Switch to Chinese'
     const link = html.match(/<a class="locale" ([^>]+)>(.*?)<\/a>/)
     assert.ok(link, path)
@@ -92,7 +92,7 @@ test('all HTML links, files and anchors resolve', () => {
   }
 })
 test('both home pages link to the public projects and current installation guide', () => {
-  for (const path of ['/', '/zh/']) {
+  for (const path of ['/', '/zh-Hans/']) {
     const html = pages.get(path)
     const faq = html.split('id="faq"')[1].split('</section>')[0]
     for (const href of repositories) assert(faq.includes('href="' + href + '"'))
@@ -118,14 +118,14 @@ test('all editions and machine-readable examples reference the project license',
   assert(read('/llms.txt').includes(licenseUrl))
   for (const [path, html] of pages) {
     assert(html.includes('href="/LICENSE.txt" rel="license"'), path)
-    if (path !== '/' && path !== '/zh/')
+    if (path !== '/' && path !== '/zh-Hans/')
       assert(read(path + 'index.md').includes(licenseUrl), path)
   }
 })
 
 test('every article has matching translations, Markdown and local search entries', () => {
-  for (const locale of ['en', 'zh']) {
-    const root = locale === 'en' ? '/docs/' : '/zh/docs/'
+  for (const locale of ['en', 'zh-Hans']) {
+    const root = locale === 'en' ? '/docs/' : '/zh-Hans/docs/'
     const original = paths.filter((p) => inEdition(p, root))
     const local = original.concat(paths.filter((p) => p.startsWith(root.replace('/docs/', '/cookbook/'))))
     assert.equal(
@@ -136,7 +136,7 @@ test('every article has matching translations, Markdown and local search entries
       const text = read(path + 'index.md')
       assert.ok(text.includes(base + path + ')'), path)
       assert.doesNotMatch(text, /\{\{(api|demo):|\{#[-\w]+\}/)
-      assert.deepEqual(ids.get(path), ids.get(path.replace(/^\/zh\//, '/')))
+      assert.deepEqual(ids.get(path), ids.get(path.replace(/^\/zh-Hans\//, '/')))
       for (const [, href] of text.matchAll(/\]\((https:\/\/[^)]+)\)/g))
         checkLink(href)
     }
@@ -155,7 +155,7 @@ test('every article has matching translations, Markdown and local search entries
   }
 })
 test('code blocks identify the right files in both languages', () => {
-  for (const root of ['/', '/zh/']) {
+  for (const root of ['/', '/zh-Hans/']) {
     for (const [slug, file] of [
       ['docs/diagnostics', 'broken.panda'],
       ['docs/tests', 'src/math/square.panda'],
@@ -179,13 +179,13 @@ test('each catalog symbol and example is published in both languages', () => {
   const catalog = JSON.parse(read('/capabilities.json'))
   const summaries = JSON.parse(readFileSync('docs/symbols.json', 'utf8'))
   const names = catalog.symbols.map((symbol) => symbol.name).sort()
-  for (const root of ['/docs/', '/zh/docs/']) {
+  for (const root of ['/docs/', '/zh-Hans/docs/']) {
     const local = paths.filter((path) => inEdition(path, root))
     const symbols = local.flatMap((path) =>
       [...read(path + 'index.md').matchAll(/^### (.+)$/gm)].map((m) => m[1]),
     )
     assert.deepEqual(symbols.sort(), names)
-    const locale = root === '/docs/' ? 'en' : 'zh'
+    const locale = root === '/docs/' ? 'en' : 'zh-Hans'
     const results = JSON.parse(read(root + 'search.json')).filter((entry) =>
       entry.href.includes('#api-'),
     )
@@ -210,7 +210,7 @@ test('each catalog symbol and example is published in both languages', () => {
 
 test('both editions redirect legacy library pages and Markdown', () => {
   const rules = new Set(read('/_redirects').trim().split('\n'))
-  for (const language of ['/', '/zh/']) {
+  for (const language of ['/', '/zh-Hans/']) {
     for (const slug of ['collections', 'text', 'math', 'json', 'host']) {
       for (const suffix of ['', '/', '/index.md']) {
         const old = language + 'docs/' + slug + suffix
@@ -264,7 +264,7 @@ test('every callable has matching source and output in HTML, Markdown and JSON',
 test('Panda and Bamboo share downloadable marks, colors and versioned design pages', () => {
   const palette = JSON.parse(read('/assets/brand/palette.json'))
   const preview = JSON.parse(read('/versions.json')).versions[0]
-  for (const home of ['/', '/zh/']) {
+  for (const home of ['/', '/zh-Hans/']) {
     const path = home + 'design/'
     const page = pages.get(path)
     assert(preview.pages.includes(path))
@@ -315,7 +315,7 @@ test('only standalone Panda lettering includes the vermilion dot', () => {
       assert(!pair.includes('<circle '), path)
     }
   }
-  for (const home of ['/', '/zh/']) {
+  for (const home of ['/', '/zh-Hans/']) {
     assert.match(pages.get(home), /<h1 [^>]*><svg [^>]*><title>\.Panda<\/title><circle /)
     assert(pages.get(home + 'design/').includes('src="/assets/brand/panda-ink.svg"'))
   }
@@ -326,7 +326,7 @@ test('only standalone Panda lettering includes the vermilion dot', () => {
 })
 
 test('home and About share the same introduction in each language', () => {
-  for (const home of ['/', '/zh/']) {
+  for (const home of ['/', '/zh-Hans/']) {
     const intro = pages.get(home).match(/<meta name="description" content="([^"]+)"/)[1]
     const about = home + 'about/'
     for (const path of [home, about]) assert(pages.get(path).includes(`<p>${intro}</p>`))
@@ -335,7 +335,7 @@ test('home and About share the same introduction in each language', () => {
 })
 
 test('the About heading pairs the first and last letters of Panda with People and Agents', () => {
-  for (const path of ['/about/', '/zh/about/']) {
+  for (const path of ['/about/', '/zh-Hans/about/']) {
     const heading = pages.get(path).match(/<h2 class="name-equation"[^>]*>(.*?)<\/h2>/)[1]
     const text = heading.replace(/<[^>]+>/g, '')
     assert.equal(text, 'Panda = People and Agents')
@@ -348,7 +348,7 @@ test('the About heading pairs the first and last letters of Panda with People an
 
 test('the header links to the source and the footer leads to About and theme settings', () => {
   for (const [path, html] of pages) {
-    const home = path.startsWith('/zh/') ? '/zh/' : '/'
+    const home = path.startsWith('/zh-Hans/') ? '/zh-Hans/' : '/'
     const header = html.split('<header>')[1].split('</header>')[0]
     const footer = html.split('<footer class="wrap">')[1].split('</footer>')[0]
     assert(header.includes('class="github-link" href="' + repositories[0] + '" aria-label="GitHub"'), path)
@@ -360,7 +360,7 @@ test('the header links to the source and the footer leads to About and theme set
 })
 
 test('Mac compatibility notes identify the source build in both languages', () => {
-  for (const locale of ['/', '/zh/']) {
+  for (const locale of ['/', '/zh-Hans/']) {
     const note = locale === '/' ? 'build the preview from source' : '从源码构建预览版'
     for (const path of ['docs/functions', 'std/collections', 'cookbook/merge-events']) {
       for (const suffix of ['html', 'md']) {

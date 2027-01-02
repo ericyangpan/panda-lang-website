@@ -88,9 +88,9 @@ test('both editions publish only registered Panda programs and shell commands', 
     files,
     names.map((s) => s + '.panda'),
   )
-  for (const locale of ['en', 'zh']) {
+  for (const locale of ['en', 'zh-Hans']) {
     const pages = ['docs', 'std'].flatMap((section) => {
-      const root = 'dist/' + (locale === 'en' ? '' : 'zh/') + section
+      const root = 'dist/' + (locale === 'en' ? '' : 'zh-Hans/') + section
       return readdirSync(root, { recursive: true })
         .filter((file) => file.endsWith('index.md'))
         .map((f) => read(root + '/' + f))
@@ -107,7 +107,7 @@ test('both editions publish only registered Panda programs and shell commands', 
     assert.deepEqual(code('sh'), shell, locale + ' CLI examples')
     assert(code('json').includes(read('examples/guides/broken.json').trimEnd()))
     const homepage = read(
-      locale === 'en' ? 'dist/index.html' : 'dist/zh/index.html',
+      locale === 'en' ? 'dist/index.html' : 'dist/zh-Hans/index.html',
     )
     assert(homepage.includes('v' + catalog.compiler))
     assert(!homepage.includes('{{version}}'))

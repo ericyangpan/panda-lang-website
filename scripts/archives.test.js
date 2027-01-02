@@ -35,11 +35,11 @@ function put(file, value) {
 
 function build(dist, version, content = version) {
   const dir = edition(dist, version)
-  const pages = ['/', '/zh/', '/docs/', '/zh/docs/', '/std/', '/zh/std/']
-  if (version === '0.25.0') pages.push('/docs/new/', '/zh/docs/new/')
+  const pages = ['/', '/zh-Hans/', '/docs/', '/zh-Hans/docs/', '/std/', '/zh-Hans/std/']
+  if (version === '0.25.0') pages.push('/docs/new/', '/zh-Hans/docs/new/')
   for (const path of pages) {
     put(join(dir, path, 'index.html'), path + content)
-    if (path !== '/' && path !== '/zh/')
+    if (path !== '/' && path !== '/zh-Hans/')
       put(join(dir, path, 'index.md'), path + content)
   }
   for (const file of [
@@ -49,7 +49,7 @@ function build(dist, version, content = version) {
     'sitemap.xml',
     'assets/font.woff2',
     'docs/search.json',
-    'zh/docs/search.json',
+    'zh-Hans/docs/search.json',
     '404.html',
     'app.js',
   ])
@@ -163,7 +163,7 @@ test('extra, missing, or altered files and metadata are rejected', (t) => {
     altered: (dir) => put(join(dir, 'demos/hello.wasm'), 'different'),
     added: (dir) => put(join(dir, 'secret.txt'), 'private'),
     missing: (dir) => rmSync(join(dir, 'assets/font.woff2')),
-    markdown: (dir) => rmSync(join(dir, 'zh/std/index.md')),
+    markdown: (dir) => rmSync(join(dir, 'zh-Hans/std/index.md')),
     compiler: (dir) =>
       put(join(dir, 'capabilities.json'), '{"compiler":"0.99.0"}'),
     manifest: (_, dist) =>

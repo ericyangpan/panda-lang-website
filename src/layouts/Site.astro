@@ -14,7 +14,7 @@ interface Props {
   installer?: boolean
 }
 const { kind, url, title, description, section, installer } = Astro.props
-const locale = language(url.startsWith('/zh/'))
+const locale = language(url.startsWith('/zh-Hans/'))
 const { home, t, lang } = locale
 const path = url.slice(home.length)
 const article = kind === 'article'
@@ -33,7 +33,7 @@ const sheet = article ? 'docs' : kind
     {!error && <>
       <link rel="canonical" href={origin + url} />
       <link rel="alternate" hreflang="en" href={origin + '/' + path} />
-      <link rel="alternate" hreflang="zh-Hans" href={origin + '/zh/' + path} />
+      <link rel="alternate" hreflang="zh-Hans" href={origin + '/zh-Hans/' + path} />
       {kind !== 'home' && <link rel="alternate" type="text/markdown" href={url + 'index.md'} />}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />

@@ -29,8 +29,8 @@ test('the Cookbook resolves one authoritative fixture per task', () => {
 })
 
 test('both languages publish the same program, shell commands and exact expectation', () => {
-  for (const lang of ['en', 'zh']) {
-    const root = (lang === 'zh' ? '/zh/' : '/') + 'cookbook/'
+  for (const lang of ['en', 'zh-Hans']) {
+    const root = (lang === 'zh-Hans' ? '/zh-Hans/' : '/') + 'cookbook/'
     const index = read(root + 'index.md')
     for (const [id, recipe] of entries) {
       assert(index.includes('[' + recipe.title[lang] + '](' + base + root + id + '/)'), id)
@@ -61,13 +61,13 @@ test('versioned Cookbook data and links match the published edition', () => {
       const path = '/cookbook/' + id + '/'
       assert.deepEqual(data.examples[id], {
         url: base + prefix + path,
-        zhUrl: base + prefix + '/zh' + path,
+        zhUrl: base + prefix + '/zh-Hans' + path,
         ...task,
       })
     }
   }
   const index = JSON.parse(read('/versions.json'))
-  const first = '/zh/cookbook/' + entries[0][0] + '/'
+  const first = '/zh-Hans/cookbook/' + entries[0][0] + '/'
   const choices = versionChoices(index, new URL(first, base))
   assert.equal(choices[0].href, '/next' + first)
 })

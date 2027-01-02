@@ -3,9 +3,9 @@
 const code = (lang, value) => ['```' + lang, value, '```'].join('\n')
 
 export function cookbookPages({ groups, recipes }, zh, docs, compiler) {
-  const language = zh ? 'zh' : 'en'
+  const language = zh ? 'zh-Hans' : 'en'
   const local = (en, cn) => zh ? cn : en
-  const home = zh ? '/zh/' : '/'
+  const home = zh ? '/zh-Hans/' : '/'
   const url = home + 'cookbook/'
   const name = local('Cookbook', '编程实例')
   const count = Object.keys(recipes).length

@@ -40,7 +40,7 @@ export function designPage(base: string, zh: boolean) {
   ].join('\n\n') + '\n'
   const description = local('Panda and Bamboo logos, color palette and typography.', 'Panda 和 Bamboo 的图标、字标、色彩与字体。')
   return {
-    kind: 'design' as const, url: (zh ? '/zh/' : '/') + 'design/',
+    kind: 'design' as const, url: (zh ? '/zh-Hans/' : '/') + 'design/',
     title, description, md, local, motto, family, color, type, notice, pairing, products, assets, colors, palette,
   }
 }

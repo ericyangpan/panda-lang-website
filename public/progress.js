@@ -1,7 +1,7 @@
 import './toggle-theme.js'
 import { inventory, percent, trendDelta, trendSeries } from './progress-metrics.js'
 import { setupNavigation } from './navigation.js'
-import { changesZh } from './progress-zh.js'
+import { changesZh } from './progress-zh-Hans.js'
 
 import { org, repo, t, unique, state, el, link, panel, unavailable, select } from './progress-ui.js'
 import { commitRange } from './progress-analysis.js'

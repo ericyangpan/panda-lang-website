@@ -3,7 +3,7 @@ import { chinese, english, github, tooling, website } from '../../scripts/conten
 export function aboutPage(base: string, zh: boolean) {
   const local = (en: string, cn: string) => zh ? cn : en
   const title = local('About Panda', '关于 Panda')
-  const home = zh ? '/zh/' : '/'
+  const home = zh ? '/zh-Hans/' : '/'
   const description = local(english.intro, chinese.intro)
   const detail = local(
     'Readers can see from a function’s signature what it returns, how it can fail and which capabilities it needs. Agents use that signature to write calls. The compiler checks each call against the signature.',
@@ -22,7 +22,7 @@ export function aboutPage(base: string, zh: boolean) {
     `[MIT](${base}/LICENSE.txt)`,
   ].join('\n\n') + '\n'
   return {
-    kind: 'about' as const, url: (zh ? '/zh/' : '/') + 'about/',
+    kind: 'about' as const, url: (zh ? '/zh-Hans/' : '/') + 'about/',
     title, description, md, detail, links,
   }
 }

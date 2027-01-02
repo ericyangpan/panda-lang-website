@@ -7,6 +7,7 @@ import {
 import { tmpdir } from 'node:os'
 import { join, relative, resolve } from 'node:path'
 import { preserveArchives } from './archives.js'
+import { sourceDigest } from './edition-upgrade.js'
 import { checkBundle } from './bundle.js'
 import { evidence } from './verification.js'
 import { checkCompatibility } from './installer-compatibility.js'
@@ -71,7 +72,7 @@ function addArchive(version, revision, digest, validate) {
       npm(dir, 'ci', '--ignore-scripts', '--prefer-offline', '--no-audit', '--no-fund')
       npm(dir, 'run', 'build')
       const source = join(dir, 'dist')
-      assert.deepEqual(json(join(source, 'archive-receipt.json')).trees, { [version]: digest },
+      assert.deepEqual(json(join(source, 'archive-receipt.json')).trees, { [version]: sourceDigest(version, digest) },
         'Archived documentation changed for ' + version)
       validate?.(source)
       preserveArchives('dist', [source])

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { spawnSync } from 'node:child_process'
 import { checkUpgrade } from './bundle.js'
+import upgrades from '../release/edition-upgrades.json' with { type: 'json' }
 import { deployment, uploadedVersion } from './deploy.js'
 
 const compiler = '0.25.0'
@@ -45,6 +46,21 @@ test('only a complete main revision can supersede the live site', () => {
   for (const change of [{ tasks: 99 }, { editions: {} },
     { editions: { ...next.editions, '0.25.0': 'changed' } }])
     assert.throws(() => checkUpgrade(live, { ...next, ...change }, next.website))
+})
+
+test('archived editions accept only the pinned, one-way publishing change', () => {
+  const record = (version, digest) => ({
+    website: revision, compilerVersion: '0.25.3', tasks: 100, editions: { [version]: digest },
+  })
+  for (const [version, { sourceSha256, publishedSha256 }] of Object.entries(upgrades)) {
+    const old = record(version, sourceSha256)
+    const updated = record(version, publishedSha256)
+    checkUpgrade(old, updated, revision)
+    checkUpgrade(updated, updated, revision)
+    assert.throws(() => checkUpgrade(updated, old, revision), /Archive changed/)
+    assert.throws(() => checkUpgrade(old, record(version, '0'.repeat(64)), revision), /Archive changed/)
+    assert.throws(() => checkUpgrade(record(version, '0'.repeat(64)), updated, revision), /Archive changed/)
+  }
 })
 
 test('only activate a uniquely identified upload to the website Worker', () => {

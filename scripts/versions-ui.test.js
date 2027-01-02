@@ -7,11 +7,11 @@ const read = (path) => readFileSync('dist' + path, 'utf8')
 const url = (path) => new URL(path, 'https://dotpanda.dev')
 const pages = [
   '/',
-  '/zh/',
+  '/zh-Hans/',
   '/docs/',
-  '/zh/docs/',
+  '/zh-Hans/docs/',
   '/std/math/',
-  '/zh/std/math/',
+  '/zh-Hans/std/math/',
 ]
 const preview = {
   version: '2.0.0',
@@ -38,7 +38,7 @@ test('each page has a localized, script-free preview and pinned link', () => {
     /<loc>([^<]+)<\/loc>/g,
   )) {
     const { pathname } = new URL(location)
-    const zh = pathname.startsWith('/zh/')
+    const zh = pathname.startsWith('/zh-Hans/')
     const trigger =
       (zh ? '选择版本' : 'Choose version') +
       ', v' +
@@ -55,7 +55,7 @@ test('each page has a localized, script-free preview and pinned link', () => {
       const links = [...html.matchAll(/data-version-link href="([^"]+)"/g)]
       assert.deepEqual(
         links.map((m) => m[1]),
-        [zh ? '/next/zh/' : '/next/', '/v/' + compiler + pathname],
+        [zh ? '/next/zh-Hans/' : '/next/', '/v/' + compiler + pathname],
       )
     }
   }
@@ -77,7 +77,7 @@ test('version links follow the page, language, query and fragment across edition
       )
       assert.equal(
         choices[0].label,
-        path.startsWith('/zh/') ? '最新预览版' : 'Latest preview',
+        path.startsWith('/zh-Hans/') ? '最新预览版' : 'Latest preview',
       )
     }
   }
@@ -100,9 +100,9 @@ test('version links follow the page, language, query and fragment across edition
 test('a missing page identifies its fallback and drops unrelated query and anchor', () => {
   for (const [page, fallback, note] of [
     ['/std/math/', '/std/', 'Page unavailable. Open the library'],
-    ['/zh/std/math/', '/zh/docs/', '此版本没有本页，查看文档'],
-    ['/zh/docs/', '/zh/', '此版本没有本页，打开首页'],
-    ['/zh/docs/', '/', '此版本没有本页，打开英文首页'],
+    ['/zh-Hans/std/math/', '/zh-Hans/docs/', '此版本没有本页，查看文档'],
+    ['/zh-Hans/docs/', '/zh-Hans/', '此版本没有本页，打开首页'],
+    ['/zh-Hans/docs/', '/', '此版本没有本页，打开英文首页'],
   ]) {
     const old = { ...archive, pages: [fallback, '/'] }
     const options = versionChoices(
@@ -144,9 +144,9 @@ test('an arriving index keeps focus on the same destination or the trigger', () 
   let focused
   const link = (href) => ({ href, focus() { focused = this } })
   const button = link(null)
-  const older = link('/v/1.0.0/zh/docs/?q=panda#examples')
-  const first = link('/next/zh/docs/')
-  const added = link('/v/2.0.0/zh/docs/')
+  const older = link('/v/1.0.0/zh-Hans/docs/?q=panda#examples')
+  const first = link('/next/zh-Hans/docs/')
+  const added = link('/v/2.0.0/zh-Hans/docs/')
   const updated = link(older.href)
   const list = {
     ownerDocument: { activeElement: older },

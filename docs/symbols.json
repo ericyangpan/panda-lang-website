@@ -1,862 +1,862 @@
 {
   "Arguments": {
     "en": "Read the arguments after the host option separator.",
-    "zh": "读取宿主选项分隔符之后的程序参数。"
+    "zh-Hans": "读取宿主选项分隔符之后的程序参数。"
   },
   "Array": {
     "en": "An ordered sequence with independent value semantics.",
-    "zh": "具有独立值语义的有序序列。"
+    "zh-Hans": "具有独立值语义的有序序列。"
   },
   "Array.append!": {
     "en": "Append a copyable value and keep the original available.",
-    "zh": "在末尾添加可复制的值，原值仍可使用。"
+    "zh-Hans": "在末尾添加可复制的值，原值仍可使用。"
   },
   "Array.append_all!": {
     "en": "Append the elements of another array in order.",
-    "zh": "按顺序追加另一个数组的元素。"
+    "zh-Hans": "按顺序追加另一个数组的元素。"
   },
   "Array.clear!": {
     "en": "Remove every element.",
-    "zh": "移除全部元素。"
+    "zh-Hans": "移除全部元素。"
   },
   "Array.contains?": {
     "en": "Check whether any element equals the value.",
-    "zh": "判断是否有元素等于给定值。"
+    "zh-Hans": "判断是否有元素等于给定值。"
   },
   "Array.count": {
     "en": "Count matching elements.",
-    "zh": "统计匹配元素的个数。"
+    "zh-Hans": "统计匹配元素的个数。"
   },
   "Array.ends_with?": {
     "en": "Compare the last elements with the supplied sequence.",
-    "zh": "判断末尾是否与给定序列相同。"
+    "zh-Hans": "判断末尾是否与给定序列相同。"
   },
   "Array.fill!": {
     "en": "Replace all elements without changing the length.",
-    "zh": "替换全部元素，保持长度不变。"
+    "zh-Hans": "替换全部元素，保持长度不变。"
   },
   "Array.first": {
     "en": "Read the first element, or None if empty.",
-    "zh": "读取首项，空数组返回 None。"
+    "zh-Hans": "读取首项，空数组返回 None。"
   },
   "Array.get": {
     "en": "Read a zero-based index. An out-of-range lookup yields None.",
-    "zh": "按从零开始的索引读取，越界返回 None。"
+    "zh-Hans": "按从零开始的索引读取，越界返回 None。"
   },
   "Array.index_of": {
     "en": "Find the first matching index, or None.",
-    "zh": "查找首次匹配的索引，未找到返回 None。"
+    "zh-Hans": "查找首次匹配的索引，未找到返回 None。"
   },
   "Array.insert!": {
     "en": "Insert before an index. The length itself is a valid position.",
-    "zh": "在指定索引前插入，索引等于长度时追加到末尾。"
+    "zh-Hans": "在指定索引前插入，索引等于长度时追加到末尾。"
   },
   "Array.last": {
     "en": "Read the last element, or None if empty.",
-    "zh": "读取末项，空数组返回 None。"
+    "zh-Hans": "读取末项，空数组返回 None。"
   },
   "Array.last_index_of": {
     "en": "Find the last matching index, or None.",
-    "zh": "查找最后一次匹配的索引，未找到返回 None。"
+    "zh-Hans": "查找最后一次匹配的索引，未找到返回 None。"
   },
   "Array.length": {
     "en": "Count elements in constant time.",
-    "zh": "在常数时间内返回元素个数。"
+    "zh-Hans": "在常数时间内返回元素个数。"
   },
   "Array.pop!": {
     "en": "Remove and return the last element if present.",
-    "zh": "移除并返回末项，空数组返回 None。"
+    "zh-Hans": "移除并返回末项，空数组返回 None。"
   },
   "Array.push!": {
     "en": "Move a value to the end. Use take even for a temporary.",
-    "zh": "将值的所有权转移到数组末尾。临时值也要写 take。"
+    "zh-Hans": "将值的所有权转移到数组末尾。临时值也要写 take。"
   },
   "Array.remove!": {
     "en": "Remove the element at an index and return it.",
-    "zh": "移除并返回指定索引的元素。"
+    "zh-Hans": "移除并返回指定索引的元素。"
   },
   "Array.replace!": {
     "en": "Write a new element and return the old one.",
-    "zh": "写入新元素并返回原元素。"
+    "zh-Hans": "写入新元素并返回原元素。"
   },
   "Array.reverse!": {
     "en": "Reverse the array in place.",
-    "zh": "修改数组，使元素逆序排列。"
+    "zh-Hans": "修改数组，使元素逆序排列。"
   },
   "Array.reversed": {
     "en": "Return the elements in reverse order while preserving the input.",
-    "zh": "返回逆序数组，保留输入值。"
+    "zh-Hans": "返回逆序数组，保留输入值。"
   },
   "Array.rotate!": {
     "en": "Rotate the array in place. A positive step moves the first element toward the end.",
-    "zh": "原地轮换数组。正数向左移，移出开头的元素会排到末尾。"
+    "zh-Hans": "原地轮换数组。正数向左移，移出开头的元素会排到末尾。"
   },
   "Array.set!": {
     "en": "Overwrite an existing element after a bounds check.",
-    "zh": "检查边界后覆盖已有元素。"
+    "zh-Hans": "检查边界后覆盖已有元素。"
   },
   "Array.slice": {
     "en": "Copy a half-open range into an independent array. Equal endpoints give an empty array.",
-    "zh": "复制左闭右开区间内的元素，得到独立数组。起止位置相同时返回空数组。"
+    "zh-Hans": "复制左闭右开区间内的元素，得到独立数组。起止位置相同时返回空数组。"
   },
   "Array.starts_with?": {
     "en": "Compare the first elements with the supplied sequence.",
-    "zh": "判断开头是否与给定序列相同。"
+    "zh-Hans": "判断开头是否与给定序列相同。"
   },
   "Array.swap!": {
     "en": "Exchange two elements after checking both indices.",
-    "zh": "检查两个索引后交换元素。"
+    "zh-Hans": "检查两个索引后交换元素。"
   },
   "Array.truncate!": {
     "en": "Keep the specified number of leading elements.",
-    "zh": "只保留开头指定数量的元素。"
+    "zh-Hans": "只保留开头指定数量的元素。"
   },
   "Array.view": {
     "en": "Borrow the entire array or a half-open range.",
-    "zh": "借用整个数组或左闭右开的区间。"
+    "zh-Hans": "借用整个数组或左闭右开的区间。"
   },
   "Bool": {
     "en": "A truth value, either true or false.",
-    "zh": "取值为 true 或 false 的布尔值。"
+    "zh-Hans": "取值为 true 或 false 的布尔值。"
   },
   "Bounds": {
     "en": "A checked index or range is outside its allowed bounds.",
-    "zh": "受检查的索引或区间超出允许范围。"
+    "zh-Hans": "受检查的索引或区间超出允许范围。"
   },
   "Buffer": {
     "en": "Exclusive storage with one owner.",
-    "zh": "由单一所有者持有的独占存储。"
+    "zh-Hans": "由单一所有者持有的独占存储。"
   },
   "Buffer.fill!": {
     "en": "Write a value to every element.",
-    "zh": "向每个元素写入同一个值。"
+    "zh-Hans": "向每个元素写入同一个值。"
   },
   "Buffer.get": {
     "en": "Read a position, returning None outside the buffer.",
-    "zh": "读取指定位置，越界返回 None。"
+    "zh-Hans": "读取指定位置，越界返回 None。"
   },
   "Buffer.length": {
     "en": "Count the elements in the buffer.",
-    "zh": "返回缓冲区内的元素个数。"
+    "zh-Hans": "返回缓冲区内的元素个数。"
   },
   "Buffer.set!": {
     "en": "Write a single checked position.",
-    "zh": "检查位置后写入一个元素。"
+    "zh-Hans": "检查位置后写入一个元素。"
   },
   "Buffer.view": {
     "en": "Borrow the buffer for reading until the last use of the view.",
-    "zh": "只读借用缓冲区，直到最后一次使用视图。"
+    "zh-Hans": "只读借用缓冲区，直到最后一次使用视图。"
   },
   "Clock": {
     "en": "Read the host clock with --allow-clock.",
-    "zh": "通过 --allow-clock 读取宿主时钟。"
+    "zh-Hans": "通过 --allow-clock 读取宿主时钟。"
   },
   "Console": {
     "en": "Read standard input or print a line.",
-    "zh": "读取标准输入或打印一行。"
+    "zh-Hans": "读取标准输入或打印一行。"
   },
   "Decimal": {
     "en": "An exact decimal value with up to 34 significant digits.",
-    "zh": "最多含 34 位有效数字的精确十进制值。"
+    "zh-Hans": "最多含 34 位有效数字的精确十进制值。"
   },
   "DivisionByZero": {
     "en": "The operation requires a nonzero divisor.",
-    "zh": "运算要求除数非零。"
+    "zh-Hans": "运算要求除数非零。"
   },
   "Environment": {
     "en": "Read explicitly granted environment variables.",
-    "zh": "读取显式授权的环境变量。"
+    "zh-Hans": "读取显式授权的环境变量。"
   },
   "FileSystem.Read": {
     "en": "Read granted files or list a granted directory.",
-    "zh": "读取获准的文件或列举获准的目录。"
+    "zh-Hans": "读取获准的文件或列举获准的目录。"
   },
   "FileSystem.Write": {
     "en": "Create a new file at an authorized path.",
-    "zh": "在获准路径创建新文件。"
+    "zh-Hans": "在获准路径创建新文件。"
   },
   "Float": {
     "en": "A binary64 floating-point value.",
-    "zh": "binary64 浮点值。"
+    "zh-Hans": "binary64 浮点值。"
   },
   "HeapAlloc": {
     "en": "A resource operation that a function can forbid.",
-    "zh": "函数可以禁止的堆分配操作。"
+    "zh-Hans": "函数可以禁止的堆分配操作。"
   },
   "Http": {
     "en": "Access the current HTTP request and send its response.",
-    "zh": "访问当前 HTTP 请求并返回响应。"
+    "zh-Hans": "访问当前 HTTP 请求并返回响应。"
   },
   "InexactDivision": {
     "en": "The exact quotient cannot be represented in the chosen type.",
-    "zh": "选定类型无法表示精确的商。"
+    "zh-Hans": "选定类型无法表示精确的商。"
   },
   "InputError": {
     "en": "Reading input failed or its encoding or size was invalid.",
-    "zh": "输入读取失败，或编码、大小不符合要求。"
+    "zh-Hans": "输入读取失败，或编码、大小不符合要求。"
   },
   "Int": {
     "en": "A signed 64-bit integer.",
-    "zh": "64 位有符号整数。"
+    "zh-Hans": "64 位有符号整数。"
   },
   "Map": {
     "en": "Keyed values ordered by first insertion.",
-    "zh": "按键首次插入顺序排列的键值集合。"
+    "zh-Hans": "按键首次插入顺序排列的键值集合。"
   },
   "Map.clear!": {
     "en": "Remove all entries.",
-    "zh": "删除所有键值对。"
+    "zh-Hans": "删除所有键值对。"
   },
   "Map.contains?": {
     "en": "Test membership even if the stored value is None.",
-    "zh": "检查键是否存在，即使存储的值为 None 也能区分。"
+    "zh-Hans": "检查键是否存在，即使存储的值为 None 也能区分。"
   },
   "Map.get": {
     "en": "Retrieve the value for a key, or None for a missing key.",
-    "zh": "读取键对应的值，键缺失时返回 None。"
+    "zh-Hans": "读取键对应的值，键缺失时返回 None。"
   },
   "Map.get_or_insert!": {
     "en": "Return the stored value or insert the supplied one. Both arguments are evaluated.",
-    "zh": "返回已有值或插入给定值。两个实参都会求值。"
+    "zh-Hans": "返回已有值或插入给定值。两个实参都会求值。"
   },
   "Map.key_at": {
     "en": "Read a key by its zero-based insertion position. Updating a value keeps the key in place.",
-    "zh": "按从零开始的插入位置读取键。更新值时，键的位置保持不变。"
+    "zh-Hans": "按从零开始的插入位置读取键。更新值时，键的位置保持不变。"
   },
   "Map.keys": {
     "en": "Take a snapshot of keys in iteration order.",
-    "zh": "按遍历顺序取得键的快照。"
+    "zh-Hans": "按遍历顺序取得键的快照。"
   },
   "Map.length": {
     "en": "Return the number of keys.",
-    "zh": "返回键的数量。"
+    "zh-Hans": "返回键的数量。"
   },
   "Map.merge!": {
     "en": "Replace matching values in place and append new keys in source order.",
-    "zh": "原位替换匹配的值，按来源顺序追加新键。"
+    "zh-Hans": "原位替换匹配的值，按来源顺序追加新键。"
   },
   "Map.remove!": {
     "en": "Delete an entry and return its previous value if present.",
-    "zh": "删除条目，存在时返回此前的值。"
+    "zh-Hans": "删除条目，存在时返回此前的值。"
   },
   "Map.replace!": {
     "en": "Insert or update and return the previous value as an option.",
-    "zh": "插入或更新，用可选值返回原来的内容。"
+    "zh-Hans": "插入或更新，用可选值返回原来的内容。"
   },
   "Map.set!": {
     "en": "Insert or update without moving an existing key.",
-    "zh": "插入或更新，已有键的位置保持不变。"
+    "zh-Hans": "插入或更新，已有键的位置保持不变。"
   },
   "Map.value_at": {
     "en": "Look up the value at an insertion position without building a values array.",
-    "zh": "按插入位置读取值，无需先生成值数组。"
+    "zh-Hans": "按插入位置读取值，无需先生成值数组。"
   },
   "Map.values": {
     "en": "Take a snapshot in the same order as keys.",
-    "zh": "以与键相同的顺序取得值的快照。"
+    "zh-Hans": "以与键相同的顺序取得值的快照。"
   },
   "Native": {
     "en": "Call a native adapter with a matching host grant.",
-    "zh": "调用获宿主授权的原生适配器。"
+    "zh-Hans": "调用获宿主授权的原生适配器。"
   },
   "NativeError": {
     "en": "A native adapter operation failed.",
-    "zh": "原生适配器操作失败。"
+    "zh-Hans": "原生适配器操作失败。"
   },
   "Network": {
     "en": "Request an approved URL or a mock response.",
-    "zh": "请求授权的 URL 或模拟响应。"
+    "zh-Hans": "请求授权的 URL 或模拟响应。"
   },
   "NonFinite": {
     "en": "A numeric operation produced or received a nonfinite value.",
-    "zh": "数值运算产生或收到非有限值。"
+    "zh-Hans": "数值运算产生或收到非有限值。"
   },
   "Option": {
     "en": "Either Some with a payload or None.",
-    "zh": "携带值的 Some 或空值 None。"
+    "zh-Hans": "携带值的 Some 或空值 None。"
   },
   "Option.none?": {
     "en": "Test whether the outer case is None.",
-    "zh": "判断外层分支是否为 None。"
+    "zh-Hans": "判断外层分支是否为 None。"
   },
   "Option.require": {
     "en": "Unwrap Some or fail with the supplied error.",
-    "zh": "取出 Some 的值，遇到 None 时以指定错误失败。"
+    "zh-Hans": "取出 Some 的值，遇到 None 时以指定错误失败。"
   },
   "Option.some?": {
     "en": "Test whether the outer case is Some.",
-    "zh": "判断外层分支是否为 Some。"
+    "zh-Hans": "判断外层分支是否为 Some。"
   },
   "Option.value_or": {
     "en": "Unwrap Some or return a fallback.",
-    "zh": "取出 Some 的值，遇到 None 时返回备用值。"
+    "zh-Hans": "取出 Some 的值，遇到 None 时返回备用值。"
   },
   "Overflow": {
     "en": "A checked result falls outside the representable range.",
-    "zh": "受检查的结果超出可表示范围。"
+    "zh-Hans": "受检查的结果超出可表示范围。"
   },
   "PrecisionLoss": {
     "en": "A conversion would lose precision.",
-    "zh": "转换会损失精度。"
+    "zh-Hans": "转换会损失精度。"
   },
   "Result": {
     "en": "A successful Ok payload or an Err containing a failure.",
-    "zh": "携带成功值的 Ok 或包含失败的 Err。"
+    "zh-Hans": "携带成功值的 Ok 或包含失败的 Err。"
   },
   "Result.err?": {
     "en": "Test whether an operation failed when the error value is unnecessary.",
-    "zh": "在无需读取具体错误时，判断操作是否失败。"
+    "zh-Hans": "在无需读取具体错误时，判断操作是否失败。"
   },
   "Result.ok?": {
     "en": "Check whether the operation succeeded without extracting its value.",
-    "zh": "判断操作是否成功，无需取出成功时的值。"
+    "zh-Hans": "判断操作是否成功，无需取出成功时的值。"
   },
   "String": {
     "en": "Immutable UTF-8 text.",
-    "zh": "不可变 UTF-8 文本。"
+    "zh-Hans": "不可变 UTF-8 文本。"
   },
   "String.Graphemes.count": {
     "en": "Count grapheme clusters.",
-    "zh": "统计字素簇。"
+    "zh-Hans": "统计字素簇。"
   },
   "String.Scalars.count": {
     "en": "Count Unicode scalar values.",
-    "zh": "统计 Unicode 标量值。"
+    "zh-Hans": "统计 Unicode 标量值。"
   },
   "String.bytes": {
     "en": "Borrow the UTF-8 encoding as a byte view.",
-    "zh": "以字节视图借用 UTF-8 编码。"
+    "zh-Hans": "以字节视图借用 UTF-8 编码。"
   },
   "String.contains?": {
     "en": "Test for an exact substring.",
-    "zh": "判断是否包含精确匹配的子串。"
+    "zh-Hans": "判断是否包含精确匹配的子串。"
   },
   "String.graphemes": {
     "en": "Select grapheme clusters for iteration.",
-    "zh": "以字素簇为单位遍历。"
+    "zh-Hans": "以字素簇为单位遍历。"
   },
   "String.scalars": {
     "en": "Select Unicode scalars for iteration.",
-    "zh": "以 Unicode 标量为单位遍历。"
+    "zh-Hans": "以 Unicode 标量为单位遍历。"
   },
   "String.words": {
     "en": "Split on Unicode whitespace, keeping punctuation and case.",
-    "zh": "按 Unicode 空白切分，保留标点和大小写。"
+    "zh-Hans": "按 Unicode 空白切分，保留标点和大小写。"
   },
   "Unit": {
     "en": "Successful completion with no payload.",
-    "zh": "成功完成且不带返回数据。"
+    "zh-Hans": "成功完成且不带返回数据。"
   },
   "View": {
     "en": "Read-only access to borrowed storage.",
-    "zh": "只读访问借来的存储。"
+    "zh-Hans": "只读访问借来的存储。"
   },
   "View.get": {
     "en": "Read an element relative to the view’s start.",
-    "zh": "以视图起点为基准读取元素。"
+    "zh-Hans": "以视图起点为基准读取元素。"
   },
   "View.length": {
     "en": "Count the visible elements.",
-    "zh": "返回视图内的元素个数。"
+    "zh-Hans": "返回视图内的元素个数。"
   },
   "View.view": {
     "en": "Borrow all or part of an existing view.",
-    "zh": "借用已有视图的全部或一部分。"
+    "zh-Hans": "借用已有视图的全部或一部分。"
   },
   "print": {
     "en": "Print the value followed by a newline.",
-    "zh": "打印值并换行。"
+    "zh-Hans": "打印值并换行。"
   },
   "read_stdin": {
     "en": "Read the remaining standard input as UTF-8 text.",
-    "zh": "把剩余标准输入读取为 UTF-8 文本。"
+    "zh-Hans": "把剩余标准输入读取为 UTF-8 文本。"
   },
   "std.collections.Ordered": {
     "en": "An ordering contract for sortable elements.",
-    "zh": "可排序元素的顺序契约。"
+    "zh-Hans": "可排序元素的顺序契约。"
   },
   "std.collections.difference": {
     "en": "Keep distinct items from the left that are absent on the right.",
-    "zh": "保留只在左侧出现的元素并去重。"
+    "zh-Hans": "保留只在左侧出现的元素并去重。"
   },
   "std.collections.disjoint?": {
     "en": "Check that the arrays have no common items.",
-    "zh": "判断两个数组是否没有共同元素。"
+    "zh-Hans": "判断两个数组是否没有共同元素。"
   },
   "std.collections.duplicates": {
     "en": "Return each repeated key once, ordered by its first appearance.",
-    "zh": "按首次出现的顺序返回重复的键，每个键只返回一次。"
+    "zh-Hans": "按首次出现的顺序返回重复的键，每个键只返回一次。"
   },
   "std.collections.frequencies": {
     "en": "Count occurrences of each distinct item.",
-    "zh": "统计每种元素出现的次数。"
+    "zh-Hans": "统计每种元素出现的次数。"
   },
   "std.collections.intersection": {
     "en": "Keep shared items once, in left-hand order.",
-    "zh": "按左侧顺序保留共有元素并去重。"
+    "zh-Hans": "按左侧顺序保留共有元素并去重。"
   },
   "std.collections.lower_bound": {
     "en": "Find the first possible insertion index before equal items in a sorted array.",
-    "zh": "在已排序数组中查找插入位置。存在相等元素时，返回第一个相等元素的索引。"
+    "zh-Hans": "在已排序数组中查找插入位置。存在相等元素时，返回第一个相等元素的索引。"
   },
   "std.collections.max_index": {
     "en": "Return the first index of the greatest item, or None for an empty array.",
-    "zh": "返回最大元素首次出现的索引。空数组返回 None。"
+    "zh-Hans": "返回最大元素首次出现的索引。空数组返回 None。"
   },
   "std.collections.merge_sorted": {
     "en": "Merge two sorted arrays in order. Keep all ties, taking items from the left array first.",
-    "zh": "合并两个有序数组。并列项全部保留，左侧数组的排在前面。"
+    "zh-Hans": "合并两个有序数组。并列项全部保留，左侧数组的排在前面。"
   },
   "std.collections.min_index": {
     "en": "Return the first index of the least item, or None for an empty array.",
-    "zh": "返回最小元素首次出现的索引。空数组返回 None。"
+    "zh-Hans": "返回最小元素首次出现的索引。空数组返回 None。"
   },
   "std.collections.sorted": {
     "en": "Return an ordered copy.",
-    "zh": "返回排序后的副本。"
+    "zh-Hans": "返回排序后的副本。"
   },
   "std.collections.sorted?": {
     "en": "Check that the input is already ordered.",
-    "zh": "判断输入是否已经有序。"
+    "zh-Hans": "判断输入是否已经有序。"
   },
   "std.collections.subset?": {
     "en": "Check that every left-hand item occurs on the right.",
-    "zh": "判断左侧每个元素是否都在右侧出现。"
+    "zh-Hans": "判断左侧每个元素是否都在右侧出现。"
   },
   "std.collections.symmetric_difference": {
     "en": "Keep distinct items that occur on only one side.",
-    "zh": "保留只在一侧出现的元素并去重。"
+    "zh-Hans": "保留只在一侧出现的元素并去重。"
   },
   "std.collections.union": {
     "en": "Combine both inputs in first occurrence order.",
-    "zh": "合并两个输入并按首次出现的顺序去重。"
+    "zh-Hans": "合并两个输入并按首次出现的顺序去重。"
   },
   "std.collections.unique": {
     "en": "Keep only the first occurrence of each item.",
-    "zh": "每个元素只保留第一次出现的位置。"
+    "zh-Hans": "每个元素只保留第一次出现的位置。"
   },
   "std.collections.unique?": {
     "en": "Check whether all keys are distinct. An empty array also passes.",
-    "zh": "检查数组中是否没有重复的键。空数组也返回 true。"
+    "zh-Hans": "检查数组中是否没有重复的键。空数组也返回 true。"
   },
   "std.collections.upper_bound": {
     "en": "Find the insertion index after all equal items in a sorted array.",
-    "zh": "在已排序数组中查找插入位置。存在相等元素时，返回最后一个相等元素之后的索引。"
+    "zh-Hans": "在已排序数组中查找插入位置。存在相等元素时，返回最后一个相等元素之后的索引。"
   },
   "std.env.EnvError": {
     "en": "An environment lookup failed or lacked a grant.",
-    "zh": "查询环境变量失败或缺少授权。"
+    "zh-Hans": "查询环境变量失败或缺少授权。"
   },
   "std.env.args": {
     "en": "Read arguments passed after the separator.",
-    "zh": "读取分隔符之后的实参。"
+    "zh-Hans": "读取分隔符之后的实参。"
   },
   "std.env.value": {
     "en": "Read a named variable granted with --allow-env.",
-    "zh": "读取由 --allow-env 授权的指定变量。"
+    "zh-Hans": "读取由 --allow-env 授权的指定变量。"
   },
   "std.fs.FileError": {
     "en": "File access was denied or the operation failed.",
-    "zh": "文件访问未获授权或操作失败。"
+    "zh-Hans": "文件访问未获授权或操作失败。"
   },
   "std.fs.create": {
     "en": "Write bytes to a new file, preserving existing targets.",
-    "zh": "将字节写入新文件，保留已有目标。"
+    "zh-Hans": "将字节写入新文件，保留已有目标。"
   },
   "std.fs.list": {
     "en": "List direct children in UTF-8 byte order.",
-    "zh": "按 UTF-8 字节顺序列出直接子项。"
+    "zh-Hans": "按 UTF-8 字节顺序列出直接子项。"
   },
   "std.fs.read": {
     "en": "Read an authorized file as UTF-8 text.",
-    "zh": "将授权文件读取为 UTF-8 文本。"
+    "zh-Hans": "将授权文件读取为 UTF-8 文本。"
   },
   "std.fs.read_bytes": {
     "en": "Read the exact bytes of an authorized file, including zero bytes and invalid UTF-8.",
-    "zh": "读取授权文件的原始字节，保留零字节和无效的 UTF-8 序列。"
+    "zh-Hans": "读取授权文件的原始字节，保留零字节和无效的 UTF-8 序列。"
   },
   "std.fs.size": {
     "en": "Read a file’s size in bytes.",
-    "zh": "读取文件字节数。"
+    "zh-Hans": "读取文件字节数。"
   },
   "std.http.HttpError": {
     "en": "A request or response operation failed.",
-    "zh": "请求或响应操作失败。"
+    "zh-Hans": "请求或响应操作失败。"
   },
   "std.http.body": {
     "en": "Read the current request body.",
-    "zh": "读取当前请求体。"
+    "zh-Hans": "读取当前请求体。"
   },
   "std.http.method": {
     "en": "Read the current request method.",
-    "zh": "读取当前请求方法。"
+    "zh-Hans": "读取当前请求方法。"
   },
   "std.http.respond": {
     "en": "Send a status, body and content type to the client.",
-    "zh": "向客户端发送状态码、响应体和内容类型。"
+    "zh-Hans": "向客户端发送状态码、响应体和内容类型。"
   },
   "std.http.target": {
     "en": "Read the request target.",
-    "zh": "读取请求目标。"
+    "zh-Hans": "读取请求目标。"
   },
   "std.io.read_line": {
     "en": "Read one line without its LF or CRLF terminator. EOF gives None.",
-    "zh": "读取一行并去除 LF 或 CRLF 结尾。输入结束时返回 None。"
+    "zh-Hans": "读取一行并去除 LF 或 CRLF 结尾。输入结束时返回 None。"
   },
   "std.json.Decodable": {
     "en": "Type-level implementation for constructing a value from JSON.",
-    "zh": "从 JSON 构造值的类型级实现。"
+    "zh-Hans": "从 JSON 构造值的类型级实现。"
   },
   "std.json.DecodeError": {
     "en": "JSON is invalid or does not fit the requested type.",
-    "zh": "JSON 无效或与目标类型不符。"
+    "zh-Hans": "JSON 无效或与目标类型不符。"
   },
   "std.json.DecodeError.path": {
     "en": "Return the path of the value that failed validation or decoding. The root is $.",
-    "zh": "返回校验或解码失败的值所在的路径。$ 表示根节点。"
+    "zh-Hans": "返回校验或解码失败的值所在的路径。$ 表示根节点。"
   },
   "std.json.Encodable": {
     "en": "Instance implementation for writing a value as JSON.",
-    "zh": "把值写为 JSON 的实例实现。"
+    "zh-Hans": "把值写为 JSON 的实例实现。"
   },
   "std.json.EncodeError": {
     "en": "A value could not be encoded as JSON.",
-    "zh": "值无法编码为 JSON。"
+    "zh-Hans": "值无法编码为 JSON。"
   },
   "std.json.EncodeError.path": {
     "en": "Return the path of the value that failed encoding, including any enclosing fields and array indices.",
-    "zh": "返回编码失败的值所在的路径，包括外层字段名和数组索引。"
+    "zh-Hans": "返回编码失败的值所在的路径，包括外层字段名和数组索引。"
   },
   "std.json.decode": {
     "en": "Parse one JSON value into the requested type.",
-    "zh": "将一个 JSON 值解析为指定类型。"
+    "zh-Hans": "将一个 JSON 值解析为指定类型。"
   },
   "std.json.encode": {
     "en": "Produce JSON text from an encodable value.",
-    "zh": "将可编码的值转换为 JSON 文本。"
+    "zh-Hans": "将可编码的值转换为 JSON 文本。"
   },
   "std.json.validate": {
     "en": "Check one JSON document without choosing a target type. A valid document returns Unit.",
-    "zh": "检查一份 JSON 文档，无需指定目标类型。文档有效时返回 Unit。"
+    "zh-Hans": "检查一份 JSON 文档，无需指定目标类型。文档有效时返回 Unit。"
   },
   "std.math.abs": {
     "en": "Compute the magnitude. Int.min causes overflow.",
-    "zh": "取绝对值，Int.min 会溢出。"
+    "zh-Hans": "取绝对值，Int.min 会溢出。"
   },
   "std.math.ceil_div": {
     "en": "Round a signed quotient toward positive infinity, counting a partial page as a full page.",
-    "zh": "将有符号整数的商向上取整。计算页数时，未满一页也算一页。"
+    "zh-Hans": "将有符号整数的商向上取整。计算页数时，未满一页也算一页。"
   },
   "std.math.clamp": {
     "en": "Limit a value to an inclusive interval. Reversed bounds fail with Bounds.",
-    "zh": "将数值限制在闭区间内。下界大于上界时以 Bounds 失败。"
+    "zh-Hans": "将数值限制在闭区间内。下界大于上界时以 Bounds 失败。"
   },
   "std.math.even?": {
     "en": "Test divisibility by two.",
-    "zh": "判断能否被二整除。"
+    "zh-Hans": "判断能否被二整除。"
   },
   "std.math.gcd": {
     "en": "Compute the nonnegative greatest common divisor.",
-    "zh": "计算非负最大公约数。"
+    "zh-Hans": "计算非负最大公约数。"
   },
   "std.math.lcm": {
     "en": "Compute the nonnegative least common multiple.",
-    "zh": "计算非负最小公倍数。"
+    "zh-Hans": "计算非负最小公倍数。"
   },
   "std.math.max": {
     "en": "Return the greater of two integers.",
-    "zh": "返回两个整数中的较大值。"
+    "zh-Hans": "返回两个整数中的较大值。"
   },
   "std.math.maximum": {
     "en": "Find the largest element, or None for an empty array.",
-    "zh": "查找最大元素，空数组返回 None。"
+    "zh-Hans": "查找最大元素，空数组返回 None。"
   },
   "std.math.midpoint": {
     "en": "Average two integers without overflow, rounding toward negative infinity.",
-    "zh": "计算两个整数的平均值，向下取整。即使两个数之和超出 Int 范围也不会溢出。"
+    "zh-Hans": "计算两个整数的平均值，向下取整。即使两个数之和超出 Int 范围也不会溢出。"
   },
   "std.math.min": {
     "en": "Return the lesser of two integers.",
-    "zh": "返回两个整数中的较小值。"
+    "zh-Hans": "返回两个整数中的较小值。"
   },
   "std.math.minimum": {
     "en": "Find the smallest element, or None for an empty array.",
-    "zh": "查找最小元素，空数组返回 None。"
+    "zh-Hans": "查找最小元素，空数组返回 None。"
   },
   "std.math.odd?": {
     "en": "Test whether the integer is odd.",
-    "zh": "判断整数是否为奇数。"
+    "zh-Hans": "判断整数是否为奇数。"
   },
   "std.math.pow": {
     "en": "Compute an exact integer power. Exponent zero gives one.",
-    "zh": "计算精确整数次幂，指数为零时返回一。"
+    "zh-Hans": "计算精确整数次幂，指数为零时返回一。"
   },
   "std.math.product": {
     "en": "Multiply in order, starting at one.",
-    "zh": "从一开始按顺序相乘。"
+    "zh-Hans": "从一开始按顺序相乘。"
   },
   "std.math.round_div_even": {
     "en": "Round a signed quotient to the nearest integer, choosing the even integer on a tie.",
-    "zh": "把有符号整数的商舍入到最近的整数，恰好居中时取偶数。"
+    "zh-Hans": "把有符号整数的商舍入到最近的整数，恰好居中时取偶数。"
   },
   "std.math.sign": {
     "en": "Return −1, 0 or 1 according to the sign.",
-    "zh": "按正负和零返回 −1、0 或 1。"
+    "zh-Hans": "按正负和零返回 −1、0 或 1。"
   },
   "std.math.sqrt": {
     "en": "Compute the binary64 square root.",
-    "zh": "计算 binary64 平方根。"
+    "zh-Hans": "计算 binary64 平方根。"
   },
   "std.math.sum": {
     "en": "Add in order, starting at zero.",
-    "zh": "从零开始按顺序求和。"
+    "zh-Hans": "从零开始按顺序求和。"
   },
   "std.net.NetworkError": {
     "en": "An outbound request failed or lacked permission.",
-    "zh": "外发请求失败或未获授权。"
+    "zh-Hans": "外发请求失败或未获授权。"
   },
   "std.net.request": {
     "en": "Fetch a granted URL or read the host’s mock response.",
-    "zh": "请求获准的 URL 或读取宿主的模拟响应。"
+    "zh-Hans": "请求获准的 URL 或读取宿主的模拟响应。"
   },
   "std.path.PathError": {
     "en": "A path operation failed.",
-    "zh": "路径操作失败。"
+    "zh-Hans": "路径操作失败。"
   },
   "std.path.absolute?": {
     "en": "Check for a leading separator or a drive letter followed by a colon and a separator. This only checks the prefix.",
-    "zh": "判断路径是否以分隔符或盘符、冒号和分隔符开头。只检查前缀。"
+    "zh-Hans": "判断路径是否以分隔符或盘符、冒号和分隔符开头。只检查前缀。"
   },
   "std.path.extension": {
     "en": "Return the part after the last extension separator.",
-    "zh": "返回末尾扩展名分隔符之后的部分。"
+    "zh-Hans": "返回末尾扩展名分隔符之后的部分。"
   },
   "std.path.join": {
     "en": "Append a nonempty relative child path.",
-    "zh": "追加非空的相对子路径。"
+    "zh-Hans": "追加非空的相对子路径。"
   },
   "std.path.name": {
     "en": "Read the last path component.",
-    "zh": "读取最后一个路径分量。"
+    "zh-Hans": "读取最后一个路径分量。"
   },
   "std.path.normalize": {
     "en": "Use forward slashes, remove redundant separators and resolve dot components without consulting the filesystem.",
-    "zh": "统一使用正斜杠，合并多余的分隔符并化简点路径分量。整个过程不访问文件系统。"
+    "zh-Hans": "统一使用正斜杠，合并多余的分隔符并化简点路径分量。整个过程不访问文件系统。"
   },
   "std.path.parent": {
     "en": "Read the parent prefix.",
-    "zh": "读取父级前缀。"
+    "zh-Hans": "读取父级前缀。"
   },
   "std.path.stem": {
     "en": "Remove the final extension from the file name.",
-    "zh": "从文件名中移除最后一个扩展名。"
+    "zh-Hans": "从文件名中移除最后一个扩展名。"
   },
   "std.path.with_extension": {
     "en": "Replace or append an extension. An empty one removes it.",
-    "zh": "替换或追加扩展名，空扩展名表示删除。"
+    "zh-Hans": "替换或追加扩展名，空扩展名表示删除。"
   },
   "std.path.with_name": {
     "en": "Replace the full file name, including its extension, and keep the directory.",
-    "zh": "保留目录，替换包括扩展名在内的整个文件名。"
+    "zh-Hans": "保留目录，替换包括扩展名在内的整个文件名。"
   },
   "std.path.with_stem": {
     "en": "Change the stem while retaining the directory and the final extension.",
-    "zh": "替换文件主名，保留目录和最后一个扩展名。"
+    "zh-Hans": "替换文件主名，保留目录和最后一个扩展名。"
   },
   "std.text.TextError": {
     "en": "A text operation received an invalid argument or exceeded a limit.",
-    "zh": "文本操作的参数无效或超出限制。"
+    "zh-Hans": "文本操作的参数无效或超出限制。"
   },
   "std.text.ascii?": {
     "en": "Check that every character is ASCII.",
-    "zh": "检查所有字符是否都是 ASCII。"
+    "zh-Hans": "检查所有字符是否都是 ASCII。"
   },
   "std.text.ascii_alphanumeric?": {
     "en": "Test for a nonempty combination of ASCII letters or digits.",
-    "zh": "检查字符串是否非空且仅含 ASCII 字母或数字。"
+    "zh-Hans": "检查字符串是否非空且仅含 ASCII 字母或数字。"
   },
   "std.text.ascii_digits?": {
     "en": "Test for one or more ASCII digits. A sign is not a digit.",
-    "zh": "检查字符串是否由一个或多个 ASCII 数字组成。带正负号时返回 false。"
+    "zh-Hans": "检查字符串是否由一个或多个 ASCII 数字组成。带正负号时返回 false。"
   },
   "std.text.ascii_letters?": {
     "en": "Test for a nonempty string of ASCII letters in either case.",
-    "zh": "检查字符串是否非空且只含 ASCII 大写或小写字母。"
+    "zh-Hans": "检查字符串是否非空且只含 ASCII 大写或小写字母。"
   },
   "std.text.blank?": {
     "en": "Check for empty or whitespace-only text.",
-    "zh": "检查文本是否为空或只含空白。"
+    "zh-Hans": "检查文本是否为空或只含空白。"
   },
   "std.text.compare": {
     "en": "Compare UTF-8 bytes, returning −1, 0 or 1.",
-    "zh": "按 UTF-8 字节比较，返回 −1、0 或 1。"
+    "zh-Hans": "按 UTF-8 字节比较，返回 −1、0 或 1。"
   },
   "std.text.concat": {
     "en": "Join two strings without a separator.",
-    "zh": "直接拼接两个字符串。"
+    "zh-Hans": "直接拼接两个字符串。"
   },
   "std.text.count": {
     "en": "Count non-overlapping matches of a nonempty literal.",
-    "zh": "统计非空字面串的不重叠匹配次数。"
+    "zh-Hans": "统计非空字面串的不重叠匹配次数。"
   },
   "std.text.ends_with?": {
     "en": "Match a literal suffix.",
-    "zh": "匹配字面后缀。"
+    "zh-Hans": "匹配字面后缀。"
   },
   "std.text.from_decimal": {
     "en": "Format a decimal without a newline.",
-    "zh": "将十进制数格式化为不带换行的文本。"
+    "zh-Hans": "将十进制数格式化为不带换行的文本。"
   },
   "std.text.from_float": {
     "en": "Format a floating-point value without a newline.",
-    "zh": "将浮点数格式化为不带换行的文本。"
+    "zh-Hans": "将浮点数格式化为不带换行的文本。"
   },
   "std.text.from_int": {
     "en": "Format an integer without a newline.",
-    "zh": "将整数格式化为不带换行的文本。"
+    "zh-Hans": "将整数格式化为不带换行的文本。"
   },
   "std.text.from_int_radix": {
     "en": "Format an integer in base 2 through 36 using lowercase digits and no prefix.",
-    "zh": "将整数转换为 2 至 36 进制文本。字母使用小写，结果不含进制前缀。"
+    "zh-Hans": "将整数转换为 2 至 36 进制文本。字母使用小写，结果不含进制前缀。"
   },
   "std.text.from_utf8": {
     "en": "Validate a byte view and copy it into a string.",
-    "zh": "校验字节视图并复制为字符串。"
+    "zh-Hans": "校验字节视图并复制为字符串。"
   },
   "std.text.join": {
     "en": "Insert the separator between adjacent strings.",
-    "zh": "在相邻字符串之间插入分隔符。"
+    "zh-Hans": "在相邻字符串之间插入分隔符。"
   },
   "std.text.lines": {
     "en": "Split LF or CRLF lines without an extra line at the end.",
-    "zh": "按 LF 或 CRLF 拆行，末尾换行不会多产生一行。"
+    "zh-Hans": "按 LF 或 CRLF 拆行，末尾换行不会多产生一行。"
   },
   "std.text.lower_ascii": {
     "en": "Convert ASCII letters to lowercase.",
-    "zh": "把 ASCII 字母转为小写。"
+    "zh-Hans": "把 ASCII 字母转为小写。"
   },
   "std.text.parse_decimal": {
     "en": "Parse an exact Decimal. Overflow and loss of precision both fail.",
-    "zh": "精确解析 Decimal。数值溢出或精度损失都会导致解析失败。"
+    "zh-Hans": "精确解析 Decimal。数值溢出或精度损失都会导致解析失败。"
   },
   "std.text.parse_float": {
     "en": "Parse a finite binary64 Float. Round to the nearest value, breaking ties toward even.",
-    "zh": "解析为有限的双精度浮点数。舍入到最近值，恰好居中时取尾数为偶数的值。"
+    "zh-Hans": "解析为有限的双精度浮点数。舍入到最近值，恰好居中时取尾数为偶数的值。"
   },
   "std.text.parse_int": {
     "en": "Read decimal digits with an optional sign and no spaces.",
-    "zh": "解析可带正负号、无空格的十进制数字。"
+    "zh-Hans": "解析可带正负号、无空格的十进制数字。"
   },
   "std.text.parse_int_radix": {
     "en": "Read a signed integer in base 2 through 36. Letter digits are case-insensitive.",
-    "zh": "按 2 至 36 进制解析整数，允许正负号，字母数字位不区分大小写。"
+    "zh-Hans": "按 2 至 36 进制解析整数，允许正负号，字母数字位不区分大小写。"
   },
   "std.text.remove_prefix": {
     "en": "Remove one exact leading match.",
-    "zh": "移除一次精确匹配的前缀。"
+    "zh-Hans": "移除一次精确匹配的前缀。"
   },
   "std.text.remove_suffix": {
     "en": "Remove one exact trailing match.",
-    "zh": "移除一次精确匹配的后缀。"
+    "zh-Hans": "移除一次精确匹配的后缀。"
   },
   "std.text.repeat": {
     "en": "Repeat the string a nonnegative number of times.",
-    "zh": "按非负次数重复字符串。"
+    "zh-Hans": "按非负次数重复字符串。"
   },
   "std.text.replace": {
     "en": "Replace non-overlapping literal matches.",
-    "zh": "替换不重叠的字面匹配。"
+    "zh-Hans": "替换不重叠的字面匹配。"
   },
   "std.text.replace_first": {
     "en": "Replace just the leftmost literal match, even if another match overlaps it.",
-    "zh": "只替换最左侧的字面匹配，即使它与其他匹配重叠。"
+    "zh-Hans": "只替换最左侧的字面匹配，即使它与其他匹配重叠。"
   },
   "std.text.replace_last": {
     "en": "Replace just the rightmost literal match, including overlapping matches.",
-    "zh": "只替换最右侧的字面匹配，查找时计入重叠的匹配。"
+    "zh-Hans": "只替换最右侧的字面匹配，查找时计入重叠的匹配。"
   },
   "std.text.split": {
     "en": "Split on a nonempty literal and keep empty pieces.",
-    "zh": "按非空字面串切分并保留空片段。"
+    "zh-Hans": "按非空字面串切分并保留空片段。"
   },
   "std.text.starts_with?": {
     "en": "Match a literal prefix.",
-    "zh": "匹配字面前缀。"
+    "zh-Hans": "匹配字面前缀。"
   },
   "std.text.trim": {
     "en": "Remove Unicode whitespace at both ends.",
-    "zh": "移除两端的 Unicode 空白。"
+    "zh-Hans": "移除两端的 Unicode 空白。"
   },
   "std.text.trim_end": {
     "en": "Remove trailing Unicode whitespace.",
-    "zh": "移除末尾的 Unicode 空白。"
+    "zh-Hans": "移除末尾的 Unicode 空白。"
   },
   "std.text.trim_start": {
     "en": "Remove leading Unicode whitespace.",
-    "zh": "移除开头的 Unicode 空白。"
+    "zh-Hans": "移除开头的 Unicode 空白。"
   },
   "std.text.upper_ascii": {
     "en": "Convert ASCII letters to uppercase.",
-    "zh": "把 ASCII 字母转为大写。"
+    "zh-Hans": "把 ASCII 字母转为大写。"
   },
   "std.time.ClockError": {
     "en": "The clock is unavailable or the timestamp is invalid.",
-    "zh": "时钟不可用或时间戳无效。"
+    "zh-Hans": "时钟不可用或时间戳无效。"
   },
   "std.time.add_days": {
     "en": "Shift a Unix millisecond timestamp by a signed number of UTC days, keeping the time of day.",
-    "zh": "将 Unix 毫秒时间戳向前或向后移动指定的 UTC 天数，保留当天的时刻。"
+    "zh-Hans": "将 Unix 毫秒时间戳向前或向后移动指定的 UTC 天数，保留当天的时刻。"
   },
   "std.time.day": {
     "en": "Read the day of the month in UTC, from 1 to 31.",
-    "zh": "读取 UTC 日期是当月的第几天，范围为 1 到 31。"
+    "zh-Hans": "读取 UTC 日期是当月的第几天，范围为 1 到 31。"
   },
   "std.time.days_in_month": {
     "en": "Count the days in a Gregorian month. Months outside 1 through 12 fail with Bounds.",
-    "zh": "返回公历中指定年月的天数。月份超出 1 到 12 的范围会引发 Bounds。"
+    "zh-Hans": "返回公历中指定年月的天数。月份超出 1 到 12 的范围会引发 Bounds。"
   },
   "std.time.from_date": {
     "en": "Convert a UTC date and milliseconds since midnight to Unix milliseconds. Invalid dates and offsets fail with Bounds.",
-    "zh": "将 UTC 日期和从当天零点起算的毫秒数转换为 Unix 毫秒时间戳。日期或偏移量无效会引发 Bounds。"
+    "zh-Hans": "将 UTC 日期和从当天零点起算的毫秒数转换为 Unix 毫秒时间戳。日期或偏移量无效会引发 Bounds。"
   },
   "std.time.from_unix_days": {
     "en": "Convert a UTC day number and milliseconds since midnight to Unix milliseconds. Day zero is 1970-01-01.",
-    "zh": "将 UTC 天数和从当天零点起算的毫秒数转换为 Unix 毫秒时间戳。第 0 天是 1970 年 1 月 1 日。"
+    "zh-Hans": "将 UTC 天数和从当天零点起算的毫秒数转换为 Unix 毫秒时间戳。第 0 天是 1970 年 1 月 1 日。"
   },
   "std.time.leap_year?": {
     "en": "Check whether a Gregorian year includes February 29.",
-    "zh": "判断指定公历年份是否有 2 月 29 日。"
+    "zh-Hans": "判断指定公历年份是否有 2 月 29 日。"
   },
   "std.time.millis_of_day": {
     "en": "Read the milliseconds since midnight UTC, from 0 through 86,399,999.",
-    "zh": "读取从当天 UTC 零点起算的毫秒数，范围为 0 到 86,399,999。"
+    "zh-Hans": "读取从当天 UTC 零点起算的毫秒数，范围为 0 到 86,399,999。"
   },
   "std.time.month": {
     "en": "Read the month in UTC, from 1 for January through 12 for December.",
-    "zh": "读取 UTC 月份，从 1 月到 12 月。"
+    "zh-Hans": "读取 UTC 月份，从 1 月到 12 月。"
   },
   "std.time.parse_utc": {
     "en": "Parse a UTC timestamp in the exact format emitted by utc.",
-    "zh": "按 utc 输出的精确格式解析 UTC 时间戳。"
+    "zh-Hans": "按 utc 输出的精确格式解析 UTC 时间戳。"
   },
   "std.time.unix_days": {
     "en": "Convert Unix milliseconds to UTC days since 1970-01-01. Round down for dates before the epoch.",
-    "zh": "将 Unix 毫秒数换算为从 1970 年 1 月 1 日起算的 UTC 天数。起点之前的时间也向下取整。"
+    "zh-Hans": "将 Unix 毫秒数换算为从 1970 年 1 月 1 日起算的 UTC 天数。起点之前的时间也向下取整。"
   },
   "std.time.unix_millis": {
     "en": "Read the current Unix timestamp in milliseconds.",
-    "zh": "读取当前 Unix 毫秒时间戳。"
+    "zh-Hans": "读取当前 Unix 毫秒时间戳。"
   },
   "std.time.utc": {
     "en": "Format Unix milliseconds as UTC with three fractional digits.",
-    "zh": "把 Unix 毫秒数格式化为小数点后三位的 UTC 时间。"
+    "zh-Hans": "把 Unix 毫秒数格式化为小数点后三位的 UTC 时间。"
   },
   "std.time.weekday": {
     "en": "Get the ISO weekday of a UTC date from Unix milliseconds. Monday is 1 and Sunday is 7.",
-    "zh": "根据 Unix 毫秒数得到 UTC 日期对应的 ISO 星期序号。星期一为 1，星期日为 7。"
+    "zh-Hans": "根据 Unix 毫秒数得到 UTC 日期对应的 ISO 星期序号。星期一为 1，星期日为 7。"
   },
   "std.time.year": {
     "en": "Read the signed Gregorian year in UTC from Unix milliseconds.",
-    "zh": "根据 Unix 毫秒时间戳读取 UTC 日期的公历年份。年份可为负。"
+    "zh-Hans": "根据 Unix 毫秒时间戳读取 UTC 日期的公历年份。年份可为负。"
   }
 }

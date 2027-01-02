@@ -80,7 +80,7 @@ export function attention(d, release) {
     const edits = delta.filter(r => r.change !== 'added').length
     if (edits) add('#api-diff', edits + t(' API changes to review', ' 项 API 变更待核对'))
   }
-  if (Number(release.tasks)) add('/' + t('', 'zh/') + 'cookbook/',
+  if (Number(release.tasks)) add('/' + t('', 'zh-Hans/') + 'cookbook/',
     release.tasks + t(' Cookbook tasks need a source build', ' 项 Cookbook 任务需源码构建'))
   if (!items.childElementCount) items.append(t('No new alerts in the measured checks.', '本次测量未发现新增提醒。'))
   return panel('attention', t('Needs attention', '需要关注'), items)
