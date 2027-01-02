@@ -37,10 +37,19 @@ export function checkProduction(baseline, live) {
   assert.deepEqual(live, baseline, 'The deployed compiler changed. Refresh the release baseline.')
 }
 
+// A joint build carries its sources in ecosystem.json. An independent
+// preview carries its own verified sources alongside an older release.
+export function previewIdentity(compilerVersion, release, preview) {
+  const source = preview ?? release
+  assert.equal(source.compilerVersion, compilerVersion, 'Missing matching preview source revisions')
+  const previewSources = source.sourceRevisions
+  for (const key of ['compiler', 'website', 'tooling']) assert.match(previewSources[key], sha)
+  return { compilerVersion, previewSources }
+}
+
 export function checkPreview(preview, verified, current, files) {
-  assert.equal(preview.compilerVersion, current.compiler)
+  previewIdentity(current.compiler, preview)
   assert.deepEqual(current, verified, 'Preview inputs differ from the verified website commit')
-  for (const key of ['compiler', 'website', 'tooling']) assert.match(preview.sourceRevisions[key], sha)
   for (const name of catalogs)
     assert.equal(files[name], preview.entrypointSha256[name], 'Changed ' + name)
 }
@@ -154,19 +163,18 @@ export function packageSite() {
   for (const [version, commit] of Object.entries(archives))
     addArchive(version, commit, release.website.editions[version])
   copyFileSync('release/ecosystem.json', 'dist/ecosystem.json')
-  const record = writeSiteRecord('dist', revision, preview?.sourceRevisions)
+  const record = writeSiteRecord('dist', revision, preview)
   assert.equal(clean(), revision, 'Checkout changed during build')
   console.log('Website', revision, '·', record.files, 'files ·', record.sha256)
   return resolve('dist')
 }
 
-export function writeSiteRecord(root, revision, previewSources) {
+export function writeSiteRecord(root, revision, preview) {
   const release = json(join(root, 'ecosystem.json'))
   const record = {
     format: 1,
     website: revision,
-    compilerVersion: json(join(root, 'versions.json')).preview,
-    previewSources,
+    ...previewIdentity(json(join(root, 'versions.json')).preview, release, preview),
     compilerRelease: {
       compilerVersion: release.compilerVersion,
       url: '/ecosystem.json', sha256: hash(join(root, 'ecosystem.json')),

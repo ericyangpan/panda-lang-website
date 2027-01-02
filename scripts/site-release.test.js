@@ -3,7 +3,9 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { checkBaseline, checkPreview, checkProduction, inventory, updatedPreview } from './site-release.js'
+import {
+  checkBaseline, checkPreview, checkProduction, inventory, previewIdentity, updatedPreview,
+} from './site-release.js'
 import { checkCompatibility } from './installer-compatibility.js'
 import { siteOptions } from './deploy.js'
 
@@ -58,6 +60,25 @@ test('the site digest covers every asset except its own receipt', (t) => {
   assert.deepEqual(inventory(root), before)
   writeFileSync(join(root, 'index.html'), '.Panda')
   assert.notEqual(inventory(root).sha256, before.sha256)
+})
+
+test('joint and standalone site records identify the exact compiler behind the preview', () => {
+  const sourceRevisions = { website: 'a'.repeat(40), compiler: 'b'.repeat(40), tooling: 'c'.repeat(40) }
+  const joint = { ...release, sourceRevisions }
+  const independent = {
+    compilerVersion: '1.3.0', sourceRevisions: { ...sourceRevisions, compiler: 'd'.repeat(40) },
+  }
+  assert.deepEqual(previewIdentity(joint.compilerVersion, joint), {
+    compilerVersion: joint.compilerVersion, previewSources: sourceRevisions,
+  })
+  assert.deepEqual(previewIdentity(independent.compilerVersion, joint, independent), {
+    compilerVersion: independent.compilerVersion, previewSources: independent.sourceRevisions,
+  })
+  assert.throws(() => previewIdentity(independent.compilerVersion, joint))
+  for (const key of Object.keys(sourceRevisions)) {
+    const invalid = { ...joint, sourceRevisions: { ...sourceRevisions, [key]: 'main' } }
+    assert.throws(() => previewIdentity(joint.compilerVersion, invalid))
+  }
 })
 
 test('a preview requires matching verification inputs and all three catalogs', () => {
