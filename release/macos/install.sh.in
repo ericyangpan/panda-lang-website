@@ -25,7 +25,7 @@ panda_install() (
     cd "$directory"
     pkg="$directory/Panda.pkg"
     echo 'Downloading Panda @VERSION@ for macOS (Apple silicon)…'
-    /usr/bin/curl -q --fail --silent --show-error --location --retry 2 \
+    /usr/bin/curl -q --fail --silent --show-error --location --retry 2 --retry-all-errors \
         --proto '=https' --proto-redir '=https' --connect-timeout 20 --max-time 300 \
         --output "$pkg" '@URL@'
     if ! printf '%s  Panda.pkg\n' '@SHA256@' | /usr/bin/shasum -a 256 -c - >/dev/null; then

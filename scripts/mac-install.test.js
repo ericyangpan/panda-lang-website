@@ -15,6 +15,8 @@ test('the download, checksum and terminal installer pin the same signed package'
   if (process.platform !== 'win32') execFileSync('/bin/sh', ['-n', 'dist/install.sh'])
   for (const required of [url, sha256, team, '--verify-only'])
     assert.ok(script.includes(required), required)
+  // GitHub asset downloads can end early (curl 18) or lose an HTTP/2 stream.
+  assert.match(script, /--retry 2 --retry-all-errors /)
   assert.doesNotMatch(script, /@(?:TEAM|VERSION|URL|SHA256)@|\.zip|\.app\//)
   const headers = read('_headers')
   assert.ok(headers.includes('/install.sh\n  Content-Type: text/plain; charset=utf-8'))
