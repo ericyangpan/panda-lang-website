@@ -8,6 +8,7 @@ import {
 } from './site-release.js'
 import { checkCompatibility } from './installer-compatibility.js'
 import { siteOptions } from './deploy.js'
+import upgrades from '../release/edition-upgrades.json' with { type: 'json' }
 
 const inputs = {
   compiler: '1.2.0',
@@ -53,6 +54,24 @@ test('release archives and former independent previews keep their final publishe
     { ...history, '1.2.1': { ...last, website: 'main' } },
     { ...history, '1.2.1': { ...last, sha256: 'unverified' } },
   ]) assert.throws(() => checkArchives(release, invalid, '1.3.0'))
+})
+
+test('localized archives use published digests while their source builds retain the originals', () => {
+  const history = {}
+  const editions = {}
+  for (const [version, entry] of Object.entries(upgrades)) {
+    editions[version] = entry.sourceSha256
+    history[version] = { website: 'c'.repeat(40), sha256: entry.publishedSha256 }
+  }
+  const baseline = { compilerVersion: '0.25.0', website: { editions } }
+  checkArchives(baseline, history, '0.26.0')
+  for (const [version, entry] of Object.entries(upgrades)) {
+    const invalid = structuredClone(history)
+    invalid[version].sha256 = entry.sourceSha256
+    assert.throws(() => checkArchives(baseline, invalid, '0.26.0'))
+    editions[version] = entry.publishedSha256
+  }
+  checkArchives(baseline, history, '0.26.0')
 })
 
 test('stale website checkouts cannot replace a newer compiler release', () => {

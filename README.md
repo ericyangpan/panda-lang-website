@@ -113,7 +113,7 @@ npm run deploy -- --dry-run
 npm run deploy
 ```
 
-Each entry in `release/archives.json` pins the final published website commit and tree digest of one archived edition. Retain previous independent previews as well as joint releases. Before advancing the preview, copy the retiring edition's `website` and matching `editions` digest from the deployed `/site.json` and verify the rebuilt tree. Earlier archive digests must agree with the published compiler manifest.
+Each entry in `release/archives.json` pins the final published website commit and tree digest of one archived edition. Retain previous independent previews as well as joint releases. Before advancing the preview, copy the retiring edition's `website` and matching `editions` digest from the deployed `/site.json` and verify the rebuilt tree. For localized editions, `release/edition-upgrades.json` binds the original tree digest to the published digest.
 
 For an independent preview, run `npm run package:site -- --pin-preview /path/to/docs-verification.json` in the clean website checkout used for strict verification. Review and commit `release/preview.json` separately. It records the three tested source revisions and catalog digests. Its website revision identifies the content commit that preceded the metadata update.
 

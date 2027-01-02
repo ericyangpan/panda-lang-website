@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os'
 import { join, relative, resolve } from 'node:path'
 import { earlierEdition, preserveArchives } from './archives.js'
 import { publishedDigest, sourceDigest } from './edition-upgrade.js'
+import upgrades from '../release/edition-upgrades.json' with { type: 'json' }
 import { checkBundle } from './bundle.js'
 import { evidence } from './verification.js'
 import { checkCompatibility } from './installer-compatibility.js'
@@ -48,7 +49,8 @@ export function checkArchives(release, archives, preview) {
     assert.deepEqual(Object.keys(pin).sort(), ['sha256', 'website'])
     assert.match(pin.website, sha)
     assert.match(pin.sha256, /^[a-f0-9]{64}$/)
-    assert.equal(publishedDigest(version, pin.sha256), pin.sha256, 'Expected published digest for ' + version)
+    if (Object.hasOwn(upgrades, version))
+      assert.equal(pin.sha256, upgrades[version].publishedSha256, 'Expected published digest for ' + version)
   }
 }
 
