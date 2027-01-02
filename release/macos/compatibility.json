@@ -1,44 +1,8 @@
 {
-  "version": "0.25.3",
-  "sha256": "4287b1f089d4e0cdfabdd9a6c97c32f457fbc2b885ad07bf39739341976c1f1c",
+  "version": "0.26.0",
+  "sha256": "1b298201cd249de7784f95c2153484e0a56fe87d0c69b8d929eea9b3d19f3d78",
   "programsSha256": "bd1c5e2d1bb5d5bdf9fa8b27d05a83fab9f466e8e6a55cfa33f666f54e952dd8",
-  "sourceOnlyDemos": [
-    "calls"
-  ],
-  "sourceOnlyExamples": [
-    "std.collections.max_index",
-    "std.collections.merge_sorted",
-    "std.collections.min_index",
-    "std.fs.read_bytes",
-    "std.json.validate",
-    "std.math.ceil_div",
-    "std.math.round_div_even",
-    "std.path.absolute?",
-    "std.path.normalize",
-    "std.text.parse_decimal",
-    "std.text.parse_float",
-    "std.time.add_days",
-    "std.time.day",
-    "std.time.days_in_month",
-    "std.time.from_date",
-    "std.time.from_unix_days",
-    "std.time.leap_year?",
-    "std.time.millis_of_day",
-    "std.time.month",
-    "std.time.year"
-  ],
-  "sourceOnlyTasks": [
-    "leap-year",
-    "merge-events",
-    "month-end",
-    "month-length",
-    "normalize-path",
-    "page-count",
-    "parse-exponent",
-    "parse-price",
-    "previous-day",
-    "read-binary",
-    "round-even",
-    "validate-json"
-  ]
+  "sourceOnlyDemos": [],
+  "sourceOnlyExamples": [],
+  "sourceOnlyTasks": []
 }

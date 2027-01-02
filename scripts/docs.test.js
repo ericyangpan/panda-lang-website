@@ -359,20 +359,31 @@ test('the header links to the source and the footer leads to About and theme set
   }
 })
 
-test('Mac compatibility notes identify the source build in both languages', () => {
+test('Mac compatibility notes match the measured exceptions in both languages', () => {
+  const { sourceOnlyDemos, sourceOnlyExamples, sourceOnlyTasks } =
+    JSON.parse(readFileSync('release/macos/compatibility.json', 'utf8'))
+  const expected = sourceOnlyDemos.length + sourceOnlyExamples.length + sourceOnlyTasks.length
   for (const locale of ['/', '/zh-Hans/']) {
     const note = locale === '/' ? 'build the preview from source' : '从源码构建预览版'
-    for (const path of ['docs/functions', 'std/collections', 'cookbook/merge-events']) {
-      for (const suffix of ['html', 'md']) {
-        const output = read(locale + path + '/index.' + suffix)
-        assert(output.includes(note) && output.includes('docs/projects/#install'), path)
-        assert.doesNotMatch(output, /v0\.25\.3 source tag|v0\.25\.3 标签源码/)
+    let total = 0
+    for (const [path, html] of pages) {
+      if (!path.startsWith(locale) || !/^(docs|std|cookbook)\//.test(path.slice(locale.length))) continue
+      const article = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]
+      const markdown = read(path + 'index.md')
+      const count = markdown.split(note).length - 1
+      assert.equal(article.split(note).length - 1, count, path)
+      const task = path.match(/\/cookbook\/([^/]+)\/$/)?.[1]
+      if (task) assert.equal(count, Number(sourceOnlyTasks.includes(task)), path)
+      if (count) {
+        for (const output of [article, markdown]) assert(output.includes('docs/projects/#install'), path)
       }
+      total += count
     }
-    assert(!read(locale + 'docs/errors/index.md').includes(note))
+    assert.equal(total, expected)
     const guide = read(locale + 'docs/projects/index.md')
     assert(guide.includes('previewSources.compiler'))
     assert(guide.includes('Panda ' + compiler) && guide.includes('Panda ' + version))
+    assert(guide.includes(releaseLinks[0]) && guide.includes('.pkg.sha256'))
     assert(!guide.includes('{{macVersion}}'))
   }
 })

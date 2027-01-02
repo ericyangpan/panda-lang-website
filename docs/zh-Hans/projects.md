@@ -8,12 +8,11 @@
 
 开发预览路径 `/next/` 的内容会更新。收藏 `/v/{{version}}/` 可固定到本版文档。如果你的平台还没有匹配的编译器或经过验证的安装包，可以先运行浏览器示例。
 
-- 使用**离线开发包**时，请从可信渠道核对版本、操作系统、处理器架构和 SHA-256。按对应编译器源码中的 `docs/tooling/installation.md` 安装到新建的专用目录，将其中的 `bin` 放在 `PATH` 首位。
-- **从源码构建**时，请固定到对应的编译器提交。同一预览版本号可能对应多次构建。
+- **下载预编译版本。** [Panda {{macVersion}} 发布页](https://github.com/panda-prime/panda/releases/tag/v{{macVersion}})提供 Apple 芯片 Mac 的系统安装包，以及适用于 x86-64 的 Linux 和 Windows 离线开发包。下载后请用同名的 `.sha256` 文件校验。Mac 安装包需要 macOS 13 或更高版本，安装时需管理员授权。
+- **安装离线开发包。** 按对应编译器源码中的 `docs/tooling/installation.md` 安装到新建的专用目录，将其中的 `bin` 放在 `PATH` 首位。
+- **从源码构建。** 同一预览版本号可能对应多次构建。在站点根目录的 `/site.json` 中找到 `previewSources.compiler`，在 [Panda 仓库](https://github.com/panda-prime/panda) 中切换到该提交，执行 `cargo build --locked`，然后在终端和编辑器中选择 `target/debug/panda`。
 
-Mac 安装包提供 Panda {{macVersion}}。如需使用参数分隔符 `*` 和编译期常量默认值，请使用 Panda {{version}}。`v0.25.3` 标签对应的源码尚不支持这套语法。要构建与本文档匹配的预览版，请在站点根目录的 `/site.json` 中找到 `previewSources.compiler`，在 [Panda 仓库](https://github.com/panda-prime/panda) 中切换到该提交，执行 `cargo build --locked`，然后在终端和编辑器中选择 `target/debug/panda`。
-
-最近一次跨平台验证的清单位于站点根目录 `/ecosystem.json`。先确认 `compilerVersion` 为 `{{version}}`，再从 `sourceRevisions.compiler` 查找[编译器源码](https://github.com/panda-prime/panda)对应的提交。`kits` 中的校验值仅适用于列出的操作系统和处理器架构。
+跨平台验收记录位于站点根目录的 `/ecosystem.json`。先确认 `compilerVersion` 为 `{{version}}`，再从 `sourceRevisions.compiler` 查找对应的源码提交。`kits` 中的摘要用于校验 ZIP 开发包。校验已签名的 Mac 安装包时，请使用发布页上的 `.pkg.sha256` 文件。
 
 ## 创建应用 {#init}
 
@@ -27,7 +26,7 @@ Mac 安装包提供 Panda {{macVersion}}。如需使用参数分隔符 `*` 和�
 
 {{commands:build}}
 
-`panda run` 使用内置 WebAssembly 宿主。独立 Wasm 模块需要匹配的 Panda 导入。原生构建使用本地 Rust 编译器和平台链接器。只运行可信程序。
+`panda run` 使用内置 WebAssembly 宿主。独立 Wasm 模块需要匹配的 Panda 导入。Mac 安装包已包含 LLVM 和原生链接器。Linux 和 Windows 上的原生构建依赖见 `docs/tooling/installation.md`。只运行可信程序。
 
 ## 管理包 {#package}
 

@@ -8,12 +8,11 @@ Run `panda --version` in your project terminal. It should print `panda {{version
 
 The development preview at `/next/` can change. Bookmark `/v/{{version}}/` for this edition. If a matching compiler or verified kit is unavailable for your platform, use the browser examples.
 
-- For an **offline kit**, check the version, operating system, CPU architecture and SHA-256 against a trusted source. Follow `docs/tooling/installation.md` from the matching compiler revision. Install into a new, dedicated directory and put its `bin` first on `PATH`.
-- When **building from source**, pin the exact compiler commit. Preview builds can share a version number.
+- **Prebuilt packages.** [Panda {{macVersion}} on GitHub](https://github.com/panda-prime/panda/releases/tag/v{{macVersion}}) provides a system installer for Apple silicon Macs and offline kits for Linux and Windows on x86-64. Check your download against the matching `.sha256` file. The Mac installer requires macOS 13 or later and administrator approval.
+- **Offline kits.** Follow `docs/tooling/installation.md` from the matching compiler revision. Install into a new, dedicated directory and put its `bin` first on `PATH`.
+- **Building from source.** Preview builds can share a version number. Read `previewSources.compiler` from `/site.json` and check out that commit in the [Panda repository](https://github.com/panda-prime/panda). Run `cargo build --locked` and select `target/debug/panda` in your terminal and editor.
 
-The Mac installer provides Panda {{macVersion}}. For the `*` parameter separator and constant defaults, use Panda {{version}}. The `v0.25.3` tag predates this syntax. To build the documented preview, read `previewSources.compiler` from `/site.json` and check out that commit in the [Panda repository](https://github.com/panda-prime/panda). Run `cargo build --locked` and select `target/debug/panda` in your terminal and editor.
-
-The site root serves the latest cross-platform verification record at `/ecosystem.json`. Check that `compilerVersion` is `{{version}}` before using `sourceRevisions.compiler` to select a [compiler commit](https://github.com/panda-prime/panda). Each digest in `kits` applies only to the listed operating system and architecture.
+The site root serves the cross-platform verification record at `/ecosystem.json`. Check that `compilerVersion` is `{{version}}` before using `sourceRevisions.compiler` to select a source revision. The digests in `kits` apply to the ZIP archives. Use the separate `.pkg.sha256` file for the signed Mac installer.
 
 ## Create an application {#init}
 
@@ -27,7 +26,7 @@ To check the standard library, save the [`math.midpoint` example](/std/math/#api
 
 {{commands:build}}
 
-`panda run` uses the embedded WebAssembly host. A standalone Wasm module needs matching Panda imports. Native builds use the local Rust compiler and platform linker. Run trusted programs only.
+`panda run` uses the embedded WebAssembly host. A standalone Wasm module needs matching Panda imports. The Mac installer includes LLVM and the native linker. For Linux and Windows, see the native build requirements in `docs/tooling/installation.md`. Run trusted programs only.
 
 ## Manage packages {#package}
 
