@@ -40,7 +40,7 @@ To run the same checks against the public site, set `PANDA_TEST_URL=https://dotp
 
 ### Layout and styling
 
-The pages in `src/pages/` share `src/layouts/Site.astro` and the navigation, search and footer in `src/components/`. TypeScript models in `src/lib/` supply the page data. `src/styles/site.css` defines the Tailwind theme and the shared `wrap` class. The header, main sections and footer share the same left and right edges and a maximum width of `75rem`. Documentation sidebars fit inside that width. About paragraphs use a shorter line length.
+The pages in `src/pages/` share `src/layouts/Site.astro` and the navigation, search and footer in `src/components/`. TypeScript models in `src/lib/` supply the page data. `src/styles/site.css` defines the Tailwind theme and the shared `wrap` class. The header, main sections and footer share both edges. The desktop layout grows from `75rem` to `90rem` as the viewport grows from `90rem` to `105rem`. Documentation sidebars and code examples use the extra space. Paragraphs retain a shorter line length.
 
 `npm run build` uses `scripts/build.js` to render the Astro pages, generate the Markdown and agent files, and assemble self-contained editions. Browser modules in `public/` load from their own edition. Only the root site offers the current installer.
 

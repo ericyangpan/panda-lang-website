@@ -6,7 +6,16 @@ const views = [
   '', 'docs/', 'docs/input/', 'std/', 'std/collections/', 'cookbook/',
   'cookbook/word-count/', 'tools/', 'progress/', 'about/', 'design/',
 ]
-const widths = [1440, 1920, 1536, 1366, 1305, 1304, 1280, 1201, 1200, 1153, 1152, 1121, 1120, 1025, 1024, 849, 848, 768, 390, 369, 320]
+const widths = [
+  2560, 1920, 1681, 1680, 1679, 1600, 1536, 1441, 1440, 1439, 1366, 1305, 1304,
+  1280, 1201, 1200, 1153, 1152, 1121, 1120, 1025, 1024, 849, 848, 768, 390, 369, 320,
+]
+
+function expectedWidth(viewport: number, available: number) {
+  if (viewport <= 1440) return Math.min(available, 1200)
+  if (viewport < 1680) return viewport - 240
+  return 1440
+}
 
 async function measure(page: Page, width: number) {
   await page.setViewportSize({ width, height: 900 })
@@ -36,6 +45,7 @@ async function measure(page: Page, width: number) {
     const gutter = probe.getBoundingClientRect().width
     probe.remove()
     return {
+      viewport,
       available: viewport - 2 * gutter,
       content,
       edges: { left: bar.left, right: bar.right },
@@ -78,12 +88,19 @@ for (const home of ['/', '/zh-Hans/']) {
         for (const { section, left, right } of m.content) {
           expect({ left, right }, label + ' ' + section).toEqual(m.edges)
         }
-        expect(Math.abs(m.frame.bar[1] - Math.min(m.available, 1200)), label).toBeLessThan(1)
+        expect(Math.abs(m.frame.bar[1] - expectedWidth(m.viewport, m.available)), label).toBeLessThan(1)
         expect(m.frame.footer.slice(0, 2), label).toEqual(m.frame.bar.slice(0, 2))
         if (!frames.has(width)) frames.set(width, m.frame)
         expect(m.frame, label).toEqual(frames.get(width))
 
-        if (width !== 1440 && width !== 390) continue
+        if (width === 1920 && slug === 'docs/') {
+          const measureWidth = (el: Element) => el.getBoundingClientRect().width
+          const snippet = await page.locator('.snippet').first().evaluate(measureWidth)
+          const paragraph = await page.locator('.prose > p').first().evaluate(measureWidth)
+          expect(snippet, label).toBeGreaterThan(800)
+          expect(paragraph, label).toBeLessThanOrEqual(736)
+        }
+        if (![1920, 1440, 390].includes(width)) continue
         // Compare pixels from this same browser run. Only the active section can vary.
         const screenshot = await page.locator('header').screenshot({
           animations: 'disabled',
@@ -108,7 +125,7 @@ test('versioned home and docs keep both edges in the viewport', async ({ page, r
     for (const slug of ['', 'zh-Hans/', 'docs/', 'zh-Hans/docs/']) {
       const url = path + slug
       expect((await page.goto(url))?.status(), url).toBe(200)
-      for (const width of [1440, 1280, 1024, 390, 320]) {
+      for (const width of [1920, 1600, 1440, 1280, 1024, 390, 320]) {
         await page.setViewportSize({ width, height: 900 })
         const { edges, sections, overflow } = await page.evaluate(async () => {
           await document.fonts.ready
