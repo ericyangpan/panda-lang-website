@@ -4,7 +4,7 @@ Panda source is UTF-8. Use a lowercase `.panda` extension. A file contains decla
 
 ## Layout {#layout}
 
-Start top-level declarations in column one. Indent a block with spaces and align siblings. The formatter uses two spaces per level. A newline ends a statement or header. Keep argument lists and infix expressions on one physical line.
+Start top-level declarations in column one. Indent a block with spaces and align siblings. The formatter uses two spaces per level. A logical newline ends a statement or header. Parentheses allow a parameter or argument list to span lines. In a wrapped declaration, put `*,` on its own line at the same depth as the parameters.
 
 `#` begins a line comment. `##` attaches documentation to the next declaration. Names use NFC identity. A visible binding cannot be shadowed.
 
@@ -13,7 +13,7 @@ Start top-level declarations in column one. Indent a block with spaces and align
 | Form | Meaning |
 | --- | --- |
 | `let x = 1`, `mut n = 0`, `const limit = 4` | Immutable binding, mutable binding, compile-time constant |
-| `fn f(_ x: Int) -> Int` | Positional argument and success type |
+| `fn f(x: Int) -> Int` | Ordinary parameter and success type |
 | `type`, `alias` | New identity, existing identity |
 | `extend`, `extend type` | Instance and type-level behavior |
 | `interface`, `interface type` | Instance and type-level requirements |

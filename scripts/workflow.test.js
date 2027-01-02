@@ -157,7 +157,7 @@ test('editor hover must match the contract and source location, including byte o
   }
   const contents = {
     value:
-      'View[Byte].get(_ index: Int) -> Option[Int]  [a byte reads as an Int from 0 through 255]',
+      'View[Byte].get(index: Int) -> Option[Int]  [a byte reads as an Int from 0 through 255]',
   }
   verifyHover(symbol, range, { range, contents })
   assert.throws(

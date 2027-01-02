@@ -7,7 +7,7 @@ interface Label
 extend Book as Label
   fn label() -> String => @title
 
-fn show[T: Label](_ item: T)
+fn show[T: Label](item: T)
   uses Console
 
   do print(item.label())

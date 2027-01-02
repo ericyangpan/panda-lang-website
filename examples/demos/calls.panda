@@ -1,4 +1,4 @@
-fn larger(_ x: Int, than y: Int) -> Int
+fn larger(x: Int, *, than y: Int) -> Int
   if x > y
     x
   else

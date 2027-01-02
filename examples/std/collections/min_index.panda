@@ -1,6 +1,6 @@
 use std.collections
 
-fn fastest(_ times: Array[Int])
+fn fastest(times: Array[Int])
   uses Console
 
   match collections.min_index(times)

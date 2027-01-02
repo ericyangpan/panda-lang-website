@@ -1,4 +1,4 @@
-fn square(_ x: Int) -> Int
+fn square(x: Int) -> Int
   fails Overflow
 
   try (x * x)

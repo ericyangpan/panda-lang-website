@@ -5,7 +5,7 @@ type Event
   name: String
 
 extend type Event as collections.Ordered
-  fn before?(_ left: Event, _ right: Event)
+  fn before?(left: Event, right: Event)
     left.minute < right.minute
 
 fn main()

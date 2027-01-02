@@ -151,7 +151,7 @@
       "kind": "function",
       "name": "Array.append!",
       "receiver": "Array[T]",
-      "signature": "append!(_ value: T) -> Unit",
+      "signature": "append!(value: T) -> Unit",
       "uses": []
     },
     {
@@ -161,7 +161,7 @@
       "kind": "function",
       "name": "Array.append_all!",
       "receiver": "Array[T]",
-      "signature": "append_all!(_ values: Array[T]) -> Unit",
+      "signature": "append_all!(values: Array[T]) -> Unit",
       "uses": []
     },
     {
@@ -185,7 +185,7 @@
       "kind": "function",
       "name": "Array.contains?",
       "receiver": "Array[T]",
-      "signature": "contains?(_ value: T) -> Bool",
+      "signature": "contains?(value: T) -> Bool",
       "uses": []
     },
     {
@@ -199,7 +199,7 @@
       "kind": "function",
       "name": "Array.count",
       "receiver": "Array[T]",
-      "signature": "count(_ value: T) -> Int",
+      "signature": "count(value: T) -> Int",
       "uses": []
     },
     {
@@ -213,7 +213,7 @@
       "kind": "function",
       "name": "Array.ends_with?",
       "receiver": "Array[T]",
-      "signature": "ends_with?(_ suffix: Array[T]) -> Bool",
+      "signature": "ends_with?(suffix: Array[T]) -> Bool",
       "uses": []
     },
     {
@@ -223,7 +223,7 @@
       "kind": "function",
       "name": "Array.fill!",
       "receiver": "Array[T]",
-      "signature": "fill!(_ value: T) -> Unit",
+      "signature": "fill!(value: T) -> Unit",
       "uses": []
     },
     {
@@ -243,7 +243,7 @@
       "kind": "function",
       "name": "Array.get",
       "receiver": "Array[T]",
-      "signature": "get(_ index: Int) -> Option[T]",
+      "signature": "get(index: Int) -> Option[T]",
       "uses": []
     },
     {
@@ -257,7 +257,7 @@
       "kind": "function",
       "name": "Array.index_of",
       "receiver": "Array[T]",
-      "signature": "index_of(_ value: T) -> Option[Int]",
+      "signature": "index_of(value: T) -> Option[Int]",
       "uses": []
     },
     {
@@ -271,7 +271,7 @@
       "kind": "function",
       "name": "Array.insert!",
       "receiver": "Array[T]",
-      "signature": "insert!(_ index: Int, _ value: T) -> Unit",
+      "signature": "insert!(index: Int, value: T) -> Unit",
       "uses": []
     },
     {
@@ -295,7 +295,7 @@
       "kind": "function",
       "name": "Array.last_index_of",
       "receiver": "Array[T]",
-      "signature": "last_index_of(_ value: T) -> Option[Int]",
+      "signature": "last_index_of(value: T) -> Option[Int]",
       "uses": []
     },
     {
@@ -329,7 +329,7 @@
       "kind": "function",
       "name": "Array.push!",
       "receiver": "Array[T]",
-      "signature": "push!(take _ value: T) -> Unit",
+      "signature": "push!(take value: T) -> Unit",
       "uses": []
     },
     {
@@ -343,7 +343,7 @@
       "kind": "function",
       "name": "Array.remove!",
       "receiver": "Array[T]",
-      "signature": "remove!(_ index: Int) -> T",
+      "signature": "remove!(index: Int) -> T",
       "uses": []
     },
     {
@@ -355,7 +355,7 @@
       "kind": "function",
       "name": "Array.replace!",
       "receiver": "Array[T]",
-      "signature": "replace!(_ index: Int, _ value: T) -> T",
+      "signature": "replace!(index: Int, value: T) -> T",
       "uses": []
     },
     {
@@ -387,7 +387,7 @@
       "kind": "function",
       "name": "Array.rotate!",
       "receiver": "Array[T]",
-      "signature": "rotate!(_ distance: Int) -> Unit",
+      "signature": "rotate!(distance: Int) -> Unit",
       "uses": []
     },
     {
@@ -399,7 +399,7 @@
       "kind": "function",
       "name": "Array.set!",
       "receiver": "Array[T]",
-      "signature": "set!(_ index: Int, _ value: T) -> Unit",
+      "signature": "set!(index: Int, value: T) -> Unit",
       "uses": []
     },
     {
@@ -414,7 +414,7 @@
       "kind": "function",
       "name": "Array.slice",
       "receiver": "Array[T]",
-      "signature": "slice(from: Int, to: Int) -> Array[T]",
+      "signature": "slice(*, from: Int, to: Int) -> Array[T]",
       "uses": []
     },
     {
@@ -428,7 +428,7 @@
       "kind": "function",
       "name": "Array.starts_with?",
       "receiver": "Array[T]",
-      "signature": "starts_with?(_ prefix: Array[T]) -> Bool",
+      "signature": "starts_with?(prefix: Array[T]) -> Bool",
       "uses": []
     },
     {
@@ -442,7 +442,7 @@
       "kind": "function",
       "name": "Array.swap!",
       "receiver": "Array[T]",
-      "signature": "swap!(_ first: Int, _ second: Int) -> Unit",
+      "signature": "swap!(first: Int, second: Int) -> Unit",
       "uses": []
     },
     {
@@ -456,7 +456,7 @@
       "kind": "function",
       "name": "Array.truncate!",
       "receiver": "Array[T]",
-      "signature": "truncate!(_ length: Int) -> Unit",
+      "signature": "truncate!(length: Int) -> Unit",
       "uses": []
     },
     {
@@ -520,7 +520,7 @@
       "kind": "function",
       "name": "Buffer.fill!",
       "receiver": "Buffer[T]",
-      "signature": "fill!(_ value: T) -> Unit",
+      "signature": "fill!(value: T) -> Unit",
       "uses": []
     },
     {
@@ -531,7 +531,7 @@
           ],
           "fails": [],
           "receiver": "Buffer[Byte]",
-          "signature": "get(_ index: Int) -> Option[Int]"
+          "signature": "get(index: Int) -> Option[Int]"
         }
       ],
       "constraints": [],
@@ -540,7 +540,7 @@
       "kind": "function",
       "name": "Buffer.get",
       "receiver": "Buffer[T]",
-      "signature": "get(_ index: Int) -> Option[T]",
+      "signature": "get(index: Int) -> Option[T]",
       "uses": []
     },
     {
@@ -565,7 +565,7 @@
             "Bounds"
           ],
           "receiver": "Buffer[Byte]",
-          "signature": "set!(_ index: Int, _ value: Int) -> Unit"
+          "signature": "set!(index: Int, value: Int) -> Unit"
         }
       ],
       "constraints": [],
@@ -576,7 +576,7 @@
       "kind": "function",
       "name": "Buffer.set!",
       "receiver": "Buffer[T]",
-      "signature": "set!(_ index: Int, _ value: T) -> Unit",
+      "signature": "set!(index: Int, value: T) -> Unit",
       "uses": []
     },
     {
@@ -751,7 +751,7 @@
       "kind": "function",
       "name": "Map.contains?",
       "receiver": "Map[K, V]",
-      "signature": "contains?(_ key: K) -> Bool",
+      "signature": "contains?(key: K) -> Bool",
       "uses": []
     },
     {
@@ -761,7 +761,7 @@
       "kind": "function",
       "name": "Map.get",
       "receiver": "Map[K, V]",
-      "signature": "get(_ key: K) -> Option[V]",
+      "signature": "get(key: K) -> Option[V]",
       "uses": []
     },
     {
@@ -771,7 +771,7 @@
       "kind": "function",
       "name": "Map.get_or_insert!",
       "receiver": "Map[K, V]",
-      "signature": "get_or_insert!(_ key: K, _ value: V) -> V",
+      "signature": "get_or_insert!(key: K, value: V) -> V",
       "uses": []
     },
     {
@@ -787,7 +787,7 @@
       "kind": "function",
       "name": "Map.key_at",
       "receiver": "Map[K, V]",
-      "signature": "key_at(_ index: Int) -> Option[K]",
+      "signature": "key_at(index: Int) -> Option[K]",
       "uses": []
     },
     {
@@ -824,7 +824,7 @@
       "kind": "function",
       "name": "Map.merge!",
       "receiver": "Map[K, V]",
-      "signature": "merge!(_ other: Map[K, V]) -> Unit",
+      "signature": "merge!(other: Map[K, V]) -> Unit",
       "uses": []
     },
     {
@@ -834,7 +834,7 @@
       "kind": "function",
       "name": "Map.remove!",
       "receiver": "Map[K, V]",
-      "signature": "remove!(_ key: K) -> Option[V]",
+      "signature": "remove!(key: K) -> Option[V]",
       "uses": []
     },
     {
@@ -844,7 +844,7 @@
       "kind": "function",
       "name": "Map.replace!",
       "receiver": "Map[K, V]",
-      "signature": "replace!(_ key: K, _ value: V) -> Option[V]",
+      "signature": "replace!(key: K, value: V) -> Option[V]",
       "uses": []
     },
     {
@@ -854,7 +854,7 @@
       "kind": "function",
       "name": "Map.set!",
       "receiver": "Map[K, V]",
-      "signature": "set!(_ key: K, _ value: V) -> Unit",
+      "signature": "set!(key: K, value: V) -> Unit",
       "uses": []
     },
     {
@@ -870,7 +870,7 @@
       "kind": "function",
       "name": "Map.value_at",
       "receiver": "Map[K, V]",
-      "signature": "value_at(_ index: Int) -> Option[V]",
+      "signature": "value_at(index: Int) -> Option[V]",
       "uses": []
     },
     {
@@ -956,7 +956,7 @@
       "kind": "function",
       "name": "Option.require",
       "receiver": "Option[T]",
-      "signature": "require(_ error: E) -> T",
+      "signature": "require(error: E) -> T",
       "uses": []
     },
     {
@@ -982,7 +982,7 @@
       "kind": "function",
       "name": "Option.value_or",
       "receiver": "Option[T]",
-      "signature": "value_or(_ fallback: T) -> T",
+      "signature": "value_or(fallback: T) -> T",
       "uses": []
     },
     {
@@ -1086,7 +1086,7 @@
       "kind": "function",
       "name": "String.contains?",
       "receiver": "String",
-      "signature": "contains?(_ pattern: String) -> Bool",
+      "signature": "contains?(pattern: String) -> Bool",
       "uses": []
     },
     {
@@ -1147,7 +1147,7 @@
           ],
           "fails": [],
           "receiver": "View[Byte]",
-          "signature": "get(_ index: Int) -> Option[Int]"
+          "signature": "get(index: Int) -> Option[Int]"
         }
       ],
       "constraints": [],
@@ -1156,7 +1156,7 @@
       "kind": "function",
       "name": "View.get",
       "receiver": "View[T]",
-      "signature": "get(_ index: Int) -> Option[T]",
+      "signature": "get(index: Int) -> Option[T]",
       "uses": []
     },
     {
@@ -1202,7 +1202,7 @@
       "forbids": [],
       "kind": "function",
       "name": "print",
-      "signature": "print[T](_ value: T) -> Unit",
+      "signature": "print[T](value: T) -> Unit",
       "uses": [
         "Console"
       ]
@@ -1237,7 +1237,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.difference",
-      "signature": "difference[T](_ left: Array[T], _ right: Array[T]) -> Array[T]",
+      "signature": "difference[T](left: Array[T], right: Array[T]) -> Array[T]",
       "uses": []
     },
     {
@@ -1248,7 +1248,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.disjoint?",
-      "signature": "disjoint?[T](_ left: Array[T], _ right: Array[T]) -> Bool",
+      "signature": "disjoint?[T](left: Array[T], right: Array[T]) -> Bool",
       "uses": []
     },
     {
@@ -1259,7 +1259,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.duplicates",
-      "signature": "duplicates[T](_ items: Array[T]) -> Array[T]",
+      "signature": "duplicates[T](items: Array[T]) -> Array[T]",
       "uses": []
     },
     {
@@ -1270,7 +1270,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.frequencies",
-      "signature": "frequencies[T](_ items: Array[T]) -> Map[T, Int]",
+      "signature": "frequencies[T](items: Array[T]) -> Map[T, Int]",
       "uses": []
     },
     {
@@ -1281,7 +1281,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.intersection",
-      "signature": "intersection[T](_ left: Array[T], _ right: Array[T]) -> Array[T]",
+      "signature": "intersection[T](left: Array[T], right: Array[T]) -> Array[T]",
       "uses": []
     },
     {
@@ -1292,7 +1292,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.lower_bound",
-      "signature": "lower_bound[T: Ordered](_ items: Array[T], _ value: T) -> Int",
+      "signature": "lower_bound[T: Ordered](items: Array[T], value: T) -> Int",
       "uses": []
     },
     {
@@ -1301,7 +1301,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.max_index",
-      "signature": "max_index[T: Ordered](_ items: Array[T]) -> Option[Int]",
+      "signature": "max_index[T: Ordered](items: Array[T]) -> Option[Int]",
       "uses": []
     },
     {
@@ -1312,7 +1312,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.merge_sorted",
-      "signature": "merge_sorted[T: Ordered](_ left: Array[T], _ right: Array[T]) -> Array[T]",
+      "signature": "merge_sorted[T: Ordered](left: Array[T], right: Array[T]) -> Array[T]",
       "uses": []
     },
     {
@@ -1321,7 +1321,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.min_index",
-      "signature": "min_index[T: Ordered](_ items: Array[T]) -> Option[Int]",
+      "signature": "min_index[T: Ordered](items: Array[T]) -> Option[Int]",
       "uses": []
     },
     {
@@ -1330,7 +1330,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.sorted",
-      "signature": "sorted[T: Ordered](_ items: Array[T]) -> Array[T]",
+      "signature": "sorted[T: Ordered](items: Array[T]) -> Array[T]",
       "uses": []
     },
     {
@@ -1339,7 +1339,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.sorted?",
-      "signature": "sorted?[T: Ordered](_ items: Array[T]) -> Bool",
+      "signature": "sorted?[T: Ordered](items: Array[T]) -> Bool",
       "uses": []
     },
     {
@@ -1350,7 +1350,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.subset?",
-      "signature": "subset?[T](_ left: Array[T], _ right: Array[T]) -> Bool",
+      "signature": "subset?[T](left: Array[T], right: Array[T]) -> Bool",
       "uses": []
     },
     {
@@ -1361,7 +1361,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.symmetric_difference",
-      "signature": "symmetric_difference[T](_ left: Array[T], _ right: Array[T]) -> Array[T]",
+      "signature": "symmetric_difference[T](left: Array[T], right: Array[T]) -> Array[T]",
       "uses": []
     },
     {
@@ -1372,7 +1372,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.union",
-      "signature": "union[T](_ left: Array[T], _ right: Array[T]) -> Array[T]",
+      "signature": "union[T](left: Array[T], right: Array[T]) -> Array[T]",
       "uses": []
     },
     {
@@ -1383,7 +1383,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.unique",
-      "signature": "unique[T](_ items: Array[T]) -> Array[T]",
+      "signature": "unique[T](items: Array[T]) -> Array[T]",
       "uses": []
     },
     {
@@ -1394,7 +1394,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.unique?",
-      "signature": "unique?[T](_ items: Array[T]) -> Bool",
+      "signature": "unique?[T](items: Array[T]) -> Bool",
       "uses": []
     },
     {
@@ -1405,7 +1405,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.collections.upper_bound",
-      "signature": "upper_bound[T: Ordered](_ items: Array[T], _ value: T) -> Int",
+      "signature": "upper_bound[T: Ordered](items: Array[T], value: T) -> Int",
       "uses": []
     },
     {
@@ -1436,7 +1436,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.env.value",
-      "signature": "value(_ arg1: String) -> String",
+      "signature": "value(key: String) -> String",
       "uses": [
         "Environment"
       ]
@@ -1458,7 +1458,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.fs.create",
-      "signature": "create(_ path: String, data: View[Byte]) -> Unit",
+      "signature": "create(path: String, *, data: View[Byte]) -> Unit",
       "uses": [
         "FileSystem.Write"
       ]
@@ -1471,7 +1471,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.fs.list",
-      "signature": "list(_ arg1: String) -> Array[String]",
+      "signature": "list(path: String) -> Array[String]",
       "uses": [
         "FileSystem.Read"
       ]
@@ -1484,7 +1484,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.fs.read",
-      "signature": "read(_ path: String) -> String",
+      "signature": "read(path: String) -> String",
       "uses": [
         "FileSystem.Read"
       ]
@@ -1497,7 +1497,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.fs.read_bytes",
-      "signature": "read_bytes(_ path: String) -> Buffer[Byte]",
+      "signature": "read_bytes(path: String) -> Buffer[Byte]",
       "uses": [
         "FileSystem.Read"
       ]
@@ -1510,7 +1510,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.fs.size",
-      "signature": "size(_ arg1: String) -> Int",
+      "signature": "size(path: String) -> Int",
       "uses": [
         "FileSystem.Read"
       ]
@@ -1558,7 +1558,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.http.respond",
-      "signature": "respond(status: Int, body: String, content_type: String) -> Unit",
+      "signature": "respond(*, status: Int, body: String, content_type: String) -> Unit",
       "uses": [
         "Http"
       ]
@@ -1653,7 +1653,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.json.decode",
-      "signature": "decode[T: Decodable](_ text: String) -> T",
+      "signature": "decode[T: Decodable](text: String) -> T",
       "uses": []
     },
     {
@@ -1664,7 +1664,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.json.encode",
-      "signature": "encode[T: Encodable](_ value: T) -> String",
+      "signature": "encode[T: Encodable](value: T) -> String",
       "uses": []
     },
     {
@@ -1675,7 +1675,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.json.validate",
-      "signature": "validate(_ text: String) -> Unit",
+      "signature": "validate(text: String) -> Unit",
       "uses": []
     },
     {
@@ -1688,7 +1688,7 @@
       ],
       "kind": "function",
       "name": "std.math.abs",
-      "signature": "abs(_ value: Int) -> Int",
+      "signature": "abs(value: Int) -> Int",
       "uses": []
     },
     {
@@ -1702,7 +1702,7 @@
       ],
       "kind": "function",
       "name": "std.math.ceil_div",
-      "signature": "ceil_div(_ dividend: Int, _ divisor: Int) -> Int",
+      "signature": "ceil_div(dividend: Int, divisor: Int) -> Int",
       "uses": []
     },
     {
@@ -1715,7 +1715,7 @@
       ],
       "kind": "function",
       "name": "std.math.clamp",
-      "signature": "clamp(_ value: Int, min: Int, max: Int) -> Int",
+      "signature": "clamp(value: Int, *, min: Int, max: Int) -> Int",
       "uses": []
     },
     {
@@ -1726,7 +1726,7 @@
       ],
       "kind": "function",
       "name": "std.math.even?",
-      "signature": "even?(_ value: Int) -> Bool",
+      "signature": "even?(value: Int) -> Bool",
       "uses": []
     },
     {
@@ -1739,7 +1739,7 @@
       ],
       "kind": "function",
       "name": "std.math.gcd",
-      "signature": "gcd(_ left: Int, _ right: Int) -> Int",
+      "signature": "gcd(left: Int, right: Int) -> Int",
       "uses": []
     },
     {
@@ -1752,7 +1752,7 @@
       ],
       "kind": "function",
       "name": "std.math.lcm",
-      "signature": "lcm(_ left: Int, _ right: Int) -> Int",
+      "signature": "lcm(left: Int, right: Int) -> Int",
       "uses": []
     },
     {
@@ -1763,7 +1763,7 @@
       ],
       "kind": "function",
       "name": "std.math.max",
-      "signature": "max(_ left: Int, _ right: Int) -> Int",
+      "signature": "max(left: Int, right: Int) -> Int",
       "uses": []
     },
     {
@@ -1774,7 +1774,7 @@
       ],
       "kind": "function",
       "name": "std.math.maximum",
-      "signature": "maximum(_ items: Array[Int]) -> Option[Int]",
+      "signature": "maximum(items: Array[Int]) -> Option[Int]",
       "uses": []
     },
     {
@@ -1785,7 +1785,7 @@
       ],
       "kind": "function",
       "name": "std.math.midpoint",
-      "signature": "midpoint(_ a: Int, _ b: Int) -> Int",
+      "signature": "midpoint(a: Int, b: Int) -> Int",
       "uses": []
     },
     {
@@ -1796,7 +1796,7 @@
       ],
       "kind": "function",
       "name": "std.math.min",
-      "signature": "min(_ left: Int, _ right: Int) -> Int",
+      "signature": "min(left: Int, right: Int) -> Int",
       "uses": []
     },
     {
@@ -1807,7 +1807,7 @@
       ],
       "kind": "function",
       "name": "std.math.minimum",
-      "signature": "minimum(_ items: Array[Int]) -> Option[Int]",
+      "signature": "minimum(items: Array[Int]) -> Option[Int]",
       "uses": []
     },
     {
@@ -1818,7 +1818,7 @@
       ],
       "kind": "function",
       "name": "std.math.odd?",
-      "signature": "odd?(_ value: Int) -> Bool",
+      "signature": "odd?(value: Int) -> Bool",
       "uses": []
     },
     {
@@ -1833,7 +1833,7 @@
       ],
       "kind": "function",
       "name": "std.math.pow",
-      "signature": "pow(_ base: Int, _ exponent: Int) -> Int",
+      "signature": "pow(base: Int, exponent: Int) -> Int",
       "uses": []
     },
     {
@@ -1846,7 +1846,7 @@
       ],
       "kind": "function",
       "name": "std.math.product",
-      "signature": "product(_ items: Array[Int]) -> Int",
+      "signature": "product(items: Array[Int]) -> Int",
       "uses": []
     },
     {
@@ -1860,7 +1860,7 @@
       ],
       "kind": "function",
       "name": "std.math.round_div_even",
-      "signature": "round_div_even(_ dividend: Int, _ divisor: Int) -> Int",
+      "signature": "round_div_even(dividend: Int, divisor: Int) -> Int",
       "uses": []
     },
     {
@@ -1871,7 +1871,7 @@
       ],
       "kind": "function",
       "name": "std.math.sign",
-      "signature": "sign(_ value: Int) -> Int",
+      "signature": "sign(value: Int) -> Int",
       "uses": []
     },
     {
@@ -1884,7 +1884,7 @@
       ],
       "kind": "function",
       "name": "std.math.sqrt",
-      "signature": "sqrt(_ arg1: Float) -> Float",
+      "signature": "sqrt(value: Float) -> Float",
       "uses": []
     },
     {
@@ -1897,7 +1897,7 @@
       ],
       "kind": "function",
       "name": "std.math.sum",
-      "signature": "sum(_ items: Array[Int]) -> Int",
+      "signature": "sum(items: Array[Int]) -> Int",
       "uses": []
     },
     {
@@ -1919,7 +1919,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.net.request",
-      "signature": "request(_ key: String) -> String",
+      "signature": "request(key: String) -> String",
       "uses": [
         "Network"
       ]
@@ -1941,7 +1941,7 @@
       ],
       "kind": "function",
       "name": "std.path.absolute?",
-      "signature": "absolute?(_ arg1: String) -> Bool",
+      "signature": "absolute?(path: String) -> Bool",
       "uses": []
     },
     {
@@ -1950,7 +1950,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.path.extension",
-      "signature": "extension(_ arg1: String) -> String",
+      "signature": "extension(path: String) -> String",
       "uses": []
     },
     {
@@ -1961,7 +1961,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.path.join",
-      "signature": "join(_ arg1: String, _ arg2: String) -> String",
+      "signature": "join(base: String, part: String) -> String",
       "uses": []
     },
     {
@@ -1970,7 +1970,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.path.name",
-      "signature": "name(_ arg1: String) -> String",
+      "signature": "name(path: String) -> String",
       "uses": []
     },
     {
@@ -1981,7 +1981,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.path.normalize",
-      "signature": "normalize(_ arg1: String) -> String",
+      "signature": "normalize(path: String) -> String",
       "uses": []
     },
     {
@@ -1990,7 +1990,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.path.parent",
-      "signature": "parent(_ arg1: String) -> String",
+      "signature": "parent(path: String) -> String",
       "uses": []
     },
     {
@@ -1999,7 +1999,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.path.stem",
-      "signature": "stem(_ arg1: String) -> String",
+      "signature": "stem(path: String) -> String",
       "uses": []
     },
     {
@@ -2010,7 +2010,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.path.with_extension",
-      "signature": "with_extension(_ arg1: String, _ arg2: String) -> String",
+      "signature": "with_extension(path: String, extension: String) -> String",
       "uses": []
     },
     {
@@ -2021,7 +2021,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.path.with_name",
-      "signature": "with_name(_ arg1: String, _ arg2: String) -> String",
+      "signature": "with_name(path: String, name: String) -> String",
       "uses": []
     },
     {
@@ -2032,7 +2032,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.path.with_stem",
-      "signature": "with_stem(_ arg1: String, _ arg2: String) -> String",
+      "signature": "with_stem(path: String, stem: String) -> String",
       "uses": []
     },
     {
@@ -2052,7 +2052,7 @@
       ],
       "kind": "function",
       "name": "std.text.ascii?",
-      "signature": "ascii?(_ arg1: String) -> Bool",
+      "signature": "ascii?(text: String) -> Bool",
       "uses": []
     },
     {
@@ -2063,7 +2063,7 @@
       ],
       "kind": "function",
       "name": "std.text.ascii_alphanumeric?",
-      "signature": "ascii_alphanumeric?(_ text: String) -> Bool",
+      "signature": "ascii_alphanumeric?(text: String) -> Bool",
       "uses": []
     },
     {
@@ -2074,7 +2074,7 @@
       ],
       "kind": "function",
       "name": "std.text.ascii_digits?",
-      "signature": "ascii_digits?(_ text: String) -> Bool",
+      "signature": "ascii_digits?(text: String) -> Bool",
       "uses": []
     },
     {
@@ -2085,7 +2085,7 @@
       ],
       "kind": "function",
       "name": "std.text.ascii_letters?",
-      "signature": "ascii_letters?(_ text: String) -> Bool",
+      "signature": "ascii_letters?(text: String) -> Bool",
       "uses": []
     },
     {
@@ -2096,7 +2096,7 @@
       ],
       "kind": "function",
       "name": "std.text.blank?",
-      "signature": "blank?(_ arg1: String) -> Bool",
+      "signature": "blank?(text: String) -> Bool",
       "uses": []
     },
     {
@@ -2107,7 +2107,7 @@
       ],
       "kind": "function",
       "name": "std.text.compare",
-      "signature": "compare(_ arg1: String, _ arg2: String) -> Int",
+      "signature": "compare(left: String, right: String) -> Int",
       "uses": []
     },
     {
@@ -2118,7 +2118,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.concat",
-      "signature": "concat(_ arg1: String, _ arg2: String) -> String",
+      "signature": "concat(left: String, right: String) -> String",
       "uses": []
     },
     {
@@ -2131,7 +2131,7 @@
       ],
       "kind": "function",
       "name": "std.text.count",
-      "signature": "count(_ arg1: String, _ arg2: String) -> Int",
+      "signature": "count(text: String, pattern: String) -> Int",
       "uses": []
     },
     {
@@ -2142,7 +2142,7 @@
       ],
       "kind": "function",
       "name": "std.text.ends_with?",
-      "signature": "ends_with?(_ arg1: String, _ arg2: String) -> Bool",
+      "signature": "ends_with?(text: String, suffix: String) -> Bool",
       "uses": []
     },
     {
@@ -2151,7 +2151,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.from_decimal",
-      "signature": "from_decimal(_ arg1: Decimal) -> String",
+      "signature": "from_decimal(value: Decimal) -> String",
       "uses": []
     },
     {
@@ -2160,7 +2160,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.from_float",
-      "signature": "from_float(_ arg1: Float) -> String",
+      "signature": "from_float(value: Float) -> String",
       "uses": []
     },
     {
@@ -2169,7 +2169,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.from_int",
-      "signature": "from_int(_ arg1: Int) -> String",
+      "signature": "from_int(value: Int) -> String",
       "uses": []
     },
     {
@@ -2180,7 +2180,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.from_int_radix",
-      "signature": "from_int_radix(_ arg1: Int, base: Int) -> String",
+      "signature": "from_int_radix(value: Int, *, base: Int) -> String",
       "uses": []
     },
     {
@@ -2191,7 +2191,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.from_utf8",
-      "signature": "from_utf8(_ arg1: View[Byte]) -> String",
+      "signature": "from_utf8(bytes: View[Byte]) -> String",
       "uses": []
     },
     {
@@ -2202,7 +2202,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.join",
-      "signature": "join(_ arg1: Array[String], with: String) -> String",
+      "signature": "join(items: Array[String], *, with: String) -> String",
       "uses": []
     },
     {
@@ -2213,7 +2213,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.lines",
-      "signature": "lines(_ arg1: String) -> Array[String]",
+      "signature": "lines(text: String) -> Array[String]",
       "uses": []
     },
     {
@@ -2222,7 +2222,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.lower_ascii",
-      "signature": "lower_ascii(_ arg1: String) -> String",
+      "signature": "lower_ascii(text: String) -> String",
       "uses": []
     },
     {
@@ -2235,7 +2235,7 @@
       ],
       "kind": "function",
       "name": "std.text.parse_decimal",
-      "signature": "parse_decimal(_ arg1: String) -> Decimal",
+      "signature": "parse_decimal(text: String) -> Decimal",
       "uses": []
     },
     {
@@ -2248,7 +2248,7 @@
       ],
       "kind": "function",
       "name": "std.text.parse_float",
-      "signature": "parse_float(_ arg1: String) -> Float",
+      "signature": "parse_float(text: String) -> Float",
       "uses": []
     },
     {
@@ -2261,7 +2261,7 @@
       ],
       "kind": "function",
       "name": "std.text.parse_int",
-      "signature": "parse_int(_ arg1: String) -> Int",
+      "signature": "parse_int(text: String) -> Int",
       "uses": []
     },
     {
@@ -2274,7 +2274,7 @@
       ],
       "kind": "function",
       "name": "std.text.parse_int_radix",
-      "signature": "parse_int_radix(_ arg1: String, base: Int) -> Int",
+      "signature": "parse_int_radix(text: String, *, base: Int) -> Int",
       "uses": []
     },
     {
@@ -2283,7 +2283,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.remove_prefix",
-      "signature": "remove_prefix(_ arg1: String, _ arg2: String) -> String",
+      "signature": "remove_prefix(text: String, prefix: String) -> String",
       "uses": []
     },
     {
@@ -2292,7 +2292,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.remove_suffix",
-      "signature": "remove_suffix(_ arg1: String, _ arg2: String) -> String",
+      "signature": "remove_suffix(text: String, suffix: String) -> String",
       "uses": []
     },
     {
@@ -2303,7 +2303,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.repeat",
-      "signature": "repeat(_ arg1: String, times: Int) -> String",
+      "signature": "repeat(text: String, *, times: Int) -> String",
       "uses": []
     },
     {
@@ -2314,7 +2314,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.replace",
-      "signature": "replace(_ arg1: String, _ arg2: String, with: String) -> String",
+      "signature": "replace(text: String, pattern: String, *, with: String) -> String",
       "uses": []
     },
     {
@@ -2325,7 +2325,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.replace_first",
-      "signature": "replace_first(_ arg1: String, _ arg2: String, with: String) -> String",
+      "signature": "replace_first(text: String, pattern: String, *, with: String) -> String",
       "uses": []
     },
     {
@@ -2336,7 +2336,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.replace_last",
-      "signature": "replace_last(_ arg1: String, _ arg2: String, with: String) -> String",
+      "signature": "replace_last(text: String, pattern: String, *, with: String) -> String",
       "uses": []
     },
     {
@@ -2347,7 +2347,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.split",
-      "signature": "split(_ arg1: String, by: String) -> Array[String]",
+      "signature": "split(text: String, *, by: String) -> Array[String]",
       "uses": []
     },
     {
@@ -2358,7 +2358,7 @@
       ],
       "kind": "function",
       "name": "std.text.starts_with?",
-      "signature": "starts_with?(_ arg1: String, _ arg2: String) -> Bool",
+      "signature": "starts_with?(text: String, prefix: String) -> Bool",
       "uses": []
     },
     {
@@ -2367,7 +2367,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.trim",
-      "signature": "trim(_ arg1: String) -> String",
+      "signature": "trim(text: String) -> String",
       "uses": []
     },
     {
@@ -2376,7 +2376,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.trim_end",
-      "signature": "trim_end(_ arg1: String) -> String",
+      "signature": "trim_end(text: String) -> String",
       "uses": []
     },
     {
@@ -2385,7 +2385,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.trim_start",
-      "signature": "trim_start(_ arg1: String) -> String",
+      "signature": "trim_start(text: String) -> String",
       "uses": []
     },
     {
@@ -2394,7 +2394,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.text.upper_ascii",
-      "signature": "upper_ascii(_ arg1: String) -> String",
+      "signature": "upper_ascii(text: String) -> String",
       "uses": []
     },
     {
@@ -2416,7 +2416,7 @@
       ],
       "kind": "function",
       "name": "std.time.add_days",
-      "signature": "add_days(_ millis: Int, _ days: Int) -> Int",
+      "signature": "add_days(millis: Int, days: Int) -> Int",
       "uses": []
     },
     {
@@ -2427,7 +2427,7 @@
       ],
       "kind": "function",
       "name": "std.time.day",
-      "signature": "day(_ millis: Int) -> Int",
+      "signature": "day(millis: Int) -> Int",
       "uses": []
     },
     {
@@ -2440,7 +2440,7 @@
       ],
       "kind": "function",
       "name": "std.time.days_in_month",
-      "signature": "days_in_month(year: Int, month: Int) -> Int",
+      "signature": "days_in_month(*, year: Int, month: Int) -> Int",
       "uses": []
     },
     {
@@ -2454,7 +2454,7 @@
       ],
       "kind": "function",
       "name": "std.time.from_date",
-      "signature": "from_date(year: Int, month: Int, day: Int, millis_of_day: Int) -> Int",
+      "signature": "from_date(*, year: Int, month: Int, day: Int, millis_of_day: Int) -> Int",
       "uses": []
     },
     {
@@ -2468,7 +2468,7 @@
       ],
       "kind": "function",
       "name": "std.time.from_unix_days",
-      "signature": "from_unix_days(_ days: Int, millis_of_day: Int) -> Int",
+      "signature": "from_unix_days(days: Int, *, millis_of_day: Int) -> Int",
       "uses": []
     },
     {
@@ -2479,7 +2479,7 @@
       ],
       "kind": "function",
       "name": "std.time.leap_year?",
-      "signature": "leap_year?(_ year: Int) -> Bool",
+      "signature": "leap_year?(year: Int) -> Bool",
       "uses": []
     },
     {
@@ -2490,7 +2490,7 @@
       ],
       "kind": "function",
       "name": "std.time.millis_of_day",
-      "signature": "millis_of_day(_ millis: Int) -> Int",
+      "signature": "millis_of_day(millis: Int) -> Int",
       "uses": []
     },
     {
@@ -2501,7 +2501,7 @@
       ],
       "kind": "function",
       "name": "std.time.month",
-      "signature": "month(_ millis: Int) -> Int",
+      "signature": "month(millis: Int) -> Int",
       "uses": []
     },
     {
@@ -2514,7 +2514,7 @@
       ],
       "kind": "function",
       "name": "std.time.parse_utc",
-      "signature": "parse_utc(_ arg1: String) -> Int",
+      "signature": "parse_utc(text: String) -> Int",
       "uses": []
     },
     {
@@ -2525,7 +2525,7 @@
       ],
       "kind": "function",
       "name": "std.time.unix_days",
-      "signature": "unix_days(_ millis: Int) -> Int",
+      "signature": "unix_days(millis: Int) -> Int",
       "uses": []
     },
     {
@@ -2549,7 +2549,7 @@
       "forbids": [],
       "kind": "function",
       "name": "std.time.utc",
-      "signature": "utc(_ arg1: Int) -> String",
+      "signature": "utc(millis: Int) -> String",
       "uses": []
     },
     {
@@ -2560,7 +2560,7 @@
       ],
       "kind": "function",
       "name": "std.time.weekday",
-      "signature": "weekday(_ millis: Int) -> Int",
+      "signature": "weekday(millis: Int) -> Int",
       "uses": []
     },
     {
@@ -2571,7 +2571,7 @@
       ],
       "kind": "function",
       "name": "std.time.year",
-      "signature": "year(_ millis: Int) -> Int",
+      "signature": "year(millis: Int) -> Int",
       "uses": []
     }
   ],

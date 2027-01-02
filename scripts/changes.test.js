@@ -15,8 +15,8 @@ test('same-version changes identify contracts, labels and overloads', () => {
   const view = symbol(next, 'View.get').additionalForms[0]
   view.signature = view.signature.replace('Option[Int]', 'Option[Byte]')
   assert.deepEqual(changes(catalog, next), [
-    '~ Array.slice.signature "slice(from: Int, to: Int) -> Array[T]" -> "slice(start: Int, to: Int) -> Array[T]"',
-    '~ View.get.additionalForms[0].signature "get(_ index: Int) -> Option[Int]" -> "get(_ index: Int) -> Option[Byte]"',
+    '~ Array.slice.signature "slice(*, from: Int, to: Int) -> Array[T]" -> "slice(*, start: Int, to: Int) -> Array[T]"',
+    '~ View.get.additionalForms[0].signature "get(index: Int) -> Option[Int]" -> "get(index: Int) -> Option[Byte]"',
     '~ std.fs.read.fails ["std.fs.FileError"] -> []',
     '~ std.fs.read.uses ["FileSystem.Read"] -> []',
     '~ std.math.sqrt.forbids ["HeapAlloc"] -> []',
