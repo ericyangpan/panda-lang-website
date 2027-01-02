@@ -79,24 +79,24 @@ Both `npm run verify:docs` and `npm run sync:compiler` run this suite. The stand
 
 ## Verifying with a compiler
 
-Use trusted sibling checkouts named `panda-lang`, `panda-lang-tooling` and `panda-lang-website`. Install Node.js 24, npm, Python 3, Rust and a C compiler. These checks require a development compiler that exports language metadata and resolved standard calls.
+Use trusted sibling checkouts named `panda`, `tooling` and `website`. Install Node.js 24, npm, Python 3, Rust and a C compiler. These checks require a development compiler that exports language metadata and resolved standard calls.
 
 ```sh
 npm ci
-(cd ../panda-lang-tooling && npm ci && npm run setup)
-python3 ../panda-lang/tools/check-docs.py
+(cd ../tooling && npm ci && npm run setup)
+python3 ../panda/tools/check-docs.py
 ```
 
 The compiler script builds the selected source, verifies the tooling against the compiler's examples, SDK and benchmarks, and runs `panda verify-docs`. A local report in the compiler's `target/docs-verification.json` records all three revisions and working tree flags. For an existing compiler and other tooling paths, use absolute paths.
 
 ```sh
 export PANDA=/absolute/path/to/panda
-export PANDA_TOOLING=/absolute/path/to/panda-lang-tooling
+export PANDA_TOOLING=/absolute/path/to/tooling
 npm run diff:compiler
 npm run verify:docs
 ```
 
-The diff command reports changed signatures, capabilities, language tokens and other fields, including changes within a single compiler version. A nonempty diff exits with status 1. For an intentional upgrade, use `python3 ../panda-lang/tools/check-docs.py --sync` or `npm run sync:compiler`. Update affected grammar rules, translations, sources and expected outputs by hand. Repeat the checks without `--sync` after reviewing the generated changes.
+The diff command reports changed signatures, capabilities, language tokens and other fields, including changes within a single compiler version. A nonempty diff exits with status 1. For an intentional upgrade, use `python3 ../panda/tools/check-docs.py --sync` or `npm run sync:compiler`. Update affected grammar rules, translations, sources and expected outputs by hand. Repeat the checks without `--sync` after reviewing the generated changes.
 
 The full check lints, type-checks and runs each standard library program in a temporary directory. The language server resolves the documented call and its source range. The verifier requests hover information at that location and compares the displayed signature, capabilities, failures and constraints with the compiler catalog, including specialized receiver forms. The verifier also rebuilds the WebAssembly modules, compares CLI and browser output, exercises the guide projects, checks the intentional diagnostic and tests incorrect fixtures. Outputs and translations are never regenerated from observed results. The verification record is refreshed only after a successful sync. Its content hashes detect stale inputs in standalone CI.
 
@@ -143,7 +143,7 @@ curl -fsSL https://dotpanda.dev/install.sh | sh -s -- --verify-only
 
 Changes to compiler-facing inputs require a new verified candidate from the [compiler workflow](https://github.com/panda-prime/panda/actions/workflows/ci.yml). The candidate path keeps its separate cross-platform checks.
 
-Use the matching clean compiler and website checkouts, with `panda-lang` next to this repository. Download the trusted candidate from the successful compiler run and extract the whole artifact. Its root contains `evidence/`, `editors/`, `kits/` and `site/`. Verify it locally before deploying.
+Use the matching clean compiler and website checkouts, with `panda` next to this repository. Download the trusted candidate from the successful compiler run and extract the whole artifact. Its root contains `evidence/`, `editors/`, `kits/` and `site/`. Verify it locally before deploying.
 
 ```sh
 npm run deploy -- /path/to/candidate --dry-run

@@ -36,7 +36,7 @@ function verifiedCandidate(candidate, args) {
   )
   execFileSync(
     'python3',
-    [resolve('../panda-lang/tools/ecosystem.py'), 'check', root, ...(local ? ['--local'] : [])],
+    [resolve('../panda/tools/ecosystem.py'), 'check', root, ...(local ? ['--local'] : [])],
     { stdio: 'inherit' },
   )
   return { site, dry }

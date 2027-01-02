@@ -12,7 +12,7 @@ assert(
 )
 const sync = mode === '--sync'
 const panda = process.env.PANDA || 'panda'
-const tooling = resolve(process.env.PANDA_TOOLING || '../panda-lang-tooling')
+const tooling = resolve(process.env.PANDA_TOOLING || '../tooling')
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const save = (path, data) =>
   writeFileSync(path, JSON.stringify(data, null, 2) + '\n')

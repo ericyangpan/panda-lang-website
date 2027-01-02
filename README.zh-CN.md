@@ -81,24 +81,24 @@ npm run test:browser
 
 ## 使用编译器验证
 
-将可信的本地仓库放在同一父目录下，目录名分别为 `panda-lang`、`panda-lang-tooling` 和 `panda-lang-website`。安装 Node.js 24、npm、Python 3、Rust 和 C 编译器。验证所用的开发版编译器需要能导出语言元数据和解析后的标准库调用信息。
+将可信的本地仓库放在同一父目录下，目录名分别为 `panda`、`tooling` 和 `website`。安装 Node.js 24、npm、Python 3、Rust 和 C 编译器。验证所用的开发版编译器需要能导出语言元数据和解析后的标准库调用信息。
 
 ```sh
 npm ci
-(cd ../panda-lang-tooling && npm ci && npm run setup)
-python3 ../panda-lang/tools/check-docs.py
+(cd ../tooling && npm ci && npm run setup)
+python3 ../panda/tools/check-docs.py
 ```
 
 编译器仓库中的脚本会构建所选源码，用编译器的示例、SDK 和基准测试程序验证开发工具，再运行 `panda verify-docs`。报告保存在编译器仓库的 `target/docs-verification.json` 中，记录三个仓库的提交版本和工作区状态。若要使用已有的编译器或其他位置的开发工具，请指定绝对路径。
 
 ```sh
 export PANDA=/absolute/path/to/panda
-export PANDA_TOOLING=/absolute/path/to/panda-lang-tooling
+export PANDA_TOOLING=/absolute/path/to/tooling
 npm run diff:compiler
 npm run verify:docs
 ```
 
-差异检查会报告签名、能力、词法单元等字段的变化，包括编译器版本号不变时发生的变化。只要存在差异，命令就会以状态码 1 退出。若确实要升级，请运行 `python3 ../panda-lang/tools/check-docs.py --sync` 或 `npm run sync:compiler`。手动更新受影响的语法规则、翻译、源码和预期输出。审查自动生成的改动后，去掉 `--sync` 再次验证。
+差异检查会报告签名、能力、词法单元等字段的变化，包括编译器版本号不变时发生的变化。只要存在差异，命令就会以状态码 1 退出。若确实要升级，请运行 `python3 ../panda/tools/check-docs.py --sync` 或 `npm run sync:compiler`。手动更新受影响的语法规则、翻译、源码和预期输出。审查自动生成的改动后，去掉 `--sync` 再次验证。
 
 完整验证会在临时目录中对每个标准库示例执行静态分析和类型检查，然后运行程序。语言服务器会解析文档中的调用及其在源码中的位置范围。验证器查询该位置的悬停提示，并将其中的签名、能力、错误和约束与编译器目录逐项比对，覆盖接收者类型特化后的形式。
 
@@ -147,7 +147,7 @@ curl -fsSL https://dotpanda.dev/install.sh | sh -s -- --verify-only
 
 修改与编译器相关的输入后，需要通过[编译器工作流](https://github.com/panda-prime/panda/actions/workflows/ci.yml) 生成新的、已验证的候选版本。候选版本有独立的跨平台检查流程。
 
-检出彼此匹配的编译器和官网提交，确保两个工作区都没有未提交的改动，且 `panda-lang` 与本仓库位于同一父目录下。从成功通过编译器工作流的运行记录中下载可信的候选产物，并完整解压。根目录应包含 `evidence/`、`editors/`、`kits/` 和 `site/`。部署前先在本地验证。
+检出彼此匹配的编译器和官网提交，确保两个工作区都没有未提交的改动，且 `panda` 与本仓库位于同一父目录下。从成功通过编译器工作流的运行记录中下载可信的候选产物，并完整解压。根目录应包含 `evidence/`、`editors/`、`kits/` 和 `site/`。部署前先在本地验证。
 
 ```sh
 npm run deploy -- /path/to/candidate --dry-run
