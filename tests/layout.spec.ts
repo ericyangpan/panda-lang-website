@@ -24,6 +24,7 @@ async function measure(page: Page, width: number) {
     const bounds = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
     const bar = bounds('header .bar')
     const brand = bounds('header .brand')
+    const mark = bounds('header .brand-mark')
     const footer = bounds('footer')
     // Home and Design have several independent full-width content sections.
     const content = [...document.querySelectorAll('.doc-layout, main.wrap, main .wrap')]
@@ -59,6 +60,7 @@ async function measure(page: Page, width: number) {
         bar: [bar.left, bar.width, bar.height],
         footer: [footer.left, footer.width, footer.height],
         brand: [brand.left, brand.width, brand.height],
+        mark: [mark.left, mark.top, mark.width, mark.height],
         controls: controls.map(rect => [rect.left, rect.width, rect.height]),
       },
     }
@@ -101,7 +103,9 @@ for (const home of ['/', '/zh-Hans/']) {
           expect(paragraph, label).toBeLessThanOrEqual(736)
         }
         if (![1920, 1440, 390].includes(width)) continue
-        // Compare pixels from this same browser run. Only the active section can vary.
+        // Chromium rasterizes the sticky SVG differently when the document cannot scroll.
+        // Keep the header snapshots scrollable even on the short progress fallback.
+        await page.setViewportSize({ width, height: 360 })
         const screenshot = await page.locator('header').screenshot({
           animations: 'disabled',
           mask: [page.locator('#navigation:visible')],
