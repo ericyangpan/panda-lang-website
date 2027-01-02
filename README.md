@@ -94,7 +94,7 @@ npm run deploy -- --dry-run
 npm run deploy
 ```
 
-The website rebuilds the current preview and verifies compiler inputs against the reviewed source revision. If the preview is ahead of `release/ecosystem.json`, `release/preview.json` pins the strictly verified website, compiler and tooling revisions, the three catalog digests and the last published edition of the cross-platform release. Update these pins only from a matching strict verification report and the live edition receipt. Previous editions in `release/archives.json` must match the released digests.
+The website rebuilds the current preview and verifies compiler inputs against the reviewed source revision. If the preview is ahead of `release/ecosystem.json`, `release/preview.json` pins the strictly verified website, compiler and tooling revisions, the three catalog digests and the last published edition of the cross-platform release. For an existing preview, run `npm run package:site -- --pin-preview /path/to/docs-verification.json` in the clean website checkout used for strict verification. This refreshes the three source revisions and catalog digests while retaining the published edition receipt. Review and commit `release/preview.json` separately. The receipt refers to the content commit that preceded the metadata update. Previous editions in `release/archives.json` must match the released digests.
 
 `/ecosystem.json` retains the original cross-platform record. `/site.json` identifies the deployed website, documentation preview, installer, Cookbook and archived editions. Both deployment paths stage a complete Worker version. Before upload and activation they check the main revision, production baseline, deployment ID and archive digests. Use `npm run deploy` for all website changes, including dashboard updates. To revert a change, commit its reversal to main and deploy the resulting site.
 
@@ -112,7 +112,7 @@ The installation script verifies the SHA-256 digest, Developer ID Installer team
 curl -fsSL https://dotpanda.dev/install.sh | sh -s -- --verify-only
 ```
 
-[Panda Releases](https://github.com/panda-prime/panda/releases) hosts the package and its SHA-256 file. The homepage version links to the release notes. The download button and script use the same versioned asset. After publishing a release, verify the asset and record its version, byte count, signing team and digest in `release/macos/release.json`. Record any source-only Cookbook tasks for that exact asset in `release/macos/compatibility.json`. Website builds use that manifest and the installer template without downloading or bundling the package.
+[Panda Releases](https://github.com/panda-prime/panda/releases) hosts the package and its SHA-256 file. The homepage version links to the release notes. The download button and script use the same versioned asset. After publishing a release, verify the asset and record its version, byte count, signing team and digest in `release/macos/release.json`. When a package or sample source changes, run `node scripts/installer-compatibility.js /path/to/Panda.pkg --write` on macOS. Omit `--write` to check the saved result. The tool checks the package digest and extracts it without installing anything. It runs the bundled compiler's `check` once per distinct demo, API or Cookbook program. Review the exceptions in `release/macos/compatibility.json` and check every sample with the preview compiler. Packaging compares the installer and sample hashes on any platform. It needs no package download.
 
 ### Compiler releases
 

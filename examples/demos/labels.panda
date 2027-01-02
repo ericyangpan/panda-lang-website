@@ -15,4 +15,4 @@ fn show[T: Label](item: T)
 fn main()
   uses Console
 
-  do show(Book(title: "Panda"))
+  do show(item: Book(title: "Panda"))

@@ -9,6 +9,7 @@ import { join, relative, resolve } from 'node:path'
 import { preserveArchives } from './archives.js'
 import { checkBundle } from './bundle.js'
 import { evidence } from './verification.js'
+import { checkCompatibility } from './installer-compatibility.js'
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()
 const json = (path) => JSON.parse(readFileSync(path, 'utf8'))
@@ -40,11 +41,12 @@ export function checkPreview(preview, verified, current, files) {
   assert.equal(preview.compilerVersion, current.compiler)
   assert.deepEqual(current, verified, 'Preview inputs differ from the verified website commit')
   for (const key of ['compiler', 'website', 'tooling']) assert.match(preview.sourceRevisions[key], sha)
-  for (const name of ['capabilities.json', 'std/examples.json', 'cookbook/examples.json'])
+  for (const name of catalogs)
     assert.equal(files[name], preview.entrypointSha256[name], 'Changed ' + name)
 }
 
-const entrypoints = ['capabilities.json', 'std/examples.json', 'cookbook/examples.json',
+const catalogs = ['capabilities.json', 'std/examples.json', 'cookbook/examples.json']
+const entrypoints = [...catalogs,
   'llms.txt', 'llms-full.txt', 'versions.json', 'install.sh']
 const hashes = (dir, names = entrypoints) =>
   Object.fromEntries(names.map(name => [name, hash(join(dir, name))]))
@@ -88,12 +90,44 @@ export function inventory(root) {
   }
 }
 
-export function packageSite() {
-  const clean = () => {
-    assert.equal(git('status', '--porcelain', '--untracked-files=all'), '', 'Expected a clean website checkout')
-    return git('rev-parse', 'HEAD')
+function clean() {
+  assert.equal(git('status', '--porcelain', '--untracked-files=all'), '', 'Expected a clean website checkout')
+  return git('rev-parse', 'HEAD')
+}
+
+export function updatedPreview(report, revision, current, files, releaseEdition) {
+  assert.equal(report.strict, true)
+  assert.deepEqual(report.verification, current)
+  assert.equal(report.website.revision, revision, 'Run strict verification at this website commit')
+  const sourceRevisions = {}
+  for (const key of ['website', 'compiler', 'tooling']) {
+    assert.equal(report[key].dirty, false)
+    sourceRevisions[key] = report[key].revision
   }
+  assert.match(releaseEdition.website, sha)
+  assert.match(releaseEdition.sha256, /^[a-f0-9]{64}$/)
+  const preview = { compilerVersion: current.compiler, sourceRevisions, entrypointSha256: files, releaseEdition }
+  checkPreview(preview, report.verification, current, files)
+  return preview
+}
+
+function pinPreview(path) {
   const revision = clean()
+  const report = json(path)
+  const current = evidence()
+  assert.deepEqual(json('verification.json'), current)
+  assert.notEqual(json('release/ecosystem.json').compilerVersion, current.compiler)
+  checkCompatibility()
+  npm('.', 'run', 'build')
+  const file = 'release/preview.json'
+  const preview = updatedPreview(report, revision, current, hashes('dist', catalogs), json(file).releaseEdition)
+  assert.equal(clean(), revision)
+  writeFileSync(file, JSON.stringify(preview, null, 2) + '\n')
+}
+
+export function packageSite() {
+  const revision = clean()
+  checkCompatibility()
   npm('.', 'test')
   const release = json('release/ecosystem.json')
   const archives = json('release/archives.json')
@@ -146,4 +180,9 @@ export function writeSiteRecord(root, revision, previewSources) {
   return record
 }
 
-if (import.meta.main) packageSite()
+if (import.meta.main) {
+  const args = process.argv.slice(2)
+  if (!args.length) packageSite()
+  else if (args.length === 2 && args[0] === '--pin-preview') pinPreview(args[1])
+  else throw Error('Expected no arguments or --pin-preview path/to/docs-verification.json')
+}

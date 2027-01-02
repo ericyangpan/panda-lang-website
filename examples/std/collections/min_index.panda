@@ -10,5 +10,5 @@ fn fastest(times: Array[Int])
 fn main()
   uses Console
 
-  do fastest([43, 39, 41, 39])
-  do fastest([])
+  do fastest(times: [43, 39, 41, 39])
+  do fastest(times: [])

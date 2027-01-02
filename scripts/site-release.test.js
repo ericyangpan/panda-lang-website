@@ -3,7 +3,8 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { checkBaseline, checkPreview, checkProduction, inventory } from './site-release.js'
+import { checkBaseline, checkPreview, checkProduction, inventory, updatedPreview } from './site-release.js'
+import { checkCompatibility } from './installer-compatibility.js'
 import { siteOptions } from './deploy.js'
 
 const inputs = {
@@ -67,4 +68,27 @@ test('a preview requires matching verification inputs and all three catalogs', (
   assert.throws(() => checkPreview(preview, inputs, { ...inputs, sha256: {} }, entrypointSha256))
   for (const key of Object.keys(entrypointSha256))
     assert.throws(() => checkPreview(preview, inputs, inputs, { ...entrypointSha256, [key]: 'changed' }))
+})
+
+test('Mac compatibility requires the reviewed installer and exact example sources', () => {
+  const result = checkCompatibility()
+  for (const edit of [
+    { version: '0.0.0' }, { sha256: 'old' }, { programsSha256: 'unrelated' },
+    { sourceOnlyExamples: ['unknown'] }, { sourceOnlyDemos: ['calls', 'calls'] },
+  ]) assert.throws(() => checkCompatibility({ ...result, ...edit }))
+})
+
+test('a preview binds a clean strict receipt to the current content commit', () => {
+  const sourceRevisions = { website: 'a'.repeat(40), compiler: 'b'.repeat(40), tooling: 'c'.repeat(40) }
+  const report = { strict: true, verification: inputs }
+  for (const [name, revision] of Object.entries(sourceRevisions))
+    report[name] = { revision, dirty: false }
+  const baseline = { website: 'd'.repeat(40), sha256: 'e'.repeat(64) }
+  const entrypointSha256 = { ...files, 'cookbook/examples.json': 'tasks' }
+  const pins = updatedPreview(report, sourceRevisions.website, inputs, entrypointSha256, baseline)
+  assert.deepEqual(pins, { compilerVersion: inputs.compiler, sourceRevisions, entrypointSha256, releaseEdition: baseline })
+  for (const edit of [
+    { strict: false }, { verification: {} }, { website: report.tooling },
+    { compiler: { ...report.compiler, dirty: true } }, { tooling: { revision: 'main', dirty: false } },
+  ]) assert.throws(() => updatedPreview({ ...report, ...edit }, sourceRevisions.website, inputs, entrypointSha256, baseline))
 })

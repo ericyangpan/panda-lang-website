@@ -7,6 +7,6 @@ fn main()
   uses Console
 
   for n in [12, Int.max]
-    match square(n)
+    match square(x: n)
       Ok(value) -> do print(value)
       Err(_) -> do print("Overflow")

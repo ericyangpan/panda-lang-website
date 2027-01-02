@@ -47,6 +47,17 @@ const library = [
   ],
 ]
 const examples = loadExamples()
+const compatibility = JSON.parse(readFileSync('release/macos/compatibility.json', 'utf8'))
+const installer = JSON.parse(readFileSync('release/macos/release.json', 'utf8'))
+if (installer.sha256 !== compatibility.sha256 || installer.version !== compatibility.version)
+  throw Error('Review example compatibility with the macOS installer')
+
+function previewNote(zh) {
+  return zh
+    ? '在 Mac 上运行这段代码需要[从源码构建预览版](/zh/docs/projects/#install)。当前安装包尚不支持此示例。'
+    : 'To run this example on a Mac, [build the preview from source](/docs/projects/#install). The current installer lacks support for this example.'
+}
+
 const cookbook = loadCookbook(examples)
 const commands = JSON.parse(
   readFileSync('examples/guides/commands.json', 'utf8'),
@@ -121,6 +132,7 @@ function contract(symbol, zh) {
     const example = examples[symbol.name]
     if (!example) throw Error('Missing example for ' + symbol.name)
     const code = (language, text) => [fence + language, text, fence].join('\n')
+    if (compatibility.sourceOnlyExamples.includes(symbol.name)) blocks.push(previewNote(zh))
     blocks.push(code('panda', example.source.trimEnd()))
     if (example.command !== defaultCommand)
       blocks.push(code('sh', example.command))
@@ -177,7 +189,10 @@ function readPages(zh) {
               fence,
             ].join('\n')
           const code = program(mode + 's', file).trimEnd()
-          return [fence + 'panda ' + mode + ' ' + file, code, fence].join('\n')
+          const block = [fence + 'panda ' + mode + ' ' + file, code, fence].join('\n')
+          return mode === 'demo' && compatibility.sourceOnlyDemos.includes(file)
+            ? block + '\n\n' + previewNote(zh)
+            : block
         })
         .replace(/\{\{api:([\w.,]+)\}\}/g, (_, list) =>
           list
@@ -291,18 +306,10 @@ function renderPage(page, t) {
 
 function recipePages(zh, pages) {
   const recipes = cookbookPages(cookbook, zh, pages, catalog.compiler)
-  const { version, sha256, sourceOnlyTasks } = JSON.parse(
-    readFileSync('release/macos/compatibility.json', 'utf8'),
-  )
-  const installer = JSON.parse(readFileSync('release/macos/release.json', 'utf8'))
-  if (installer.sha256 !== sha256 || installer.version !== version)
-    throw Error('Review Cookbook compatibility with the macOS installer')
-  for (const id of sourceOnlyTasks) {
+  for (const id of compatibility.sourceOnlyTasks) {
     const page = recipes.find(p => p.path === 'cookbook/' + id + '/')
     if (!page) throw Error('Unknown Cookbook task ' + id)
-    const note = zh
-      ? `此实例用到了 Mac 安装包尚未包含的接口。请使用从 v${version} 标签源码构建的编译器。`
-      : `This example uses an API missing from the Mac installer. Build the compiler from the v${version} source tag to run it.`
+    const note = previewNote(zh)
     page.source = page.source.replace(page.intro, () => page.intro + '\n\n' + note)
     page.intro += '\n\n' + note
   }

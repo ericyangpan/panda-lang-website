@@ -344,3 +344,18 @@ test('the header links to the source and the footer leads to About and theme set
     assert.equal(html.includes('href="' + home + 'design/"'), path === home + 'about/', path)
   }
 })
+
+test('Mac compatibility notes identify the source build in both languages', () => {
+  for (const locale of ['/', '/zh/']) {
+    const note = locale === '/' ? 'build the preview from source' : '从源码构建预览版'
+    for (const path of ['docs/functions', 'std/collections', 'cookbook/merge-events']) {
+      for (const suffix of ['html', 'md']) {
+        const output = read(locale + path + '/index.' + suffix)
+        assert(output.includes(note) && output.includes('docs/projects/#install'), path)
+        assert.doesNotMatch(output, /v0\.25\.3 source tag|v0\.25\.3 标签源码/)
+      }
+    }
+    assert(!read(locale + 'docs/errors/index.md').includes(note))
+    assert(read(locale + 'docs/projects/index.md').includes('previewSources.compiler'))
+  }
+})
