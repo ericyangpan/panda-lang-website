@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { deployment } from './deploy.js'
+import { spawnSync } from 'node:child_process'
+import { checkUpgrade } from './bundle.js'
+import { deployment, uploadedVersion } from './deploy.js'
 
 const compiler = '0.25.0'
 const revision = 'a'.repeat(40)
@@ -32,4 +34,34 @@ test('a single host is allowed for an explicit dry run only', () => {
   assert.throws(() => options(local, ['--local']))
   assert.throws(() => options(local, ['--dry-run']))
   assert.deepEqual(options(local, ['--dry-run', '--local']), { dry: true, local: true })
+})
+
+test('only a complete main revision can supersede the live site', () => {
+  const live = { website: revision, editions: { '0.24.0': 'a', '0.25.0': 'b' }, tasks: 100 }
+  const next = { website: 'b'.repeat(40), compilerVersion: '0.25.3', tasks: 100,
+    editions: { ...live.editions, '0.25.3': 'c' } }
+  checkUpgrade(live, next, next.website)
+  assert.throws(() => checkUpgrade(live, next, revision))
+  for (const change of [{ tasks: 99 }, { editions: {} },
+    { editions: { ...next.editions, '0.25.0': 'changed' } }])
+    assert.throws(() => checkUpgrade(live, { ...next, ...change }, next.website))
+})
+
+test('only activate a uniquely identified upload to the website Worker', () => {
+  const upload = { type: 'version-upload', worker_name: 'panda-lang-website',
+    version_id: '01234567-89ab-cdef-0123-456789abcdef' }
+  const line = JSON.stringify(upload)
+  assert.equal(uploadedVersion('{}\n' + line + '\n'), upload.version_id)
+  for (const invalid of ['{}', line + '\n' + line, line.replace('website', 'other'),
+    JSON.stringify({ ...upload, version_id: null })])
+    assert.throws(() => uploadedVersion(invalid))
+})
+
+test('a Wrangler upload requires a packaged release while local preview remains available', () => {
+  const run = command => spawnSync(process.execPath, ['scripts/release-guard.js'], {
+    env: { ...process.env, WRANGLER_COMMAND: command, PANDA_SITE_PACKAGE: '' },
+  }).status
+  assert.equal(run('dev'), 0)
+  assert.notEqual(run('deploy'), 0)
+  assert.notEqual(run('versions upload'), 0)
 })
