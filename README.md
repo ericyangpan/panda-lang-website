@@ -98,7 +98,7 @@ The full check lints, type-checks and runs each standard library program in a te
 
 A standalone build serves the current preview at the root, `/next/` and `/v/<compiler>/` in English and Simplified Chinese. It emits self-contained HTML, Markdown, search data, browser demos, catalog, examples and agent indexes for each edition. The shared `/versions.json` registry maps compiler versions to paths. An empty default (`null`) means no stable release has been selected.
 
-The compiler's candidate build reconstructs each selected historical edition from a reviewed website commit and verifies its expected file digest. For an offline preview, build two website checkouts separately, then run `node scripts/archives.js /path/to/previous/dist` in the newer one. The importer verifies the tree against `archive-receipt.json`, preserves old file bytes and rejects conflicts. Use only trusted earlier builds. Run this after `npm test`, which replaces `dist/`.
+The compiler's candidate build reconstructs each selected historical edition from a reviewed website commit and verifies its expected file digest. For an offline preview, build two website checkouts separately, then run `node scripts/archives.js /path/to/previous/dist` in the newer one. The importer verifies the tree against `archive-receipt.json` and rejects conflicts. For 0.24.0 and 0.25.0, `release/edition-upgrades.json` pins both the original tree and the published tree with `/zh-Hans/` links and aligned page margins. Other archives are copied unchanged. Use only trusted earlier builds. Run this after `npm test`, which replaces `dist/`.
 
 ## Production
 

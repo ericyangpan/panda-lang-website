@@ -1,11 +1,26 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { publishedDigest } from './edition-upgrade.js'
 
 // Both standalone and compiler deployments replace the entire Workers asset set.
 export function checkBundle(root) {
   const read = path => readFileSync(join(root, path), 'utf8')
   const index = JSON.parse(read('versions.json'))
+  for (const { path, pages } of index.versions) {
+    const prefix = path.slice(1)
+    const summary = JSON.parse(read(prefix + 'std/examples.json'))
+    const listed = new Set(pages)
+    for (const page of pages) {
+      const pair = page.startsWith('/zh-Hans/') ? page.slice('/zh-Hans'.length) : '/zh-Hans' + page
+      assert.ok(listed.has(pair), 'Missing counterpart for ' + path + page.slice(1))
+    }
+    assert.ok(!existsSync(join(root, prefix, 'zh')), 'Legacy locale folder in ' + path)
+    for (const { description, zhUrl } of Object.values(summary.examples)) {
+      assert.ok(description['zh-Hans'] && description.en, 'Incomplete translation in ' + path)
+      assert.ok(new URL(zhUrl).pathname.startsWith(path + 'zh-Hans/'), 'Incorrect locale in ' + zhUrl)
+    }
+  }
   const cookbook = JSON.parse(read('cookbook/examples.json'))
   const tasks = Object.keys(cookbook.examples)
   assert.equal(index.preview, cookbook.compiler)
@@ -41,7 +56,7 @@ export function checkUpgrade(live, next, head) {
   for (const [version, digest] of Object.entries(live.editions)) {
     assert.ok(Object.hasOwn(next.editions, version), 'Missing edition ' + version)
     if (version !== next.compilerVersion)
-      assert.equal(next.editions[version], digest, 'Archive changed for ' + version)
+      assert.equal(next.editions[version], publishedDigest(version, digest), 'Archive changed for ' + version)
   }
   assert.ok(next.tasks >= (live.tasks ?? 100), 'Cookbook lost tasks')
 }

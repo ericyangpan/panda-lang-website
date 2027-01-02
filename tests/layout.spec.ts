@@ -101,3 +101,32 @@ for (const home of ['/', '/zh-Hans/']) {
     }
   })
 }
+
+test('versioned home and docs keep both edges in the viewport', async ({ page, request }) => {
+  const { versions } = await (await request.get('/versions.json')).json()
+  for (const { path } of versions) {
+    for (const slug of ['', 'zh-Hans/', 'docs/', 'zh-Hans/docs/']) {
+      const url = path + slug
+      expect((await page.goto(url))?.status(), url).toBe(200)
+      for (const width of [1440, 1280, 1024, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 })
+        const { edges, sections, overflow } = await page.evaluate(async () => {
+          await document.fonts.ready
+          const bounds = (el: Element) => {
+            const { left, right } = el.getBoundingClientRect()
+            return [left, right]
+          }
+          return {
+            edges: bounds(document.querySelector('header .bar, header .docs-bar')!),
+            sections: [...document.querySelectorAll('.doc-layout, main.wrap, main .wrap, footer.wrap')].map(bounds),
+            overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          }
+        })
+        const label = url + ' at ' + width + 'px'
+        expect(overflow, label).toBeLessThanOrEqual(0)
+        expect(sections.length, label).toBeGreaterThan(0)
+        for (const section of sections) expect(section, label).toEqual(edges)
+      }
+    }
+  }
+})

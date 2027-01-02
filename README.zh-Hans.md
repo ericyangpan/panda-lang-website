@@ -102,7 +102,7 @@ npm run verify:docs
 
 独立构建会在根路径、`/next/` 和 `/v/<compiler>/` 提供当前预览版的英文及简体中文内容。每个版本都有独立的 HTML、Markdown、搜索数据、浏览器演示、API 目录、示例和智能体索引。共享的 `/versions.json` 记录编译器版本与路径的对应关系。默认版本为 `null` 表示尚未指定稳定版。
 
-构建编译器候选版本时，脚本会从经过审查的官网提交重建指定的历史版本，并核对文件摘要。若要离线预览，请分别构建新旧两份官网工作副本，再到新版目录中运行 `node scripts/archives.js /path/to/previous/dist`。导入器根据 `archive-receipt.json` 校验目录树，原样保留历史文件，遇到冲突会拒绝导入。只导入可信的历史构建产物。由于 `npm test` 会替换 `dist/`，请在测试结束后再导入。
+构建编译器候选版本时，脚本会从经过审查的官网提交重建指定的历史版本，并核对文件摘要。若要离线预览，请分别构建新旧两份官网工作副本，再到新版目录中运行 `node scripts/archives.js /path/to/previous/dist`。导入器根据 `archive-receipt.json` 校验目录树，遇到冲突会拒绝导入。`release/edition-upgrades.json` 记录 0.24.0 和 0.25.0 的原始摘要，以及统一 `/zh-Hans/` 链接和页面边距后的发布摘要。其他历史版本保持原样。只导入可信的历史构建产物。由于 `npm test` 会替换 `dist/`，请在测试结束后再导入。
 
 ## 生产部署
 
