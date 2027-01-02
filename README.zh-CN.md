@@ -40,13 +40,7 @@ npm run test:browser
 
 ### 布局与样式
 
-`src/pages/` 中的页面共用 `src/layouts/Site.astro` 布局，以及 `src/components/` 中的导航、搜索和页脚组件。`src/lib/` 中的 TypeScript 模块提供页面数据。`src/styles/site.css` 定义 Tailwind 主题和全站容器 `wrap`。各页使用相同的自适应边距，页头与页脚始终采用标准宽度。
-
-| 内容 | 最大宽度 | 模板类名 |
-| --- | --- | --- |
-| 关于 | 50rem | `wrap max-w-reading` |
-| 首页、开发工具、设计系统 | 75rem | `wrap` |
-| 开发文档、标准库、编程实例、开发进展 | 90rem | `wrap max-w-wide` |
+`src/pages/` 中的页面共用 `src/layouts/Site.astro` 布局，以及 `src/components/` 中的导航、搜索和页脚组件。`src/lib/` 中的 TypeScript 模块提供页面数据。`src/styles/site.css` 定义 Tailwind 主题和全站容器 `wrap`。页头、各内容区和页脚左右对齐，最大宽度统一为 `75rem`。文档两侧的目录包含在这个宽度内。关于页只限制段落行长。
 
 `npm run build` 通过 `scripts/build.js` 渲染 Astro 页面，生成 Markdown 和智能体文档，并打包各个独立版本。浏览器脚本位于 `public/`，从所在版本的目录加载。只有主站提供当前安装包。
 

@@ -14,9 +14,7 @@
   --spacing-page: clamp(2.5rem, 5vw, 4.5rem);
   --breakpoint-lessons: 58rem;
   --breakpoint-spacious: 70rem;
-  --container-reading: 50rem;
   --container-standard: 75rem;
-  --container-wide: 90rem;
   --font-sans: "Helvetica Neue", Inter, "Hiragino Sans GB", "PingFang SC", "Noto Sans CJK SC", sans-serif;
   --font-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   --font-mono: Menlo, Jet, monospace;

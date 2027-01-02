@@ -4,7 +4,7 @@ import type { progressPage } from '../lib/progress'
 interface Props { page: ReturnType<typeof progressPage>, zh: boolean }
 const { page, zh } = Astro.props
 ---
-<main class="wrap max-w-wide py-page progress" id="progress">
+<main class="wrap py-page progress" id="progress">
   <div class="progress-heading flex flex-wrap items-center justify-between gap-3">
     <h1 class="page-title">{page.title}</h1>
     <a class="branch" href={github}>panda-prime/panda · main ↗</a>

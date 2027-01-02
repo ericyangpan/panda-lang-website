@@ -13,6 +13,7 @@
   margin: 0 0 1rem;
 }
 .about p {
+  max-inline-size: 70ch;
   line-height: 1.7;
   text-wrap: pretty;
   letter-spacing: normal;
