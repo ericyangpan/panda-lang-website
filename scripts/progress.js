@@ -1,18 +1,26 @@
+import { readFileSync } from 'node:fs'
 import { projectPage } from './project.js'
 import { github } from './content.js'
+
+const read = name => JSON.parse(readFileSync('release/' + name + '.json', 'utf8'))
+const release = read('ecosystem')
+const mac = read('macos/compatibility')
+const platforms = ['macos-arm64', 'linux-x86_64', 'windows-x86_64']
+const crossPlatform = release.verificationScope === 'cross-platform' && platforms.every(k => release.kits[k])
 
 export function progressPage(base, zh, version) {
   const title = zh ? '开发进展' : 'Development'
   const description = zh
-    ? '跟踪 Panda 主分支的语言能力、验证结果、版本变化和发布路线。'
-    : 'Track language features, checks, changes and release milestones on Panda’s main branch.'
+    ? '查看 Panda 的 1.0 验收进度、近期交付、测试缺口与各版 API 变化。'
+    : 'Track Panda 1.0 readiness, recent changes, coverage gaps and API differences across versions.'
   const main = `<main class="wrap progress" id="progress">
     <div class="progress-heading">
       <h1>${title}</h1>
       <a class="branch" href="${github}">panda-prime/panda · main ↗</a>
     </div>
     <p class="progress-message" role="status">${zh ? '正在读取主分支的验证结果…' : 'Loading main branch results…'}</p>
-    <div id="dashboard"></div>
+    <div id="dashboard" data-release="${release.compilerVersion}" data-installer="${mac.version}"
+      data-tasks="${mac.sourceOnlyTasks.length}" data-compiler="${crossPlatform ? release.sourceRevisions.compiler : ''}"></div>
     <noscript>${description} <a href="${github}">GitHub ↗</a></noscript>
   </main>`
   const md = [

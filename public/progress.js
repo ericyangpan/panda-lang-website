@@ -3,35 +3,9 @@ import { inventory, percent, trendDelta, trendSeries } from './progress-metrics.
 import { setupNavigation } from './navigation.js'
 import { changesZh } from './progress-zh.js'
 
-const org = 'https://github.com/panda-prime/'
-const repo = org + 'panda/'
-const t = (en, zh) => document.documentElement.lang === 'en' ? en : zh
-const unique = (rows, key) => [...new Set(rows.map(row => row[key]))]
-const state = value => ({
-  pending: t('Checking', '验证中'), unknown: t('Unverified', '未验证'),
-  incomplete: t('Checks incomplete', '验证未全部通过'), failed: t('Failed', '失败'),
-  passed: t('Passed', '通过'), ok: t('Passed', '通过'), FAILED: t('Failed', '失败'),
-  ignored: t('Skipped', '跳过'),
-})[value]
-
-function el(tag, cls, ...children) {
-  const element = document.createElement(tag)
-  if (cls) element.className = cls
-  element.append(...children)
-  return element
-}
-
-function link(href, text) {
-  const a = el('a', '', text)
-  a.href = href
-  return a
-}
-
-function panel(id, title, ...children) {
-  const section = el('section', 'panel', el('h2', '', title), ...children)
-  section.id = id
-  return section
-}
+import { org, repo, t, unique, state, el, link, panel, unavailable, select } from './progress-ui.js'
+import { commitRange } from './progress-analysis.js'
+import { navigation, milestone, attention, matrix, apiPanel, quality, checks } from './progress-review.js'
 
 function overview(d) {
   const headline = link(repo + 'actions/runs/' + d.run, state(d.status) + ' ↗')
@@ -39,23 +13,22 @@ function overview(d) {
   const summary = el('div', 'revision',
     el('strong', '', t('Development v', '开发版 v') + d.version), link(repo + 'commit/' + d.sha, d.sha.slice(0, 7)),
     'Linux', headline, el('time', '', new Date(d.updated).toLocaleString(document.documentElement.lang)))
+  const last = d.status === 'pending' ? d.recent?.findLast(r => r.status === 'passed') : null
+  if (last) summary.append(link(repo + 'actions/runs/' + last.run,
+    t('Test counts below · last pass ', '下方测试数来自上次通过的 ') + last.sha.slice(0, 7)))
   const metrics = el('div', 'metrics')
   const names = {
     cargo: t('Cargo tests', 'Cargo 测试'), standard: t('Standard library examples', '标准库示例'),
     cookbook: t('Cookbook tasks', 'Cookbook 任务'), tooling: t('Editor tests', '编辑器工具测试'),
   }
   for (const [key, name] of Object.entries(names)) {
-    const check = d.checks[key]
+    const check = last?.checks[key] || d.checks[key]
     const value = check.passed == null ? '—' : String(check.passed)
     const total = key === 'cargo' && d.tests.length ? ' / ' + d.tests.length : ''
     metrics.append(el('div', '', name, el('div', 'metric',
       el('strong', '', value), total, el('small', check.state, state(check.state)))))
   }
   return el('div', 'summary', summary, metrics)
-}
-
-function unavailable(d) {
-  return el('small', '', d.status === 'pending' ? t('Measuring…', '统计中…') : t('No data for this revision', '此提交暂无数据'))
 }
 
 function meter(label, value) {
@@ -404,27 +377,32 @@ function roadmap(d) {
   return box
 }
 
-function select(label, choices, update, includeAll = true) {
-  const control = el('select', '')
-  control.setAttribute('aria-label', label)
-  if (includeAll) control.add(new Option(label, ''))
-  for (const [value, text] of choices) control.add(new Option(text, value))
-  control.onchange = update
-  return control
-}
-
 function changes(d) {
   const types = { feat: '功能', fix: '修复', test: '测试', docs: '文档', ci: '持续集成',
     chore: '维护', perf: '性能', build: '构建', refactor: '重构' }
+  const period = select(t('Current version', '当前版本'), [
+    ['7', t('Last 7 days', '近 7 天')], ['30', t('Last 30 days', '近 30 天')],
+  ], render)
+  const stats = el('div', 'activity-stats')
   const items = el('div', 'scroll changes')
   const count = el('small', '')
   const scopes = unique(d.commits, 'scope').filter(Boolean).sort()
   const scope = select(t('All modules', '所有模块'), scopes.map(x => [x, x]), render)
   const kind = select(t('All types', '所有类型'),
-    unique(d.commits, 'kind').map(x => [x, t(x, types[x] || x)]), render)
+    [...unique(d.commits, 'kind').map(x => [x, t(x, types[x] || x)]), ['breaking', t('Breaking', '不兼容')]], render)
   function render() {
-    const rows = d.commits.filter(c => (!kind.value || c.kind === kind.value) &&
-      (!scope.value || c.scope === scope.value))
+    const all = commitRange(d, period.value).filter(c => !scope.value || c.scope === scope.value)
+    const is = (row, key) => key === 'breaking' ? row.breaking : row.kind === key
+    const rows = all.filter(c => !kind.value || is(c, kind.value))
+    stats.replaceChildren(...[['feat', t('Features', '功能')], ['fix', t('Fixes', '修复')],
+      ['perf', t('Performance', '性能')], ['breaking', t('Breaking', '不兼容')]].map(([key, label]) => {
+      const button = el('button', '', el('b', '', String(all.filter(c => is(c, key)).length)), label)
+      button.disabled = !all.some(c => is(c, key)) && kind.value !== key
+      button.setAttribute('aria-pressed', String(kind.value === key))
+      button.onclick = () => { kind.value = kind.value === key ? '' : key; render() }
+      return button
+    }))
+    items.scrollTop = 0
     count.textContent = rows.length + t(' commits', ' 次主线提交')
     items.replaceChildren()
     for (const c of rows) {
@@ -432,13 +410,13 @@ function changes(d) {
       const a = link(repo + 'commit/' + c.sha, title)
       a.title = c.title
       items.append(el('div', 'change', el('small', 'label ' + c.kind, t(c.kind, types[c.kind] || c.kind)),
-        el('div', '', a, el('code', '', [c.scope, c.sha.slice(0, 7), c.date].filter(Boolean).join(' · ')))))
+        el('div', '', a, el('code', '', [c.breaking ? t('Breaking', '不兼容') : '', c.scope, c.sha.slice(0, 7), c.date].filter(Boolean).join(' · ')))))
     }
     if (!rows.length) items.append(t('No matching changes.', '没有匹配的变更。'))
   }
   render()
-  return panel('commits', 'v' + d.version + t(' changes', ' 变更'),
-    el('div', 'filters', scope, kind, count), items)
+  return panel('commits', t('Recent changes', '近期交付'), el('div', 'filters', period, scope, kind),
+    stats, count, items)
 }
 
 function ecosystem(d) {
@@ -518,8 +496,13 @@ let loading = false
 let error = false
 const root = () => document.querySelector('#dashboard')
 function display(data) {
-  root().replaceChildren(overview(data), el('div', 'panels', coverage(data), library(data), timeline(data), contracts(data), trend(data.history),
-    roadmap(data), changes(data), pins(data), ecosystem(data)), suites(data))
+  const release = root().dataset
+  root().replaceChildren(overview(data), navigation(), el('div', 'panels',
+    attention(data, release), milestone(data, release), changes(data), matrix(data, release),
+    quality(data), checks(data), coverage(data), library(data), apiPanel(data),
+    timeline(data), contracts(data), trend(data.history), roadmap(data), ecosystem(data), pins(data)), suites(data))
+  if (!current && location.hash && !window.scrollY)
+    document.getElementById(location.hash.slice(1))?.scrollIntoView()
 }
 function message() {
   const node = document.querySelector('.progress-message')

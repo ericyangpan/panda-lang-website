@@ -15,6 +15,8 @@ Node.js 24 and npm build static HTML, Markdown, CSS, JavaScript and search index
 
 The [development dashboard](https://dotpanda.dev/progress/) follows the compiler’s `main` branch across documentation editions. The Worker serves `/api/progress` from the public `progress-data` branch of `panda-prime/panda`. Visible dashboards check for updates every minute. Upstream caching can delay results. The report identifies its commit and Linux workflow run. Release verification is recorded separately in `/ecosystem.json`.
 
+The 1.0 matrix links core contracts to documentation and test filters. Linux checks and matching three-platform evidence are separate. Changed-line coverage counts instrumented lines added or edited since the previous version or push. API comparisons use the latest verified catalog per version and include receiver, signature, overload and contract changes. The check history retains up to 30 completed runs.
+
 ## Standalone development
 
 ```sh
