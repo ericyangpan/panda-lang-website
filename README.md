@@ -1,6 +1,15 @@
-# Panda website
+<h1>
+  <a href="https://dotpanda.dev/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/panda-prime/panda/main/docs/brand/panda-dark.svg">
+      <img src="https://raw.githubusercontent.com/panda-prime/panda/main/docs/brand/panda.svg" width="244" alt="Panda">
+    </picture>
+  </a>
+</h1>
 
-[English](https://dotpanda.dev/) · [简体中文](https://dotpanda.dev/zh/)
+**English** · [简体中文](README.zh-CN.md)
+
+This repository contains the source for the **Panda website**, available in [English](https://dotpanda.dev/) and [Simplified Chinese](https://dotpanda.dev/zh/).
 
 Node.js 24 and npm build static HTML, Markdown, CSS, JavaScript and search indexes for both languages. Browser examples run locally in WebAssembly. Only `dist/` is served. The Inter and JetBrains Mono fonts include their SIL Open Font Licenses in `public/assets/`.
 
