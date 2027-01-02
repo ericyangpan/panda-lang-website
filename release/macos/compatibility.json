@@ -1,0 +1,18 @@
+{
+  "version": "0.25.3",
+  "sha256": "4287b1f089d4e0cdfabdd9a6c97c32f457fbc2b885ad07bf39739341976c1f1c",
+  "sourceOnlyTasks": [
+    "leap-year",
+    "merge-events",
+    "month-end",
+    "month-length",
+    "normalize-path",
+    "page-count",
+    "parse-exponent",
+    "parse-price",
+    "previous-day",
+    "read-binary",
+    "round-even",
+    "validate-json"
+  ]
+}

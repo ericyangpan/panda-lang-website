@@ -1,6 +1,7 @@
 import { loadCookbook } from './cookbook.js'
 import { cookbookPages } from './cookbook-pages.js'
 import { aboutPage } from './about.js'
+import { toolsPage } from './tools.js'
 import { progressPage } from './progress.js'
 import { designPage } from './design.js'
 import {
@@ -288,6 +289,26 @@ function renderPage(page, t) {
   )
 }
 
+function recipePages(zh, pages) {
+  const recipes = cookbookPages(cookbook, zh, pages, catalog.compiler)
+  const { version, sha256, sourceOnlyTasks } = JSON.parse(
+    readFileSync('release/macos/compatibility.json', 'utf8'),
+  )
+  const installer = JSON.parse(readFileSync('release/macos/release.json', 'utf8'))
+  if (installer.sha256 !== sha256 || installer.version !== version)
+    throw Error('Review Cookbook compatibility with the macOS installer')
+  for (const id of sourceOnlyTasks) {
+    const page = recipes.find(p => p.path === 'cookbook/' + id + '/')
+    if (!page) throw Error('Unknown Cookbook task ' + id)
+    const note = zh
+      ? `此实例用到了 Mac 安装包尚未包含的接口。请使用从 v${version} 标签源码构建的编译器。`
+      : `This example uses an API missing from the Mac installer. Build the compiler from the v${version} source tag to run it.`
+    page.source = page.source.replace(page.intro, () => page.intro + '\n\n' + note)
+    page.intro += '\n\n' + note
+  }
+  return recipes
+}
+
 export function buildDocs(base) {
   const licenseUrl = base + '/LICENSE.txt'
   const links = [base + '/', base + '/zh/']
@@ -299,7 +320,7 @@ export function buildDocs(base) {
   const redirects = []
   for (const zh of [false, true]) {
     const pages = readPages(zh)
-    pages.push(...cookbookPages(cookbook, zh, pages, catalog.compiler))
+    pages.push(...recipePages(zh, pages))
     const search = []
     const root = pages[0].url
     index.push('', '## ' + (zh ? '简体中文' : 'English'), '')
@@ -370,9 +391,8 @@ export function buildDocs(base) {
             .trim(),
         })
     }
-    writeFileSync('dist' + root + 'search.json', JSON.stringify(search))
 
-    for (const render of [aboutPage, designPage, progressPage]) {
+    for (const render of [aboutPage, designPage, progressPage, toolsPage]) {
       const page = render(base, zh, catalog.compiler)
       const folder = 'dist' + page.url
       mkdirSync(folder, { recursive: true })
@@ -381,7 +401,10 @@ export function buildDocs(base) {
       links.push(base + page.url)
       index.push('- [' + page.title + '](' + base + page.url + 'index.md)')
       full.push(page.md)
+      if (render === toolsPage)
+        search.push({ href: page.url, page: page.title, title: page.title, text: page.md.replace(/\s+/g, ' ') })
     }
+    writeFileSync('dist' + root + 'search.json', JSON.stringify(search))
   }
   writeFileSync(
     'dist/std/examples.json',

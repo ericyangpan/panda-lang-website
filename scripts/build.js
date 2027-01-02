@@ -11,7 +11,6 @@ import { languageSwitch, repositoryLink, siteFooter, versionChooser } from './do
 import { icon } from './icons.js'
 
 const base = 'https://dotpanda.dev'
-const sections = ['overview', 'examples', 'guide', 'faq']
 const programs = ['hello', 'square', 'loop']
 
 function render(t, zh, installer) {
@@ -43,7 +42,7 @@ ${icons}
 <header>
   <div class="wrap bar">
     ${brand('#overview')}
-    <nav id="navigation">${sections.slice(1).map((id, i) => `<a href="#${id}">${t.nav[i + 1]}</a>`).join('')}<a href="${link}docs/">${zh ? '开发文档' : 'Docs'}</a><a href="${link}std/">${zh ? '标准库' : 'Standard library'}</a><a href="${link}cookbook/">${zh ? '编程实例' : 'Cookbook'}</a></nav>
+    <nav id="navigation"><a href="#guide">${t.nav[2]}</a><a href="${link}docs/">${zh ? '开发文档' : 'Docs'}</a><a href="${link}std/">${zh ? '标准库' : 'Standard library'}</a><a href="${link}cookbook/">${zh ? '编程实例' : 'Cookbook'}</a><a href="${link}tools/">${zh ? '开发工具' : 'Tools'}</a></nav>
     <div class="tools">
       ${versionChooser(catalog.compiler, link, zh)}
       ${languageSwitch(zh)}

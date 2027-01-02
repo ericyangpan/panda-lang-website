@@ -48,7 +48,7 @@ export function pageTemplate({ base, pages, i, zh, version, renderPage }) {
   const library = local('Standard library', '标准库')
   const cookbook = local('Cookbook', '编程实例')
   const section = page.cookbook ? cookbook : page.library ? library : docs
-  const links = [['docs', docs], ['std', library], ['cookbook', cookbook]]
+  const links = [['docs', docs], ['std', library], ['cookbook', cookbook], ['tools', local('Tools', '开发工具')]]
     .map(([slug, label]) =>
       `<a href="${home}${slug}/"${section === label ? ' aria-current="true"' : ''}>${label}</a>`,
     ).join('')

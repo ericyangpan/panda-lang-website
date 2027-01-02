@@ -28,6 +28,7 @@ const ids = new Map(
 )
 function checkLink(href, path = '/') {
   const url = new URL(href, base + path)
+  if (url.href === repositories[1] + '/blob/main/README.zh-CN.md') return
   if (repositories.includes(url.href) || releaseLinks.includes(url.href)) return
   assert.equal(url.origin, base)
   for (const edition of ['/next/', '/v/' + compiler + '/']) {
@@ -127,7 +128,7 @@ test('every article has matching translations, Markdown and index entries', () =
     }
     const entries = JSON.parse(read(root + 'search.json'))
     for (const { href, text } of entries) {
-      assert.ok(local.includes(href.split('#')[0]), href)
+      assert.ok(local.includes(href.split('#')[0]) || href === root.replace('/docs/', '/tools/'), href)
       assert.ok(text)
       checkLink(href)
     }

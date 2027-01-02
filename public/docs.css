@@ -637,7 +637,7 @@ dialog p {
     padding: 0.75rem 1rem;
   }
 }
-@media (max-width: 43rem) {
+@media (max-width: 48rem) {
   .mobile-sections {
     display: flex;
     flex-wrap: wrap;

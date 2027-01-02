@@ -138,3 +138,5 @@ npm run deploy -- /path/to/candidate
 ## 许可证
 
 官网代码、文档和示例采用 [MIT 许可证](LICENSE)，也可在官网查看[纯文本版本](https://dotpanda.dev/LICENSE.txt)。网站插画和品牌标识不在此授权范围内。GitHub 图标来自 [Octicons](https://github.com/primer/octicons)，采用 [MIT 许可证](public/assets/octicons-LICENSE.txt)。[Inter](public/assets/inter-LICENSE.txt) 和 [JetBrains Mono](public/assets/jetbrains-mono-LICENSE.txt) 字体保留各自的许可证。
+
+编辑器图标来自 [Simple Icons](https://github.com/simple-icons/simple-icons)（CC0 1.0）。
