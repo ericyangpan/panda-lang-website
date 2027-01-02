@@ -6,5 +6,9 @@
   "0.25.0": {
     "website": "5666ac9958d829dd57e7328436c92e75d14708f2",
     "sha256": "39b16294ed87d5c5a42774b269146952784e66ea7abc9ffe2459ac1f74b7846f"
+  },
+  "0.25.3": {
+    "website": "1deececb996f730fb295722fd67b608e777c1da1",
+    "sha256": "e51df741c6a0ab1f49fb448fcd462538344f7f9e369f981c087f44fac514936a"
   }
 }

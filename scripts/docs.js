@@ -170,6 +170,7 @@ function readPages(zh) {
       const source = template
         .trim()
         .replaceAll('{{version}}', catalog.compiler)
+        .replaceAll('{{macVersion}}', installer.version)
         .replace(/\{\{commands:(\w+)\}\}/g, (_, key) =>
           [fence + 'sh', ...commands[key], fence].join('\n'),
         )

@@ -11,7 +11,7 @@ The development preview at `/next/` can change. Bookmark `/v/{{version}}/` for t
 - For an **offline kit**, check the version, operating system, CPU architecture and SHA-256 against a trusted source. Follow `docs/tooling/installation.md` from the matching compiler revision. Install into a new, dedicated directory and put its `bin` first on `PATH`.
 - When **building from source**, pin the exact compiler commit. Preview builds can share a version number.
 
-The `*` parameter separator and function defaults require the development preview. The Mac installer and the `v0.25.3` tag predate this syntax. For this preview, open `/site.json`, find `previewSources.compiler`, and check out that commit in the [Panda repository](https://github.com/panda-prime/panda). Run `cargo build --locked` and select `target/debug/panda` in your terminal and editor.
+The Mac installer provides Panda {{macVersion}}. For the `*` parameter separator and constant defaults, use Panda {{version}}. The `v0.25.3` tag predates this syntax. To build the documented preview, read `previewSources.compiler` from `/site.json` and check out that commit in the [Panda repository](https://github.com/panda-prime/panda). Run `cargo build --locked` and select `target/debug/panda` in your terminal and editor.
 
 The site root serves the latest cross-platform verification record at `/ecosystem.json`. Check that `compilerVersion` is `{{version}}` before using `sourceRevisions.compiler` to select a [compiler commit](https://github.com/panda-prime/panda). Each digest in `kits` applies only to the listed operating system and architecture.
 

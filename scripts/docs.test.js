@@ -370,6 +370,9 @@ test('Mac compatibility notes identify the source build in both languages', () =
       }
     }
     assert(!read(locale + 'docs/errors/index.md').includes(note))
-    assert(read(locale + 'docs/projects/index.md').includes('previewSources.compiler'))
+    const guide = read(locale + 'docs/projects/index.md')
+    assert(guide.includes('previewSources.compiler'))
+    assert(guide.includes('Panda ' + compiler) && guide.includes('Panda ' + version))
+    assert(!guide.includes('{{macVersion}}'))
   }
 })
