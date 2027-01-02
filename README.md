@@ -85,7 +85,7 @@ The compiler's candidate build reconstructs each selected historical edition fro
 
 ### Website updates
 
-A full clone of this repository, Node 24 and npm are sufficient for website builds. The website workflow tests every push. When the preview and release compiler versions match, it also verifies the standalone package and archived editions. Select `package_site` in a manual workflow run to require this check for any revision. The workflow does not deploy. Run these commands from a clean checkout of the reviewed website revision. Deployment uses the existing Cloudflare Worker and credentials.
+Use Node 24, npm and a full clone of this repository. Every CI run tests and packages the entire site with archived editions. CI does not deploy. Publish from a clean checkout of the current GitHub `main` commit using the existing Cloudflare credentials.
 
 ```sh
 npm ci
@@ -94,9 +94,9 @@ npm run deploy -- --dry-run
 npm run deploy
 ```
 
-Each packaging or deployment command rebuilds the website and runs its tests. The build checks the API catalog, grammar, examples, browser runtime, Wasm files and verification scripts against the website revision in `release/ecosystem.json`. The generated API catalog and standard library examples must match the release digests. Each archived edition is rebuilt from a commit in `release/archives.json` and checked against its published tree digest. A production deployment also checks that the live compiler release still matches the baseline.
+The website rebuilds the current preview and verifies compiler inputs against the reviewed source revision. If the preview is ahead of `release/ecosystem.json`, `release/preview.json` pins the strictly verified website, compiler and tooling revisions, the three catalog digests and the last published edition of the cross-platform release. Update these pins only from a matching strict verification report and the live edition receipt. Previous editions in `release/archives.json` must match the released digests.
 
-`/ecosystem.json` is the unmodified compiler release record. Its website revision and hashes describe the original compiler candidate. `/site.json` identifies an independent website deployment, its entry points and archived editions. The site digest covers sorted pairs of relative paths and file digests, excluding `site.json` itself. To roll back a website change, deploy the earlier website commit against the same compiler baseline.
+`/ecosystem.json` retains the original cross-platform record. `/site.json` identifies the deployed website, documentation preview, installer, Cookbook and archived editions. Both deployment paths stage a complete Worker version. Before upload and activation they check the main revision, production baseline, deployment ID and archive digests. Use `npm run deploy` for all website changes, including dashboard updates. To revert a change, commit its reversal to main and deploy the resulting site.
 
 ### macOS installer
 
@@ -112,7 +112,7 @@ The installation script verifies the SHA-256 digest, Developer ID Installer team
 curl -fsSL https://dotpanda.dev/install.sh | sh -s -- --verify-only
 ```
 
-[Panda Releases](https://github.com/panda-prime/panda/releases) hosts the package and its SHA-256 file. The homepage version links to the release notes. The download button and script use the same versioned asset. After publishing a release, verify the asset and record its version, byte count, signing team and digest in `release/macos/release.json`. Website builds use that manifest and the installer template without downloading or bundling the package.
+[Panda Releases](https://github.com/panda-prime/panda/releases) hosts the package and its SHA-256 file. The homepage version links to the release notes. The download button and script use the same versioned asset. After publishing a release, verify the asset and record its version, byte count, signing team and digest in `release/macos/release.json`. Record any source-only Cookbook tasks for that exact asset in `release/macos/compatibility.json`. Website builds use that manifest and the installer template without downloading or bundling the package.
 
 ### Compiler releases
 
@@ -125,9 +125,9 @@ npm run deploy -- /path/to/candidate --dry-run
 npm run deploy -- /path/to/candidate
 ```
 
-The deployment checks the compiler and site commits, all kit digests and the staged files. Only the verified `site/` directory is sent to the existing `panda-lang-website` Worker at `dotpanda.dev`. The command never rebuilds the site. A single-host rehearsal requires both `--local` and `--dry-run`. For rollback use the previous verified artifact and its matching checkouts.
+The candidate must target the current website main commit and preserve all published archives and site sections. The verifier checks the source revisions, all kit digests and the staged files. The deployment stages the verified `site/` with a separate website receipt. A single-host rehearsal requires both `--local` and `--dry-run`.
 
-After publishing a compiler candidate, copy the verified `site/ecosystem.json` to `release/ecosystem.json`. Update `release/archives.json` with each historical version and its website commit from the compiler's matching `.github/ecosystem.json`. Commit the baseline together and run the website packaging check before the next standalone deployment.
+After publishing a compiler candidate, copy the verified `site/ecosystem.json` to `release/ecosystem.json`. Update `release/archives.json` from the matching compiler pins, remove obsolete preview pins and run the full packaging check before the next website deployment.
 
 A Cloudflare Single Redirect on the `yangpan.com` zone sends HTTP and HTTPS requests for `panda.yangpan.com` to `https://dotpanda.dev` with status 308, preserving the path and query string. The old hostname uses a proxied DNS record and has no Worker binding.
 

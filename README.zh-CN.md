@@ -89,7 +89,7 @@ npm run verify:docs
 
 ### 更新官网
 
-完整克隆本仓库，安装 Node.js 24 和 npm，即可构建官网。官网工作流会在每次推送后运行测试。预览版与发布版的编译器版本一致时，工作流还会验证独立站点包和历史文档。手动运行时勾选 `package_site` 即可对所选提交强制执行打包检查。工作流不会部署网站。检出已审查的官网提交，确认工作区没有未提交的改动后，再运行以下命令。部署会使用已有的 Cloudflare Worker 和凭据。
+完整克隆本仓库，安装 Node.js 24 和 npm。每次 CI 都会测试并打包包含历史文档的完整网站。工作流不会自动部署。发布时请使用 GitHub 上最新的 `main` 提交和已有的 Cloudflare 凭据，并确保工作区干净。
 
 ```sh
 npm ci
@@ -98,9 +98,9 @@ npm run deploy -- --dry-run
 npm run deploy
 ```
 
-每次打包或部署都会重新构建并测试官网。构建脚本以 `release/ecosystem.json` 中记录的官网提交为基准，检查 API 目录、语法、示例、浏览器运行时、Wasm 文件和验证脚本。生成的 API 目录和标准库示例必须与发布摘要一致。脚本会根据 `release/archives.json` 中的提交重建各个历史版本，并核对已发布的目录树摘要。部署到生产环境时，还会确认线上编译器版本与基准记录一致。
+打包时会重新构建当前文档预览版，核对已验证的编译器输入。预览版领先于 `release/ecosystem.json` 时，`release/preview.json` 固定官网、编译器和工具仓库的提交、三份目录数据的摘要，以及跨平台版本最后一次上线的文档快照。更新这些记录时，使用对应的严格验证报告和线上归档摘要。`release/archives.json` 中的历史版本必须匹配已发布的摘要。
 
-`/ecosystem.json` 原样保留编译器发布记录，其中的官网提交和哈希值对应最初的编译器候选版本。`/site.json` 记录独立部署的官网版本、入口文件和历史版本。计算网站摘要时，将文件的相对路径及其摘要配对排序，排除 `site.json` 自身。要回滚官网，请在同一编译器基准下部署较早的官网提交。
+`/ecosystem.json` 保留跨平台验证记录。`/site.json` 记录当前官网提交、文档预览版、安装包、编程实例和历史版本。官网和编译器两种发布方式都先上传完整的 Worker 版本。上传前和切换流量前会核对主分支提交、线上基准、部署标识和历史文档摘要。包括开发进展页在内的所有官网更新均使用 `npm run deploy`。回滚时，请将撤销改动的提交合入主分支，再部署完整网站。
 
 ### macOS 安装包
 
@@ -116,7 +116,7 @@ curl -fsSL https://dotpanda.dev/install.sh | sh
 curl -fsSL https://dotpanda.dev/install.sh | sh -s -- --verify-only
 ```
 
-发布新版本后，核对 GitHub 上的安装包和 SHA-256 文件，在 `release/macos/release.json` 中记录版本号、字节数、签名团队和摘要。官网根据清单与脚本模板生成安装入口，构建时无需下载安装包。
+发布新版本后，核对 GitHub 上的安装包和 SHA-256 文件，在 `release/macos/release.json` 中记录版本号、字节数、签名团队和摘要。在 `release/macos/compatibility.json` 中记录该安装包无法运行的编程实例。
 
 ### 发布编译器
 
@@ -129,9 +129,9 @@ npm run deploy -- /path/to/candidate --dry-run
 npm run deploy -- /path/to/candidate
 ```
 
-部署脚本核对编译器和官网的提交、所有开发包的摘要以及待部署的文件。只有验证通过的 `site/` 目录会上传到服务于 `dotpanda.dev` 的现有 `panda-lang-website` Worker。此命令不会重新构建网站。单机演练必须同时使用 `--local` 和 `--dry-run`。回滚时使用上一个通过验证的产物以及与之匹配的工作副本。
+候选产物必须对应最新的官网主分支提交，保留已发布的归档和网站栏目。部署脚本核对源码提交、所有开发包的摘要和待部署文件，将验证通过的 `site/` 与独立的官网部署清单一起上传。单机演练必须同时使用 `--local` 和 `--dry-run`。
 
-发布编译器候选版本后，将验证过的 `site/ecosystem.json` 复制到 `release/ecosystem.json`。根据对应编译器提交中的 `.github/ecosystem.json`，将各个历史版本及其官网提交写入 `release/archives.json`。把这些基准文件一起提交，在下次独立部署前运行官网打包检查。
+发布编译器候选版本后，将验证过的 `site/ecosystem.json` 复制到 `release/ecosystem.json`。根据对应编译器提交中的 `.github/ecosystem.json` 更新 `release/archives.json`，移除过期的预览版记录。下次独立部署前运行官网打包检查。
 
 `yangpan.com` 区域中的 Cloudflare Single Redirect 规则会将发往 `panda.yangpan.com` 的 HTTP 和 HTTPS 请求以 308 状态码重定向到 `https://dotpanda.dev`，保留路径和查询字符串。旧域名使用开启代理的 DNS 记录，没有绑定 Worker。
 
