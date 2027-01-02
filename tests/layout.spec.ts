@@ -28,8 +28,15 @@ async function measure(page: Page, width: number) {
     const menu = bounds('#menu')
     const controls = [...document.querySelectorAll('header .brand, #navigation, .tools > *')]
       .map(el => el.getBoundingClientRect()).filter(rect => rect.width)
-    const viewport = document.documentElement.clientWidth
-    const gutter = Math.min(80, Math.max(16, innerWidth * 0.04))
+    // A stable scrollbar gutter can be included in clientWidth but excluded
+    // from layout. Let the engine resolve vw for its own scrollbar mode.
+    const viewport = bounds('html').width
+    const probe = document.createElement('div')
+    probe.style.position = 'fixed'
+    probe.style.width = 'clamp(1rem, 4vw, 5rem)'
+    document.body.append(probe)
+    const gutter = probe.getBoundingClientRect().width
+    probe.remove()
     return {
       available: viewport - 2 * gutter,
       contentWidth: content.width,
