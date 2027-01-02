@@ -114,7 +114,9 @@ export function setupSearch() {
 }
 addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    const button = $('.find-docs')
+    if (!button || button.disabled) return
     e.preventDefault()
-    $('.find-docs').click()
+    button.click()
   }
 })

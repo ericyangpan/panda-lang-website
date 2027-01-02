@@ -165,3 +165,24 @@ test('the progress page stays navigable while the report is unavailable', async 
   await page.locator('#navigation a[href="/zh/docs/"]').click()
   await expect(page.locator('.prose')).toBeVisible()
 })
+
+test('language links survive cached documents with an older header in either direction', async ({ page }) => {
+  await page.route(url => url.pathname === '/docs/input/', async route => {
+    const response = await route.fetch()
+    const body = (await response.text()).replace('id="menu"', 'id="old-menu"')
+      .replace('id="navigation"', 'id="old-links"')
+    await route.fulfill({ response, body })
+  })
+  const suffix = 'docs/input/?from=book#run'
+  await page.goto('/' + suffix)
+  await expect(page.locator('#menu')).toHaveCount(0)
+  for (const home of ['/zh/', '/']) {
+    const loaded = page.waitForResponse(response => response.request().isNavigationRequest()
+      && new URL(response.url()).pathname === home + 'docs/input/')
+    await page.locator('.locale').click()
+    await loaded
+    await expect(page).toHaveURL(home + suffix)
+    await expect(page.locator('html')).toHaveAttribute('lang', home === '/' ? 'en' : 'zh-Hans')
+    await expect(page.locator('.find-docs')).toBeEnabled()
+  }
+})

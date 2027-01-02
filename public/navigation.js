@@ -8,6 +8,10 @@ const metadata = [
   'link[rel="alternate"]',
 ]
 
+// During a rollout a cached document can predate the shared header.
+const hasMenu = page => page.querySelector('#menu') && page.querySelector('#navigation')
+const hasSearch = page => page.querySelector('.find-docs') && page.querySelector('dialog')
+
 function setupMenu() {
   const menu = document.querySelector('#menu')
   const nav = document.querySelector('#navigation')
@@ -53,8 +57,8 @@ export function setupNavigation({ accepts, anchors, swap, after }) {
     history.replaceState({ ...history.state, pageEntry: entry }, '')
   }
   rememberEntry()
-  setupMenu()
-  setupSearch()
+  if (hasMenu(document)) setupMenu()
+  if (hasSearch(document)) setupSearch()
   const updateVersions = setupVersions()
   // A missing page has no translation. Its links open a full homepage.
   if (!document.querySelector('link[rel=canonical]')) return
@@ -68,6 +72,8 @@ export function setupNavigation({ accepts, anchors, swap, after }) {
     passive: true,
   })
   addEventListener('hashchange', updateLinks)
+  // Keep native links, including the translated query and fragment, for older layouts.
+  if (!hasMenu(document) || !hasSearch(document)) return
 
   // Only retain a few recent responses. The live sidebar never leaves the document.
   function load(path) {
@@ -101,6 +107,7 @@ export function setupNavigation({ accepts, anchors, swap, after }) {
   function show(html, path) {
     const next = new DOMParser().parseFromString(html, 'text/html')
     if (
+      !hasMenu(next) || !hasSearch(next) ||
       !next.querySelector('.locale') ||
       new URL(next.querySelector('link[rel=canonical]').href).pathname !== path
     )
