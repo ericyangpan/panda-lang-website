@@ -148,7 +148,9 @@ npm run deploy -- /path/to/candidate
 
 The candidate must target the current website main commit and preserve all published archives and site sections. The verifier checks the source revisions, all kit digests and the staged files. The deployment stages the verified `site/` with a separate website receipt. A single-host rehearsal requires both `--local` and `--dry-run`.
 
-After publishing a compiler candidate, copy the verified `site/ecosystem.json` to `release/ecosystem.json`. Update `release/archives.json` from the matching compiler pins, remove obsolete preview pins and run the full packaging check before the next website deployment.
+When the website has advanced since verification, `npm run deploy -- /path/to/candidate --current-site` publishes the current layout and installer with the verified release record. For a rehearsal, append `--dry-run`. This mode requires a cross-platform candidate, a clean checkout of its compiler, and a website commit that descends from the verified site. The checked-in `release/ecosystem.json` must match the candidate, and the installer must match its compiler version. The verified site's prior release record must match production. The full site build checks the compiler inputs, catalogs and historical editions before upload.
+
+After a direct candidate deployment, copy the verified `site/ecosystem.json` to `release/ecosystem.json`. Update `release/archives.json` from the matching compiler pins, remove obsolete preview pins and run the full packaging check before the next website deployment.
 
 A Cloudflare Single Redirect on the `yangpan.com` zone sends HTTP and HTTPS requests for `panda.yangpan.com` to `https://dotpanda.dev` with status 308, preserving the path and query string. The old hostname uses a proxied DNS record and has no Worker binding.
 

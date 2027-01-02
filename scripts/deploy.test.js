@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { spawnSync } from 'node:child_process'
 import { checkUpgrade } from './bundle.js'
 import upgrades from '../release/edition-upgrades.json' with { type: 'json' }
-import { deployment, uploadedVersion } from './deploy.js'
+import { checkPromotion, deployment, uploadedVersion } from './deploy.js'
 
 const compiler = '0.25.0'
 const revision = 'a'.repeat(40)
@@ -35,6 +35,20 @@ test('a single host is allowed for an explicit dry run only', () => {
   assert.throws(() => options(local, ['--local']))
   assert.throws(() => options(local, ['--dry-run']))
   assert.deepEqual(options(local, ['--dry-run', '--local']), { dry: true, local: true })
+})
+
+test('promoting a candidate with the current site requires an exact, newer cross-platform record', () => {
+  const previous = { compilerVersion: '0.24.0' }
+  const installer = { version: compiler }
+  const pinned = structuredClone(manifest)
+  checkPromotion(manifest, pinned, previous, installer)
+  for (const compilerVersion of [compiler, '0.26.0', 'invalid'])
+    assert.throws(() => checkPromotion(manifest, pinned, { compilerVersion }, installer))
+  for (const change of [{ kits: {} }, { sourceRevisions: { website: 'b'.repeat(40) } }])
+    assert.throws(() => checkPromotion(manifest, { ...pinned, ...change }, previous, installer))
+  const local = { ...manifest, verificationScope: 'local' }
+  assert.throws(() => checkPromotion(local, local, previous, installer))
+  assert.throws(() => checkPromotion(manifest, pinned, previous, { version: '0.24.0' }))
 })
 
 test('only a complete main revision can supersede the live site', () => {

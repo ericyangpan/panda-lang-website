@@ -152,7 +152,9 @@ npm run deploy -- /path/to/candidate
 
 候选产物必须对应最新的官网主分支提交，保留已发布的归档和网站栏目。部署脚本核对源码提交、所有开发包的摘要和待部署文件，将验证通过的 `site/` 与独立的官网部署清单一起上传。单机演练必须同时使用 `--local` 和 `--dry-run`。
 
-发布编译器候选版本后，将验证过的 `site/ecosystem.json` 复制到 `release/ecosystem.json`。根据对应编译器提交中的 `.github/ecosystem.json` 更新 `release/archives.json`，移除过期的预览版记录。下次独立部署前运行官网打包检查。
+若官网在联合验收后又有更新，`npm run deploy -- /path/to/candidate --current-site` 可将当前布局、安装包和已验收的发布记录一同上线。追加 `--dry-run` 可预演。候选包必须通过三平台验收。编译器工作区应检出验收时的提交并保持干净，官网当前分支的历史中应包含验收时的官网提交。`release/ecosystem.json` 必须与候选包一致，安装包与编译器的版本必须相同。验收时官网记录的上一版发布清单必须与线上一致。上传前会完整构建官网，核对编译器输入、API 目录、编程实例和历史版本。
+
+直接部署候选包时，发布后将验证过的 `site/ecosystem.json` 复制到 `release/ecosystem.json`。根据对应编译器提交中的 `.github/ecosystem.json` 更新 `release/archives.json`，移除过期的预览版记录。下次独立部署前运行官网打包检查。
 
 `yangpan.com` 区域中的 Cloudflare Single Redirect 规则会将发往 `panda.yangpan.com` 的 HTTP 和 HTTPS 请求以 308 状态码重定向到 `https://dotpanda.dev`，保留路径和查询字符串。旧域名使用开启代理的 DNS 记录，没有绑定 Worker。
 
